@@ -4513,7 +4513,8 @@ async function fb(m,path,body,qs){
   if(qs)q.push(qs);
   var t=await tok();if(t)q.push('auth='+encodeURIComponent(t));
   if(q.length)u+='?'+q.join('&');
-  var r=await fetch(u,{method:m,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
+  var noBody=(m==='GET'||m==='HEAD'||body===undefined||body===null);
+  var r=await fetch(u,{method:m,body:noBody?undefined:JSON.stringify(body),cache:'no-store'});
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
 }
@@ -4702,7 +4703,7 @@ async function chatPoll(){
       if(near||box.childNodes.length<3)box.scrollTop=box.scrollHeight;
     }
   }catch(e){
-    if(C.rid===rid&&!C.err){C.err=1;$('tdCl').innerHTML='<div class="tdhint">Không tải được chat ('+e.message+'). Cần thêm Rules Firebase cho nhánh caro_chat.</div>'}
+    if(C.rid===rid&&!C.err){C.err=1;$('tdCl').innerHTML='<div class="tdhint">Không tải được chat ('+e.message+'). Kiểm tra mạng hoặc Rules Firebase của nhánh caro_chat.</div>'}
   }finally{C.busy=0}
 }
 setInterval(chatPoll,1500);
@@ -4841,7 +4842,7 @@ async function isPlayer(id){
 async function loadChat(id){
   hint('Đang tải…');
   var v;
-  try{v=await fb('GET','caro_chat/'+id,null,'orderBy='+encodeURIComponent('"$key"')+'&limitToLast=500')}catch(e){hint('Không tải được chat ('+e.message+'). Cần thêm Rules Firebase cho nhánh caro_chat.');return}
+  try{v=await fb('GET','caro_chat/'+id,null,'orderBy='+encodeURIComponent('"$key"')+'&limitToLast=500')}catch(e){hint('Không tải được chat ('+e.message+'). Kiểm tra mạng hoặc Rules Firebase của nhánh caro_chat.');return}
   v=v||{};
   var me=uid(),ok=!!AD;
   if(!ok)ok=await isPlayer(id);
