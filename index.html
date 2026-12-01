@@ -4538,8 +4538,8 @@ $('ogSc').insertAdjacentHTML('afterend',
 
 wrap.insertAdjacentHTML('beforeend',
   '<div id="olHist" class="olov" role="dialog" aria-label="Lịch sử phòng"><div class="olbox"><h2>Lịch sử phòng</h2>'+
-  '<div class="tdhr"><input id="tdHid" class="in" maxlength="6" inputmode="numeric" placeholder="ID phòng (6 số)" autocomplete="off">'+
-  '<button type="button" id="tdHg">Ván đấu</button><button type="button" id="tdHc">Chat</button></div>'+
+  '<div class="tdhr"><input id="tdHid" class="in" maxlength="6" inputmode="numeric" placeholder="ID phòng (bỏ trống = xem tất cả)" autocomplete="off">'+
+  '<button type="button" id="tdHg">Ván đấu</button><button type="button" id="tdHc">Chat</button><button type="button" id="tdHp">Công khai</button></div>'+
   '<div id="tdHb"></div><button type="button" class="btn alt" id="tdHx">← Đóng</button></div></div>');
 
 // lối vào từ màn Online (nhập ID)
@@ -4636,6 +4636,9 @@ function saveHist(R){
     how:R.how||(R.left?'left':''),hn:(R.host&&R.host.n)||'?',gn:(R.guest&&R.guest.n)||'?',
     hu:(R.host&&R.host.u)||'',gu:(R.guest&&R.guest.u)||''};
   fb('PUT','caro_hist/'+R.id+'/'+k,rec).then(function(){histOk[sk]=1}).catch(function(){});
+  try{var ft=(R.ts||rec.ts).toString(36);while(ft.length<9)ft='0'+ft;
+    var fr={};for(var q in rec)fr[q]=rec[q];fr.rm=R.id;
+    fb('PUT','caro_feed/f'+ft+'_'+R.id+'_'+(R.rid||0),fr).catch(function(){})}catch(e){}
 }
 
 // ---------------- Hook cập nhật giao diện mỗi lần render ----------------
@@ -4777,12 +4780,13 @@ function openHist(id,mode){
   $('olHist').classList.add('on');
   $('tdHid').value=id;
   if(/^\d{6}$/.test(id)){H.id=id;H.mode=mode||'g';mode==='c'?loadChat(id):loadGames(id)}
-  else hint('Nhập ID phòng (6 chữ số) rồi bấm "Ván đấu" hoặc "Chat".');
+  else if(mode==='c')hint('Nhập ID phòng (6 chữ số) rồi bấm "Chat" để xem chat.');else loadFeed();
 }
 function closeHist(){$('olHist').classList.remove('on')}
 $('tdHx').onclick=closeHist;
 function getId(){var v=$('tdHid').value.trim();if(!/^\d{6}$/.test(v)){hint('ID phòng gồm đúng 6 chữ số.');return ''}return v}
-$('tdHg').onclick=function(){var id=getId();if(id)loadGames(id)};
+$('tdHg').onclick=function(){if(!$('tdHid').value.trim()){loadFeed();return}var id=getId();if(id)loadGames(id)};
+$('tdHp').onclick=function(){$('tdHid').value='';loadFeed()};
 $('tdHc').onclick=function(){var id=getId();if(id)loadChat(id)};
 addEventListener('keydown',function(e){
   if(e.code==='Escape'&&$('olHist').classList.contains('on')){e.stopPropagation();closeHist()}
@@ -4795,6 +4799,54 @@ function resText(r){
     how={timeout:' (đối thủ hết giờ)',resign:' (đối thủ đầu hàng)',left:' (đối thủ thoát phòng)'}[r.how]||'';
   }
   return t+how;
+}
+var F={lim:40};
+async function loadFeed(more){
+  if(more)F.lim+=40;else{F.lim=40;hint('Đang tải…')}
+  var v;
+  try{v=await fb('GET','caro_feed',undefined,'orderBy='+encodeURIComponent('"$key"')+'&limitToLast='+F.lim)}
+  catch(e){hint('Không tải được lịch sử công khai ('+e.message+'). Cần thêm Rules Firebase cho nhánh caro_feed.');return}
+  var ks=Object.keys(v||{}).sort().reverse();
+  if(!ks.length){hint('Chưa có ván nào kết thúc được ghi vào lịch sử công khai.');return}
+  hb.innerHTML='';
+  var top=document.createElement('div');top.className='tdhint';
+  top.textContent='Lịch sử công khai · '+ks.length+' ván mới nhất (mới nhất ở trên)';hb.appendChild(top);
+  ks.forEach(function(k){
+    var r=v[k];if(!r||!r.board)return;
+    var sym=function(s){return s===r.start?'X':'O'};
+    var d=document.createElement('div');d.className='tdg';
+    var h=document.createElement('div');
+    var b=document.createElement('b');b.textContent='Phòng '+(r.rm||'?')+' · '+(r.n===15?'Gomoku 15×15':'Classic 3×3');
+    h.appendChild(b);
+    var i1=document.createElement('div');i1.textContent=r.hn+' ['+sym('X')+'] vs '+r.gn+' ['+sym('O')+'] · '+fmt(r.ts);
+    var i2=document.createElement('div');i2.style.fontWeight='800';i2.textContent='Kết quả: '+resText(r);
+    d.appendChild(h);d.appendChild(i1);d.appendChild(i2);
+    var cv=document.createElement('canvas');d.appendChild(cv);
+    var small=Math.min(260,Math.max(180,(wrap.clientWidth||360)-72)),cur=small;
+    drawBoard(cv,r,cur);
+    cv.title='Bấm để phóng to / thu nhỏ';
+    cv.onclick=function(){
+      var big=Math.min(520,Math.max(240,(wrap.clientWidth||360)-48));
+      cur=cur===small?big:small;drawBoard(cv,r,cur);cv.style.cursor=cur===small?'zoom-in':'zoom-out';
+    };
+    var dl=document.createElement('button');dl.type='button';dl.textContent='⬇ Tải ảnh bàn cờ';
+    dl.onclick=function(){
+      var c2=document.createElement('canvas');drawBoard(c2,r,720,1);
+      var a=document.createElement('a');a.href=c2.toDataURL('image/png');
+      a.download='caro_'+(r.rm||'phong')+'_'+(r.ts||0)+'.png';document.body.appendChild(a);a.click();a.remove();
+    };
+    d.appendChild(dl);
+    if(/^\d{6}$/.test(r.rm||'')){
+      var rb=document.createElement('button');rb.type='button';rb.textContent='Xem cả phòng '+r.rm;
+      rb.onclick=function(){$('tdHid').value=r.rm;H.id=r.rm;loadGames(r.rm)};
+      d.appendChild(rb);
+    }
+    hb.appendChild(d);
+  });
+  if(ks.length>=F.lim){
+    var mb=document.createElement('button');mb.type='button';mb.className='btn alt';mb.textContent='Tải thêm';
+    mb.onclick=function(){loadFeed(1)};hb.appendChild(mb);
+  }
 }
 async function loadGames(id){
   hint('Đang tải…');
