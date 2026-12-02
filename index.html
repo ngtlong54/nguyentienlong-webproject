@@ -5347,8 +5347,32 @@ function draw(){
   if(M!=='off'&&!R)return;
   var V=view(),tg=null;
   if(sel>=0&&V.mover)tg=LG(V).filter(function(m){return m.f===sel}).map(function(m){return m.t});
-  cx.clearRect(0,0,size,size);paintBoard(cx,size,V.s,V.last,V.flip,V.mover?sel:-1,tg);
+  cx.clearRect(0,0,size,size);ghRec(V.s);ghPeek();paintBoard(cx,size,ghMix(V.s),V.last,V.flip,V.mover?sel:-1,tg);
 }
+/*CHESS-GHOST-PATCH*/
+function ghS(){return window.__cvGHS||(window.__cvGHS={h:[],g:{},n:0,k:''})}
+function ghRec(s){var S=ghS(),k=s.b.join(',');if(k===S.k)return;
+  if(S.h.length)S.h[S.h.length-1].e=Date.now();
+  S.k=k;S.h.push({t:Date.now(),e:0,b:s.b.slice()});if(S.h.length>8)S.h.shift()}
+function ghMix(s){var S=ghS(),ks=Object.keys(S.g);if(!ks.length)return s;
+  var b=s.b.slice();ks.forEach(function(k){var o=S.g[k];if(!b[o.sq])b[o.sq]=o.pc});
+  var n={};for(var p in s)n[p]=s[p];n.b=b;return n}
+function ghPeek(){if(window.__cvInDraw)return;window.__cvInDraw=1;
+  try{if(window.__leviPeek&&R)window.__leviPeek(R)}catch(e){}window.__cvInDraw=0}
+window.__cvGhost={
+  add:function(q,r){var V;try{V=view()}catch(e){return null}
+    if(!V||!V.s)return null;
+    var S=ghS(),rr=r,cc=q,i,now=Date.now();if(V.flip){rr=7-rr;cc=7-cc}
+    var sq=rr*8+cc,pc=V.s.b[sq];
+    if(!pc){for(i=S.h.length-1;i>=0;i--){var h=S.h[i];if(h.e&&now-h.e>8000)break;if(h.b[sq]){pc=h.b[sq];break}}}
+    if(!pc)return null;
+    var key='g'+(++S.n),me=this;S.g[key]={sq:sq,pc:pc};
+    setTimeout(function(){me.rel(key)},9000); /* dự phòng */
+    if(!window.__cvInDraw){try{draw()}catch(e){}}
+    return key},
+  rel:function(key){var S=ghS();if(!S.g[key])return;delete S.g[key];
+    if(!window.__cvInDraw){try{draw()}catch(e){}}}
+};
 function thumb(c,fen,last,sz){var dpr=Math.min(2,window.devicePixelRatio||1),x=c.getContext('2d');
   c.style.width=sz+'px';c.style.height=sz+'px';c.width=Math.round(sz*dpr);c.height=Math.round(sz*dpr);x.setTransform(dpr,0,0,dpr,0,0);
   paintBoard(x,sz,E.parse(fen),last?String(last).split('-').map(Number):null,false,-1,null)}
@@ -6083,7 +6107,7 @@ function startStorm(pts,remote,snd,av,ck,cbs){
   var eyes=[[ax+AVS*(.5-es/2),ay+AVS*ey],[ax+AVS*(.5+es/2),ay+AVS*ey]];
   avImg.src=av.img||DEF;avImg.setAttribute('data-s','');
   avEl.style.left=ax+'px';avEl.style.top=ay+'px';
-  if(remote){avEl.classList.remove('pop');void avEl.offsetWidth;avEl.classList.add('on','pop')}else avEl.classList.add('on');
+  avEl.classList.remove('pop');avEl.classList.add('on');/*LEVI-NOZOOM*/
   var T0=performance.now(),last=T0,bolts=[],parts=[],drops=[],endAt=0,flT=-9999,flS=0,cur=snd,egl=0,i;
   var ambS={b:[],nx:700,fl:-9999,fs:0};
   function add(pl,sn,ck,cbs){
@@ -6171,7 +6195,7 @@ function flushDel(){
   if(ex.length){var lc=cbs[cbs.length-1];cbs[cbs.length-1]=function(){if(lc)lc();ex.forEach(function(e){e.cb()})}}
   if(!ui.classList.contains('on')){cbs.forEach(function(f){f()});return}
   SET=null;startStorm(pts,false,mySnd(),null,clickT,cbs);
-  sendEvent({k:'d',p:pts},true)}
+  sendEvent({k:'d',p:pts,g:ex.map(function(e){return e.p})},true)}
 
 // ---------- Mạng (đồng bộ cho người cùng phòng) ----------
 var _f=window.fetch,rid='',ridT=0,lastT={},avCache={},snCache={};
@@ -6195,7 +6219,17 @@ function remoteDel(l){
   if(!ui.classList.contains('on'))return;
   var pts=[];(l.p||[]).forEach(function(p){if(p)pts.push([1-(+p[0]||0),1-(+p[1]||0)])});
   if(!pts.length)return;
-  getRec('chess_levi_av',avCache,l.u||'',l.v||0).then(function(a){sndOf(l,function(sn){SET={dl:l.dl,dc:l.dc,am:l.am,vol:l.vol,rn:l.rn};startStorm(pts,true,sn,{img:(a&&a.img)||'',ey:a?a.ey:40,es:a?a.es:24})})})}
+  /*CHESS-GHOST-PATCH*/
+  var GH=window.__cvGhost,cbs=[];
+  function gk(p){if(!GH)return null;
+    var q=Math.max(0,Math.min(7,Math.floor(p[0]*8))),r=Math.max(0,Math.min(7,Math.floor(p[1]*8)));
+    try{return GH.add(q,r)}catch(e){return null}}
+  function rl(k){return function(){if(k!=null&&GH){try{GH.rel(k)}catch(e){}}}}
+  var exk=[];(l.g||[]).forEach(function(p){if(p)exk.push(gk([1-(+p[0]||0),1-(+p[1]||0)]))});
+  var np=Math.min(pts.length,10),jj;
+  for(jj=0;jj<np;jj++)cbs[jj]=rl(gk(pts[jj]));
+  var lcb=cbs[np-1];cbs[np-1]=function(){lcb();exk.forEach(function(k){rl(k)()})};
+  getRec('chess_levi_av',avCache,l.u||'',l.v||0).then(function(a){sndOf(l,function(sn){SET={dl:l.dl,dc:l.dc,am:l.am,vol:l.vol,rn:l.rn};startStorm(pts,true,sn,{img:(a&&a.img)||'',ey:a?a.ey:40,es:a?a.es:24},null,cbs)})})}
 if(typeof _f==='function')window.fetch=function(u,opt){
   var p=_f.apply(this,arguments);
   try{
@@ -6228,6 +6262,7 @@ function strike(){
   play({img:C.img||'',ey:C.ey,es:C.es},x,y,false,mySnd());
   sendEvent({k:'l',x:x,y:y},true)}
 window.__leviStrike=strike;
+window.__leviPeek=function(r){try{if(r&&(rid||r.id))onRoom(rid||r.id,r)}catch(e){}};
 function syncAv(){
   if(running||(storm&&storm.rem))return;
   var show=C.on&&isAdm()&&ui.classList.contains('on');
@@ -6237,6 +6272,54 @@ function syncAv(){
   avEl.style.left=Math.max(2,bl)+'px';avEl.style.top=Math.min(r.w.height-AVS-2,bt+r.b.height+2)+'px';
   avEl.classList.add('on','adm')}
 setInterval(syncAv,500);addEventListener('resize',syncAv);
+/*LEVI-FACE-PATCH*/
+(function(){
+var cs=document.createElement('style');cs.id='leviFaceCss';
+cs.textContent='.lvface{position:absolute;pointer-events:none;mix-blend-mode:screen;z-index:3}.pbar{position:relative}';
+document.head.appendChild(cs);
+var dpr=Math.min(2,window.devicePixelRatio||1);
+function face(c,W,H){
+  c.clearRect(0,0,W,H);
+  c.fillStyle='rgba(70,130,255,'+(.1+.12*Math.random())+')';c.fillRect(0,0,W,H);
+  if(Math.random()<.12){c.fillStyle='rgba(220,235,255,.3)';c.fillRect(0,0,W,H)}
+  var n=2+(Math.random()*3|0),k=W/420,i;
+  for(i=0;i<n;i++){
+    var s=Math.random()*4|0,x0,y0;
+    if(s===0){x0=Math.random()*W;y0=0}else if(s===1){x0=W;y0=Math.random()*H}
+    else if(s===2){x0=Math.random()*W;y0=H}else{x0=0;y0=Math.random()*H}
+    var x1=W*(.2+Math.random()*.6),y1=H*(.2+Math.random()*.6),sg=[];
+    mk(x0,y0,x1,y1,Math.max(8,Math.hypot(x1-x0,y1-y0)*.4),sg,0);
+    drawBolt(c,sg,.6+Math.random()*.4,k)}
+}
+function ensure(host,img){
+  var cn=null,ch=host.children,i;
+  for(i=0;i<ch.length;i++)if(ch[i].className==='lvface'){cn=ch[i];break}
+  var W,H,L=0,T=0;
+  if(img){W=img.offsetWidth;H=img.offsetHeight;L=img.offsetLeft;T=img.offsetTop}
+  else{W=host.clientWidth;H=host.clientHeight}
+  if(!W||!H)return null;
+  if(!cn){cn=document.createElement('canvas');cn.className='lvface';host.appendChild(cn)}
+  if(cn.__w!==W||cn.__h!==H){cn.__w=W;cn.__h=H;cn.width=Math.round(W*dpr);cn.height=Math.round(H*dpr);
+    cn.style.width=W+'px';cn.style.height=H+'px'}
+  cn.style.left=L+'px';cn.style.top=T+'px';cn.style.borderRadius=img?'5px':'inherit';
+  var c=cn.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return {c:c,W:W,H:H}
+}
+function tick(){
+  var want=[],i,j,q;
+  try{if(C.on&&isAdm()){
+    if(avEl.classList.contains('on'))want.push([avEl,null]);
+    var bs=document.querySelectorAll('.pbar.adm');
+    for(i=0;i<bs.length;i++)if(bs[i].style.display!=='none')want.push([bs[i],bs[i].querySelector('img')]);
+  }}catch(e){}
+  var all=document.querySelectorAll('canvas.lvface');
+  for(j=0;j<all.length;j++){var keep=false;
+    for(q=0;q<want.length;q++)if(want[q][0]===all[j].parentNode){keep=true;break}
+    if(!keep)all[j].parentNode.removeChild(all[j])}
+  want.forEach(function(w){if(!w[1]&&w[0]!==avEl)return;var o=ensure(w[0],w[1]);if(o)face(o.c,o.W,o.H)})
+}
+setInterval(tick,80);
+})();
+
 
 // ---------- Bảng điều khiển trong Admin mode ----------
 adm.insertAdjacentHTML('beforeend','<div id="lvBox"><b>\u26A1 LEVI MODE (troll b\u1EA1n b\u00E8)</b>'+
