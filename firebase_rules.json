@@ -1,0 +1,154 @@
+{
+  "rules": {
+    "lb": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      "$mode": {
+        "$uid": {
+          ".write": "newData.exists() && (!data.exists() || newData.child('score').val() >= data.child('score').val())",
+          ".validate": "newData.hasChildren(['name','score','time','ts'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50000"
+          },
+          "time": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "config": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'admin@skynohope.local'"
+    },
+    "caro_rooms": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^[0-9]{6}$/)",
+        ".validate": "newData.hasChildren(['n','board','status','host'])",
+        "n": {
+          ".validate": "newData.val() == 3 || newData.val() == 15"
+        },
+        "board": {
+          ".validate": "newData.isString() && newData.val().length <= 225"
+        },
+        "status": {
+          ".validate": "newData.val() == 'wait' || newData.val() == 'lobby' || newData.val() == 'play' || newData.val() == 'done'"
+        },
+        "turn": {
+          ".validate": "newData.val() == 'X' || newData.val() == 'O'"
+        }
+      }
+    },
+    "caro_chat": {
+      "$room": {
+        ".read": true,
+        ".write": true,
+        "$m": {
+          ".validate": "newData.hasChildren(['u','n','t','ts']) && newData.child('t').isString() && newData.child('t').val().length <= 300"
+        }
+      }
+    },
+    "caro_hist": {
+      "$room": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "caro_feed": {
+      ".read": true,
+      "$k": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['rm','ts','n','board'])"
+      }
+    },
+    "chess_rooms": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^[0-9]{6}$/)",
+        ".validate": "newData.hasChildren(['fen','status','host'])",
+        "fen": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "status": {
+          ".validate": "newData.val() == 'wait' || newData.val() == 'lobby' || newData.val() == 'play' || newData.val() == 'done'"
+        }
+      }
+    },
+    "chess_chat": {
+      "$room": {
+        ".read": true,
+        ".write": true,
+        "$m": {
+          ".validate": "newData.hasChildren(['u','n','t','ts']) && newData.child('t').isString() && newData.child('t').val().length <= 300"
+        }
+      }
+    },
+    "chess_hist": {
+      "$room": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "chess_levi_cfg": {
+      ".read": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      ".validate": "newData.hasChildren(['ts'])",
+      "admin": {
+        "img": {
+          ".validate": "newData.isString() && newData.val().length <= 120000"
+        },
+        "sd": {
+          ".validate": "newData.isString() && newData.val().length <= 450000"
+        },
+        "sn": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "ey": {
+          ".validate": "newData.isNumber()"
+        },
+        "es": {
+          ".validate": "newData.isNumber()"
+        },
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "sv": {
+          ".validate": "newData.isNumber()"
+        },
+        "ts": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chess_levi_av": {
+      "$uid": {
+        ".read": true,
+        ".write": true,
+        "img": {
+          ".validate": "newData.isString() && newData.val().length <= 120000"
+        }
+      }
+    },
+    "chess_levi_snd": {
+      "$uid": {
+        ".read": true,
+        ".write": true,
+        "d": {
+          ".validate": "newData.isString() && newData.val().length <= 450000"
+        }
+      }
+    }
+  }
+}
