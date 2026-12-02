@@ -5799,7 +5799,9 @@ function render(){
   $('cvA1').textContent=a1;$('cvA1').disabled=a1d;$('cvA1').style.display=sp?'none':'';
   $('cvA2').style.display=a2?'':'none';$('cvA3').textContent=a3;var _ad=!!(window.__isAdm&&window.__isAdm());$('cvTlL').style.display=(on||(sp&&_ad))?'':'none';tkRender();
   if(sp&&R&&(window.__isAdm&&window.__isAdm())){if(document.activeElement!==tsel)tsel.value=String(tlOf());tsel.disabled=false}
-  admSync();draw();try{window.__cvBars&&window.__cvBars({M:M,R:R,role:role,G:G})}catch(e){}\1}\2$('cvA1').onclick=function(){sfx('click');hidePromo();sel=-1;mainBtn()};
+  admSync();draw();try{window.__cvBars&&window.__cvBars({M:M,R:R,role:role,G:G})}catch(e){}
+}
+$('cvA1').onclick=function(){sfx('click');hidePromo();sel=-1;mainBtn()};
 $('cvA2').onclick=function(){sfx('click');if(M==='off')undo()};
 $('cvA3').onclick=function(){sfx('click');if(M==='off')closeUI();else leave()};
 addEventListener('keydown',function(e){
