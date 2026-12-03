@@ -6109,7 +6109,7 @@ if(!wrap||!ui||!cv||!adm)return;
 window.__LEVI2=1;
 var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',KEY='skynohope_levi',AVS=60,MAXSND=300*1024;
 var DEF='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2a3340"/><path d="M6 100c2-20 18-30 44-30s42 10 44 30z" fill="#c0392b"/><rect x="42" y="62" width="16" height="12" fill="#d9ab86"/><ellipse cx="50" cy="42" rx="26" ry="30" fill="#e8bf9a"/><path d="M24 38c-1-22 12-30 26-30s27 8 26 30c-4-11-12-15-26-15s-22 4-26 15z" fill="#3b2a20"/><path d="M29 54c4 18 12 25 21 25s17-7 21-25c-6 9-12 11-21 11s-15-2-21-11z" fill="#3b2a20"/><circle cx="38" cy="40" r="8.5" fill="#fff" fill-opacity=".85" stroke="#222" stroke-width="2"/><circle cx="62" cy="40" r="8.5" fill="#fff" fill-opacity=".85" stroke="#222" stroke-width="2"/><path d="M46.5 40h7" stroke="#222" stroke-width="2"/><circle cx="38" cy="40" r="2.8" fill="#222"/><circle cx="62" cy="40" r="2.8" fill="#222"/><path d="M42 60q8 5 16 0" stroke="#8a3b2a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>');
-var C={on:false,snd:true,auto:false,ey:40,es:24,img:'',v:0,pub:0,sd:'',sv:0,spub:0,sn:'',ts:0,dl:170,dc:340,am:260,vol:100,rn:1,keep:0,ds:380,pre:100};/*LEVI-DELAY-PATCH*//*LEVI-PRE-PATCH*/
+var C={on:false,snd:true,auto:false,ey:40,es:24,img:'',v:0,pub:0,sd:'',sv:0,spub:0,sn:'',ts:0,dl:170,dc:340,am:260,vol:100,rn:1,keep:0,ds:380,pre:100,so:-100,vd:0};/*LEVI-DELAY-PATCH*//*LEVI-PRE-PATCH*/
 try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in C)if(k in o)C[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}}
 function isAdm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
@@ -6320,9 +6320,9 @@ function startStorm(pts,remote,snd,av,ck,cbs){
       if(ck!=null&&!remote){
         /* âm thanh phát ở s0, tia sét đánh (và quân biến mất) sau 'pre' ms */
         var s0=Math.max(now,(ck-T0)+j*kv('dl',170));
-        at=s0+Math.max(0,kv('pre',100));ps=1;
-        setTimeout(function(){playSnd(cur)},Math.max(0,s0-now));
+        at=s0+Math.max(0,kv('pre',100));
       }else at=now+(first&&remote?kv('dc',340)+410:kv('dc',340))+j*kv('dl',170);
+      ps=1;(function(a,so){setTimeout(function(){playSnd(cur)},Math.max(0,a+so-now))})(at,kv('so',-100));/*LEVI-SNDOFF*/
       bolts.push({x:bl+p[0]*bw,y:bt+p[1]*bh,at:at,done:0,segs:null,segT:0,ps:ps,cb:cb});
       endAt=Math.max(endAt,at+2000)})}
   function end(){
@@ -6348,7 +6348,7 @@ function startStorm(pts,remote,snd,av,ck,cbs){
       if(age<-320)return;
       if(age<0){charge=Math.max(charge,1+age/320);return}
       if(!bo.done){
-        bo.done=1;flT=t;flS=remote?.95:.7;if(!bo.ps)playSnd(cur);if(bo.cb){try{bo.cb()}catch(e){}}
+        bo.done=1;flT=t;flS=remote?.95:.7;if(!bo.ps)playSnd(cur);if(bo.cb){var _cb=bo.cb,_vd=Math.max(0,kv('vd',0));if(_vd>0)setTimeout(function(){try{_cb()}catch(e){}},_vd);else{try{_cb()}catch(e){}}}
         for(var q=0;q<46;q++)spark(parts,bo.x,bo.y,300,1200,(Math.random()<.5?'#ffb030':'#ff6a1a'),380)}
       if(age<260)hot=1;
       if(age<900&&Math.random()<.35)spark(parts,bo.x+(Math.random()-.5)*cell*.8,bo.y,50,1100,'#ff9a2e',-70);
@@ -6431,7 +6431,7 @@ function remoteDel(l){
   var np=Math.min(pts.length,10),jj;
   for(jj=0;jj<np;jj++)cbs[jj]=rl(gk(pts[jj]));
   var lcb=cbs[np-1];cbs[np-1]=function(){lcb();exk.forEach(function(k){rl(k)()})};
-  getRec('chess_levi_av',avCache,l.u||'',l.v||0).then(function(a){sndOf(l,function(sn){SET={dl:l.dl,dc:l.dc,am:l.am,vol:l.vol,rn:l.rn};startStorm(pts,true,sn,{img:(a&&a.img)||'',ey:a?a.ey:40,es:a?a.es:24},null,cbs)})})}
+  getRec('chess_levi_av',avCache,l.u||'',l.v||0).then(function(a){sndOf(l,function(sn){SET={dl:l.dl,dc:l.dc,am:l.am,vol:l.vol,rn:l.rn,so:l.so,vd:l.vd};startStorm(pts,true,sn,{img:(a&&a.img)||'',ey:a?a.ey:40,es:a?a.es:24},null,cbs)})})}
 if(typeof _f==='function')window.fetch=function(u,opt){
   var p=_f.apply(this,arguments);
   try{
@@ -6456,7 +6456,7 @@ function publishSnd(){
     .then(function(r){if(r.ok){C.spub=ver;save()}}).catch(function(){})}
 function sendEvent(ev,needAv){
   if(!(rid&&Date.now()-ridT<6000))return;var id=rid,ps=[publishSnd()];if(needAv)ps.push(publishAv());
-  Promise.all(ps).then(function(){ev.t=Date.now();ev.u=uid();ev.v=C.v;ev.sv=C.sv||0;ev.dl=C.dl;ev.dc=C.dc;ev.am=C.am;ev.vol=C.vol;ev.rn=C.rn;
+  Promise.all(ps).then(function(){ev.t=Date.now();ev.u=uid();ev.v=C.v;ev.sv=C.sv||0;ev.dl=C.dl;ev.dc=C.dc;ev.am=C.am;ev.vol=C.vol;ev.rn=C.rn;ev.so=C.so;ev.vd=C.vd;
     return _f.call(window,DB+'/chess_rooms/'+id+'.json',{method:'PATCH',cache:'no-store',body:JSON.stringify({levi:ev})})}).catch(function(){})}
 function strike(){
   if(running||!isAdm()||!ui.classList.contains('on'))return;
@@ -6539,6 +6539,35 @@ adm.insertAdjacentHTML('beforeend','<div id="lvBox"><b>\u26A1 LEVI MODE (troll b
  '<label><input type="checkbox" id="lvSnd"> B\u1EADt \u00E2m thanh</label>'+
  '<button type="button" class="go" id="lvGo">\u26A1 B\u1EAFn laser ngay</button></div>');
 var box=$('lvBox');
+/*LEVI-TIMING-UI*/
+(function(){
+  var TM=[['pre','Sét đánh sau khi ấn',0,1500],
+          ['vd','Quân biến mất sau khi sét đánh',0,1500],
+          ['so','Âm thanh lệch so với lúc sét đánh (âm = sớm hơn)',-1500,1500],
+          ['dl','Cách nhau giữa các tia (xóa nhiều quân)',0,600],
+          ['dc','Độ trễ sét trên máy đối thủ',0,1500]];
+  var DEFV={pre:100,vd:0,so:-100,dl:170,dc:340};
+  var d=document.createElement('div');d.id='lvTim';
+  d.style.cssText='margin:6px 0;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:8px';
+  var hd=document.createElement('b');hd.style.fontSize='12px';hd.textContent='⏱ Chỉnh độ trễ (ms)';d.appendChild(hd);
+  var ins=[];
+  TM.forEach(function(t){
+    var l=document.createElement('label');l.style.cssText='display:block;font-size:12px;margin-top:4px';
+    var v=document.createElement('b');v.style.marginLeft='6px';
+    var i=document.createElement('input');i.type='range';i.min=t[2];i.max=t[3];i.step=10;i.style.width='100%';
+    function cur(){var n=+C[t[0]];return isFinite(n)?n:DEFV[t[0]]}
+    function show(){v.textContent=cur()+' ms'}
+    i.value=cur();show();
+    i.oninput=function(){C[t[0]]=+this.value;save();show()};
+    l.appendChild(document.createTextNode(t[1]));l.appendChild(v);l.appendChild(i);d.appendChild(l);
+    ins.push([t[0],i,show]);
+  });
+  var rb=document.createElement('button');rb.type='button';rb.textContent='Độ trễ mặc định';rb.style.marginTop='6px';
+  rb.onclick=function(){ins.forEach(function(x){C[x[0]]=DEFV[x[0]];x[1].value=DEFV[x[0]];x[2]()});save()};
+  d.appendChild(rb);
+  box.insertBefore(d,$('lvGo'));
+  window.__lvTimRefresh=function(){ins.forEach(function(x){x[1].value=C[x[0]];x[2]()})};
+})();
 ['click','change','input','keydown','keyup'].forEach(function(ev){box.addEventListener(ev,function(e){e.stopPropagation()})});
 function prev(){$('lvPrev').src=C.img||DEF;
   $('lvE1').style.left=(50-C.es/2)+'%';$('lvE2').style.left=(50+C.es/2)+'%';$('lvE1').style.top=$('lvE2').style.top=C.ey+'%'}
@@ -6576,11 +6605,29 @@ function cmsg(t){var e=document.getElementById('lvCmsg');if(e)e.textContent=t}
 function tokP(){
   try{return Promise.resolve(window.__admTok&&window.__admTok()).then(function(t){return t||''}).catch(function(){return ''})}
   catch(e){return Promise.resolve('')}}
+/*LEVI-SYNC-SETTINGS*/
+var LV_NUM=['pre','vd','so','dl','dc','am','vol','rn','keep'],LV_BOOL=['on','auto','snd'];
+function lvSig(){return LV_NUM.concat(LV_BOOL).map(function(k){return String(C[k])}).join('|')}
+var lvLast=lvSig();
+function lvSetOut(b){
+  LV_NUM.forEach(function(k){var n=+C[k];b[k]=isFinite(n)?n:0});
+  LV_BOOL.forEach(function(k){b[k]=!!C[k]})}
+function lvSetIn(v){
+  LV_NUM.forEach(function(k){if(v[k]!=null&&isFinite(+v[k]))C[k]=+v[k]});
+  LV_BOOL.forEach(function(k){if(v[k]!=null)C[k]=!!v[k]});
+  save();
+  var m={lvPre:'pre',lvDl:'dl',lvDc:'dc',lvAm:'am',lvVol:'vol'};
+  for(var id in m){var e=$(id);if(e)e.value=C[m[id]]}
+  [['lvOn','on'],['lvAuto','auto'],['lvSnd','snd'],['lvKeep','keep'],['lvRn','rn']].forEach(function(p){var e=$(p[0]);if(e)e.checked=!!C[p[1]]});
+  try{if(window.__lvTimRefresh)window.__lvTimRefresh()}catch(e){}
+  lvLast=lvSig();syncAv()}
+/* tu dong day len cloud khi admin doi bat ky setting nao */
+setInterval(function(){var s=lvSig();if(s===lvLast)return;lvLast=s;if(!isAdm())return;C.ts=Date.now();save();cloudPush()},700);
 function cloudPush(){clearTimeout(cpT);cpT=setTimeout(doPush,900)}
 function doPush(){
   if(!isAdm())return;
   if(!C.ts){C.ts=Date.now();save()}
-  var body={img:C.img||'',ey:C.ey,es:C.es,sd:C.sd||'',sn:C.sn||'',v:C.v||0,sv:C.sv||0,ts:C.ts};
+  var body={img:C.img||'',ey:C.ey,es:C.es,sd:C.sd||'',sn:C.sn||'',v:C.v||0,sv:C.sv||0,ts:C.ts};lvSetOut(body);
   cmsg('Đang đồng bộ lên cloud…');
   tokP().then(function(t){
     return _f.call(window,CLOUD+(t?'?auth='+encodeURIComponent(t):''),{method:'PUT',cache:'no-store',body:JSON.stringify(body)})})
@@ -6601,9 +6648,9 @@ function cloudPull(force){
       C.img=v.img||'';C.ey=+v.ey||40;C.es=+v.es||24;C.sd=v.sd||'';C.sn=v.sn||'';
       C.v=+v.v||Date.now();C.sv=+v.sv||0;C.ts=rt;C.pub=0;C.spub=0;sndCache={};save();
       $('lvEy').value=C.ey;$('lvEs').value=C.es;prev();sname();syncAv();
-      cmsg('☁ Đã tải ảnh + âm thanh từ cloud ✔')}
+      lvSetIn(v);cmsg('☁ Đã tải ảnh, âm thanh + cài đặt từ cloud ✔');if(v.dl==null)doPush()}
     else if(lt>rt){doPush()}
-    else cmsg('☁ Đã khớp với cloud ✔')})
+    else if(v.dl==null){doPush()}else cmsg('☁ Đã khớp với cloud ✔')})
   .catch(function(e){cmsg('✖ Không tải được từ cloud: '+(e&&e.message||e)+' — kiểm tra Rules Firebase cho nhánh chess_levi_cfg')})
   .then(function(){cpBusy=0})}
 box.insertAdjacentHTML('beforeend',
