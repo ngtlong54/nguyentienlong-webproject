@@ -6329,7 +6329,7 @@ function startStorm(pts,remote,snd,av,ck,cbs){
     ui.style.transform='';c.clearRect(0,0,W,H);sx.style.display='none';storm=null;
     if(remote)avEl.classList.remove('on','pop');
     syncAv()}
-  storm={add:add,rem:remote};add(pts,snd,ck);
+  storm={add:add,rem:remote};add(pts,snd,ck,cbs);/*LEVI-SYNC-STRIKE*/
   function frame(now){
     var t=now-T0,dt=Math.min(50,now-last);last=now;
     if(t>endAt+500){end();return}
@@ -6348,7 +6348,7 @@ function startStorm(pts,remote,snd,av,ck,cbs){
       if(age<-320)return;
       if(age<0){charge=Math.max(charge,1+age/320);return}
       if(!bo.done){
-        bo.done=1;flT=t;flS=remote?.95:.7;if(!bo.ps)playSnd(cur);if(bo.cb){var _cb=bo.cb,_vd=Math.max(0,kv('vd',0));if(_vd>0)setTimeout(function(){try{_cb()}catch(e){}},_vd);else{try{_cb()}catch(e){}}}
+        bo.done=1;flT=t;flS=remote?.95:.7;if(!bo.ps)playSnd(cur);if(bo.cb){try{bo.cb()}catch(e){}}
         for(var q=0;q<46;q++)spark(parts,bo.x,bo.y,300,1200,(Math.random()<.5?'#ffb030':'#ff6a1a'),380)}
       if(age<260)hot=1;
       if(age<900&&Math.random()<.35)spark(parts,bo.x+(Math.random()-.5)*cell*.8,bo.y,50,1100,'#ff9a2e',-70);
@@ -6542,11 +6542,10 @@ var box=$('lvBox');
 /*LEVI-TIMING-UI*/
 (function(){
   var TM=[['pre','Sét đánh sau khi ấn',0,1500],
-          ['vd','Quân biến mất sau khi sét đánh',0,1500],
           ['so','Âm thanh lệch so với lúc sét đánh (âm = sớm hơn)',-1500,1500],
           ['dl','Cách nhau giữa các tia (xóa nhiều quân)',0,600],
           ['dc','Độ trễ sét trên máy đối thủ',0,1500]];
-  var DEFV={pre:100,vd:0,so:-100,dl:170,dc:340};
+  var DEFV={pre:100,so:-100,dl:170,dc:340};
   var d=document.createElement('div');d.id='lvTim';
   d.style.cssText='margin:6px 0;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:8px';
   var hd=document.createElement('b');hd.style.fontSize='12px';hd.textContent='⏱ Chỉnh độ trễ (ms)';d.appendChild(hd);
