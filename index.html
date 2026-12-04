@@ -5082,6 +5082,7 @@ return H+'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset=
 '<g fill="none" stroke="'+hi+'" stroke-width="1.1" stroke-linecap="round" opacity=".8">'+dt+'</g></svg>';
 }
 function PURI(p){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PSVG(p))}
+window.__cvPURI=PURI;
 function PIM(p){var m=PIMG[p];if(!m){m=PIMG[p]=new Image();m.onload=function(){try{draw()}catch(e){}};m.src=PURI(p)}return m}
 'PRNBQKprnbqkTDEHXCStdehxcs'.split('').forEach(PIM);
 function glyph(x,p,px,py,cs){
@@ -6607,6 +6608,9 @@ function labelOf(k){var a=CHESS.concat(XQ);for(var i=0;i<a.length;i++)if(a[i][0]
 function el(t,a){var e=document.createElement(t),i,k,c;if(a)for(k in a){if(k==='style')e.style.cssText=a[k];else e[k]=a[k]}
 for(i=2;i<arguments.length;i++){c=arguments[i];if(c==null)continue;e.appendChild(typeof c==='string'?document.createTextNode(c):c)}return e}
 function btn(t,fn,cls){return el('button',{type:'button',textContent:t,onclick:fn,className:cls||''})}
+var SVGNS='http://www.w3.org/2000/svg',IC_PAL='M12 3a9 9 0 100 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0021 10.8C21 6.5 17 3 12 3z',IC_DIR='M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z';
+function ico(d){var s=document.createElementNS(SVGNS,'svg'),p=document.createElementNS(SVGNS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width','1.1em');s.setAttribute('height','1.1em');s.setAttribute('aria-hidden','true');s.style.cssText='vertical-align:-.18em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round';p.setAttribute('d',d);s.appendChild(p);return s}
+function ib(t,fn,cls,d){var b=btn('',fn,cls);b.appendChild(ico(d));b.appendChild(document.createTextNode(t));return b}
 function uidNow(){try{return localStorage.getItem('skyhop_uid')||''}catch(e){return ''}}
 var _u='',_ut=0;function ME(){var n=Date.now();if(n-_ut>1000){_u=uidNow();_ut=n}return _u}
 function uname(){var n='';try{n=localStorage.getItem('skyhop_name')||''}catch(e){}return (n||('Khách'+uidNow().slice(-3))).slice(0,14)}
@@ -6770,7 +6774,7 @@ fb('DELETE',ME()+'/p/'+k).catch(function(){});status('Đã trả quân '+labelOf
 
 function setPv(k){var row=ROWS[k];if(!row)return;row.pv.textContent='';var r=CFG.p[k],im;
 if(r&&(r.u?okUrl(r.u):okData(r.d))){im=el('img',{alt:k,referrerPolicy:'no-referrer'});im.src=src(r);row.pv.appendChild(im);if(r.u&&!row.inp.value)row.inp.value=r.u}
-else row.pv.textContent=row.def}
+else{var du=null;try{du=window.__cvPURI&&window.__cvPURI(k.toUpperCase())}catch(e){}if(du){im=el('img',{alt:k,referrerPolicy:'no-referrer'});im.src=du;row.pv.appendChild(im)}else row.pv.textContent=row.def}}
 function refreshRows(){for(var k in ROWS)setPv(k)}
 
 /* ----- khu vực admin ----- */
@@ -6813,7 +6817,7 @@ if(us.length>80)box.appendChild(el('div',{className:'pskhint',textContent:'Chỉ
 }).catch(function(e){box.textContent='Lỗi: '+e.message+(/40[13]/.test(e.message)?' — Rules chưa cho admin đọc nhánh '+NODE+'.':'')})}
 function adminSection(){
 var s=el('div',{className:'pskadm'}),rb=el('div'),lb=el('div'),c=lastCtx,R=c&&c.R,seen={};
-s.appendChild(el('h3',{textContent:'🛡 Quản lý texture (admin)'}));
+s.appendChild(el('h3',{textContent:'Quản lý texture (admin)'}));
 if(R&&(c.M==='on'||c.M==='spec')){
 s.appendChild(el('div',{className:'pskhint',textContent:'Người chơi trong phòng hiện tại:'}));
 [R.host,R.guest].forEach(function(pl){if(pl&&pl.u&&!seen[pl.u]){seen[pl.u]=1;rb.appendChild(userCard(pl.u,pl.n||'?'))}});s.appendChild(rb)}
@@ -6823,20 +6827,20 @@ s.appendChild(lb);return s}
 function build(){
 var xq=!!(window.__cvDim&&window.__cvDim.xq),all;
 VAR=xq?'xq':'cv';PCS=xq?XQ:CHESS;ROWS={};BOX.textContent='';
-BOX.appendChild(el('h2',{textContent:'🎨 Texture quân '+(xq?'Cờ tướng':'Cờ vua')}));
+BOX.appendChild(el('h2',{textContent:'Texture quân '+(xq?'Cờ tướng':'Cờ vua')}));
 BOX.appendChild(el('p',{className:'pskhint',textContent:'Ảnh chỉ thay quân ở phía của bạn; người cùng phòng và người xem cũng sẽ thấy. Dán link ảnh GitHub hoặc tải ảnh từ máy lên (tự thu nhỏ). Admin có thể gỡ texture vi phạm.'}));
 MSG=el('div',{className:'pskmsg'});BOX.appendChild(MSG);
 if(isBanned())status('⛔ Bạn đang bị admin cấm đổi texture.',1);
 all=el('input',{className:'in',type:'text',placeholder:'Một link ảnh cho cả bộ quân…',maxLength:400,autocomplete:'off'});
 all.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyUrl('*',all.value)}});
 BOX.appendChild(el('div',{className:'pskp'},el('div',{className:'pskpi'},el('b',{textContent:'Dùng chung một ảnh cho tất cả quân'}),all,
-el('div',{className:'pskrow'},btn('Dùng link',function(){applyUrl('*',all.value)},'go'),btn('📁 Tải ảnh',function(){pickFile('*')})))));
+el('div',{className:'pskrow'},btn('Dùng link',function(){applyUrl('*',all.value)},'go'),ib('Tải ảnh',function(){pickFile('*')},'',IC_DIR)))));
 PCS.forEach(function(p){
 var k=p[0],pv=el('div',{className:'pskpv'}),inp=el('input',{className:'in',type:'text',placeholder:'Link ảnh GitHub…',maxLength:400,autocomplete:'off'});
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyUrl(k,inp.value)}});
 ROWS[k]={pv:pv,inp:inp,def:p[2]};
 BOX.appendChild(el('div',{className:'pskp'},pv,el('div',{className:'pskpi'},el('b',{textContent:p[1]}),inp,
-el('div',{className:'pskrow'},btn('Dùng link',function(){applyUrl(k,inp.value)},'go'),btn('📁 Tải ảnh',function(){pickFile(k)}),btn('↺ Mặc định',function(){removePiece(k)})))));
+el('div',{className:'pskrow'},btn('Dùng link',function(){applyUrl(k,inp.value)},'go'),ib('Tải ảnh',function(){pickFile(k)},'',IC_DIR),btn('↺ Mặc định',function(){removePiece(k)})))));
 setPv(k)});
 var cb=el('input',{type:'checkbox',checked:!!CFG.show});
 cb.onchange=function(){CFG.show=cb.checked?1:0;save();redraw()};
@@ -6851,14 +6855,116 @@ function closePanel(){UI.classList.remove('on');redraw()}
 window.__pskEsc=function(){if(UI.classList.contains('on')){closePanel();return true}return false};
 
 /* nút mở panel: ở menu chọn chế độ + trong ván */
-var b1=btn('🎨 Texture quân cờ',function(){sfx();openPanel()},'btn alt');b1.id='pskOpen1';
+var b1=ib('Texture quân cờ',function(){sfx();openPanel()},'btn alt',IC_PAL);b1.id='pskOpen1';
 pmode.insertBefore(b1,pmode.lastElementChild);
-if(cvSc&&cvSc.parentNode){var b2=btn('🎨 Texture quân cờ',function(){sfx();openPanel()},'alt');b2.id='pskOpen2';
+if(cvSc&&cvSc.parentNode){var b2=ib('Texture quân cờ',function(){sfx();openPanel()},'alt',IC_PAL);b2.id='pskOpen2';
 cvSc.parentNode.insertBefore(el('div',{className:'olacts'},b2),cvSc)}
 
 window.__pSkin={draw:drawSkin,open:openPanel};
 setTimeout(function(){fetchUser(ME(),true)},2500);
 })();
 </script>
+<!-- ui-refresh-v1:start -->
+<style id="uiRefreshCss">
+/* ============ Bảng màu: dịu hơn, ít chói, thống nhất ============ */
+html:root:not([data-theme="x"]){
+  --bg:#0d1117;--panel:#141a24;--soft:#1b2330;--line:#27313f;
+  --ink:#e9ecf1;--mut:#8f9bb0;
+  --acc:#d4b25c;--acc-ink:#16120a;--acc2:#6fbf9d;--me:#222a38;
+}
+html body{
+  background:radial-gradient(1100px 600px at 50% -10%,#1a2333 0%,#0d1117 62%);
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+
+/* ============ Panel & tiêu đề ============ */
+html #ui{background:rgba(7,10,16,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html .panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);padding:26px 20px 20px;
+}
+html h1{font-size:34px;letter-spacing:.01em;font-weight:700}
+html h1::after{width:28px;height:2px;margin:12px auto 0;opacity:.9}
+html h2{font-size:21px;margin-bottom:14px}
+html p{color:var(--mut)}
+html .sub{margin:8px 0 18px}
+
+/* ============ Nút bấm: phẳng, rõ ràng ============ */
+html button.btn{
+  border-radius:12px;padding:13px 14px;font-weight:600;font-size:15px;
+  background:var(--acc);color:var(--acc-ink);border:1px solid transparent;
+  box-shadow:none;transition:background .15s,border-color .15s,transform .1s;
+}
+html button.btn:hover{filter:none;background:#dcbc6a}
+html button.btn:active{transform:scale(.985)}
+html button.btn.alt{background:var(--soft);color:var(--ink);border-color:var(--line)}
+html button.btn.alt:hover{background:#222c3b;border-color:#3a4658}
+html button.btn.good{background:var(--acc2);color:#08170f}
+html button.btn.big-btn{padding:15px;font-size:17px;border-radius:14px;box-shadow:0 8px 22px rgba(212,178,92,.16)}
+html .ibtn{height:50px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+html .ibtn:hover{background:#222c3b;border-color:#3a4658}
+
+/* ============ Danh sách chế độ, tab ============ */
+html .mode{border-radius:14px;padding:12px 14px;background:var(--soft);border:1px solid var(--line)}
+html .mode:hover,html .mode.cur{border-color:var(--acc);background:var(--me)}
+html .cat,html .gt button{border-color:var(--line)}
+html .cat{padding:4px;border-radius:14px;background:var(--soft)}
+html .cat button{border-radius:10px;font-weight:600}
+html .gt button{border-radius:12px;background:var(--soft);font-weight:600}
+html .gt button.sel{background:var(--me);border-color:var(--acc)}
+
+/* ============ HUD ============ */
+html #hud .b,html #hud .sp,html #pauseBtn,html #wrenchBtn,html #dvDown{
+  background:rgba(13,17,23,.55);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+
+/* ============ Input, bảng xếp hạng ============ */
+html .in{background:var(--soft);border:1px solid var(--line);border-radius:10px}
+html .in:focus{outline:2px solid var(--acc);outline-offset:0}
+html .lbw{border-color:var(--line);border-radius:14px}
+html .lbt th{background:var(--soft)}
+
+/* ============ Cờ vua / cờ tướng: giao diện tinh gọn ============ */
+html #cvPick,html #cvUI{background:#14181f;color:var(--ink)}
+html #cvSt{background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:15px}
+html #cvCv{border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+html #cvUI .olacts button:not(.alt),html #cvPick .btn.big-btn{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+html #cvUI .olacts button.alt,html #cvPick .btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+html #cvAdm{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+html .pbar{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+
+/* ============ Admin cờ: ĐIỆN THOẠI giữ nguyên (nằm dưới bàn cờ) ============ */
+/* ============ Admin cờ: MÁY TÍNH đặt bên cạnh bàn cờ ============ */
+@media (min-width:900px){
+  html #cvUI .olbox{
+    max-width:none;width:100%;
+    display:grid;
+    grid-template-columns:minmax(0,560px);
+    justify-content:center;
+    column-gap:28px;
+    align-items:start;
+  }
+  html #cvUI .olbox:has(#cvAdmBar.on){
+    grid-template-columns:minmax(0,560px) minmax(300px,380px);
+  }
+  html #cvUI .olbox > *{grid-column:1}
+  html #cvUI .olbox > #cvAdmBar{
+    grid-column:2;grid-row:1 / span 40;
+    align-self:start;position:sticky;top:8px;margin:0;
+  }
+  /* trên desktop luôn mở sẵn panel, ẩn nút bật/tắt */
+  html #cvAdmBar.on #cvAdmBtn{display:none}
+  html #cvAdmBar.on #cvAdm{
+    display:block;margin-top:0;
+    max-height:calc(100dvh - 24px);overflow-y:auto;
+    scrollbar-width:thin;
+  }
+  html #cvAdmBar.on #cvAdm::-webkit-scrollbar{display:block;width:8px}
+  html #cvAdmBar.on #cvAdm::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- ui-refresh-v1:end -->
 </body>
 </html>
