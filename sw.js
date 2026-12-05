@@ -1,7 +1,20 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v26';
+const VERSION = 'v28';
 const CACHE = 'sky-nohope-' + VERSION;
+
+/*PATCH:coi*/
+/* Gắn COOP/COEP để trang được "cô lập" (cross-origin isolated) => dùng được SharedArrayBuffer
+   cho Fairy-Stockfish đa luồng. Chỉ áp dụng cho file cùng domain (request ngoài vốn đã bỏ qua). */
+function coiWrap(res) {
+  try {
+    if (!res || res.status === 0 || res.type === 'opaque' || res.type === 'opaqueredirect') return res;
+    const h = new Headers(res.headers);
+    h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+    h.set('Cross-Origin-Opener-Policy', 'same-origin');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  } catch (err) { return res; }
+}
 const CORE = [
   './',
   './index.html',
@@ -29,7 +42,8 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-self.addEventListener('fetch', (e) => {
+self.addEventListener('fetch', (ev) => {
+  const e = { request: ev.request, respondWith: (p) => ev.respondWith(Promise.resolve(p).then(coiWrap)) }; /*PATCH:coi*/
   const req = e.request;
   if (req.method !== 'GET') return;
   if (req.headers.has('range')) return; // PFIX-range
