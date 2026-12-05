@@ -2668,6 +2668,109 @@ new MutationObserver(function(){if(e.animate)e.animate([{transform:'scale(1)'},{
 })();
 reset();$('pauseBtn').style.visibility='hidden';show('menu');
 if(myName&&bad(myName)){myName='';try{localStorage.removeItem('skyhop_name')}catch(e){}updNameBtn()}if(!myName){ret='menu';openName()}
+/* publicBgmPatch */
+(function(){
+'use strict';
+if(window.__BGMPUB)return;window.__BGMPUB=1;
+/* Lưu chung nhánh config/gbg (khóa bgm_*, giá trị "tên\nlink") để dùng lại quyền ghi của admin/mod */
+var LS='skyhop_bgm',MAX=30,pick='',busy=false,sig='';
+try{pick=localStorage.getItem(LS)||''}catch(e){}
+
+function lib(){
+  var S=(CF.v&&CF.v.gbg)||{};
+  return Object.keys(S).sort().map(function(id){
+    var v=S[id];if(!/^bgm_/.test(id)||typeof v!=='string')return null;
+    var i=v.indexOf('\n'),u=v.slice(i+1);
+    return i>=0&&SNDOK.test(u)?{id:id,name:v.slice(0,i)||'Nhạc',url:u}:null;
+  }).filter(Boolean);
+}
+function find(id){return lib().filter(function(t){return t.id===id})[0]||null}
+
+/* Bài người chơi chọn thay cho nhạc menu và nhạc khi chơi. Bài bị xóa -> tự về mặc định. */
+var oldRes=res;
+res=function(key){
+  if(isMus(key)&&pick){
+    var S=(CF.v&&CF.v.sounds)||{},t=find(pick);
+    if(t&&S.enabled!==false)return {u:fixUrl(t.url),vol:1,syn:false};
+  }
+  return oldRes.apply(this,arguments);
+};
+
+var box=h('div',{id:'bgmBox'}),
+    sel=h('select',{className:'in'}),
+    list=h('div',{}),
+    nameIn=h('input',{className:'in',placeholder:'Tên bài nhạc',maxLength:40}),
+    linkIn=h('input',{className:'in',placeholder:'Link hoặc đường dẫn (vd: sounds/bgm.mp3)'}),
+    msg=h('p',{}),
+    addBtn=btn('Thêm cho mọi người',add,'btn good'),
+    staffBox=h('div',{},h('div',{className:'row'},h('span',{textContent:'Quản lý nhạc công khai (admin / mod)'})),list,nameIn,linkIn,addBtn,msg);
+sel.setAttribute('aria-label','Chọn nhạc nền');
+box.append(h('div',{className:'row'},h('span',{textContent:'Chọn nhạc nền'})),sel,staffBox);
+var panel=$('settings'),done=panel.querySelector('[data-a="back"]');
+panel.insertBefore(box,done);
+/* không cho phím gõ trong ô nhập lọt xuống điều khiển game */
+box.addEventListener('keydown',function(e){e.stopPropagation()});
+
+sel.onchange=function(){
+  pick=sel.value;
+  try{if(pick)localStorage.setItem(LS,pick);else localStorage.removeItem(LS)}catch(e){}
+  musicTick();
+};
+
+function staff(){return !!(window.__isStaff&&window.__isStaff())}
+function draw(){
+  var L=lib(),s=staff(),k=JSON.stringify([L,s,pick]);
+  if(k===sig)return;sig=k;
+  sel.replaceChildren(h('option',{value:'',textContent:'Mặc định của game'}),
+    ...L.map(function(t){return h('option',{value:t.id,textContent:t.name})}));
+  sel.value=find(pick)?pick:'';
+  staffBox.hidden=!s;
+  list.replaceChildren(...L.map(function(t){
+    return h('div',{className:'bgmrow'},h('span',{textContent:t.name}),
+      btn('Nghe',function(){sndPreview('music',t.url,100)},'sm'),
+      btn('Xóa',function(){remove(t)},'sm'));
+  }));
+}
+
+/* mod bị admin vô hiệu hóa thì không được ghi tiếp */
+async function guard(){
+  if(!staff())throw new Error('Chưa đăng nhập admin / mod');
+  if(window.__isMod()&&await api('GET','config/modOff')===true)throw new Error('Tài khoản mod đã bị admin vô hiệu hóa.');
+}
+async function add(){
+  if(busy)return;
+  try{
+    var u=linkIn.value.trim(),n=nameIn.value.replace(/\s+/g,' ').trim();
+    if(!n)throw new Error('Nhập tên bài nhạc');
+    if(/^data:/i.test(u)||!SNDOK.test(u))throw new Error('Nhập link http(s) hoặc đường dẫn file .mp3/.ogg/.wav/.m4a...');
+    if(lib().length>=MAX)throw new Error('Tối đa '+MAX+' bài, hãy xóa bớt');
+    busy=true;msg.textContent='Đang lưu…';
+    await guard();
+    var id='bgm_'+Date.now().toString(36),val=n+'\n'+fixUrl(u);
+    await api('PUT','config/gbg/'+id,val,1);
+    setAt(CF,'/gbg/'+id,val);
+    nameIn.value=linkIn.value='';msg.textContent='✔ Đã thêm. Mọi người đều chọn được.';
+    draw();
+  }catch(e){msg.textContent='✖ '+((e&&e.message)||e)}
+  busy=false;
+}
+async function remove(t){
+  if(busy||!confirm('Xóa bài "'+t.name+'" của mọi người?'))return;
+  try{
+    busy=true;
+    await guard();
+    await api('DELETE','config/gbg/'+t.id,undefined,1);
+    setAt(CF,'/gbg/'+t.id,null);
+    msg.textContent='✔ Đã xóa.';
+    draw();musicTick();
+  }catch(e){msg.textContent='✖ '+((e&&e.message)||e)}
+  busy=false;
+}
+
+setInterval(function(){if(panel.classList.contains('on'))draw()},500);
+new MutationObserver(function(){if(panel.classList.contains('on'))draw()}).observe(panel,{attributes:true,attributeFilter:['class']});
+draw();
+})();
 requestAnimationFrame(loop);
 })();
 </script>
@@ -11854,5 +11957,12 @@ function go(){
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();
 </script>
+<style id="publicBgmCss">
+#bgmBox{margin-top:10px;text-align:left}
+#bgmBox .in{margin:6px 0 0}
+#bgmBox p{margin:6px 0 0;font-size:12px}
+#bgmBox .bgmrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700}
+#bgmBox .bgmrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 </body>
 </html>
