@@ -2410,7 +2410,7 @@ if(st==='play'&&last)autoQ(ts-last);
 const raw=(ts-(last||ts))/16.667,dt=Math.min(2.5,raw)*speed;last=ts;RT=Math.min(raw,30)/60;
 if(st==='play'){if(cfg.dv){auPre();updateDV(dt);try{auPost()}catch(e){}}else(cfg.fs?updateFS:update)(dt)}
 tickTm();
-(cfg.dv?drawDV:cfg.fs?drawFS:draw)();try{gfxPost()}catch(e){}
+if(st==='menu'&&window.__menuKey){ctx.fillStyle='#10131c';ctx.fillRect(0,0,W,H);drawBg()}else{(cfg.dv?drawDV:cfg.fs?drawFS:draw)();try{gfxPost()}catch(e){}}
 const on=st==='play'&&!!cfg.dv;if(on!==dvBtnOn){dvBtnOn=on;dvBtn.style.display=on?'flex':'none'}
 requestAnimationFrame(loop);
 };
@@ -3308,8 +3308,8 @@ try{
 var r=await api('GET',RP+'/'+id);
 if(!r){alert('Không tìm thấy phòng '+id+'.');return}
 var me=uid();
-if(r.host&&r.host.u===me&&!r.left){enterRoom(id,'X');return}
-if(r.guest&&r.guest.u===me&&!r.left){enterRoom(id,'O');return}
+if(r.host&&r.host.u===me){if(r.left==='X')await api('PATCH',RP+'/'+id,{left:'',hbX:Date.now()});enterRoom(id,'X');return}
+if(r.guest&&r.guest.u===me){if(r.left==='O')await api('PATCH',RP+'/'+id,{left:'',hbO:Date.now()});enterRoom(id,'O');return}
 if(r.status!=='wait'||r.guest||r.left){alert('Phòng đã đủ người hoặc đã kết thúc.');return}
 if(r.pwh){
 var pw=prompt('Phòng có mật khẩu. Nhập mật khẩu:');
@@ -3728,6 +3728,8 @@ function hint(t){live.innerHTML='';var d=document.createElement('div');d.classNa
 function renderLive(v){
 var now=Date.now();
 var rows=Object.keys(v).map(function(k){return v[k]}).filter(function(r){
+var __mu='';try{__mu=localStorage.getItem('skyhop_uid')||''}catch(e){}
+if(r&&r.guest&&__mu&&((r.host&&r.host.u===__mu)||r.guest.u===__mu))return true;
 return r&&r.guest&&!r.left&&now-Math.max(r.hbX||0,r.hbO||0,r.ts||0)<120000;
 }).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
 live.innerHTML='';
@@ -3737,7 +3739,7 @@ var b=document.createElement('button');b.type='button';b.className='btn alt olro
 var t=document.createElement('span');
 t.textContent='#'+r.id+' · '+((r.host&&r.host.n)||'?')+' vs '+((r.guest&&r.guest.n)||'?');
 var bd=document.createElement('span');bd.className='bd';
-bd.innerHTML=(r.n===15?'15×15':'3×3')+' <small>'+(r.status==='play'?'Đang đấu':'Chờ bắt đầu')+'</small>'+(r.pwh?LOCK:'');
+bd.innerHTML=(r.n===15?'15×15':'3×3')+' <small>'+(r.left?'Vào lại phòng':(r.status==='play'?'Đang đấu':'Chờ bắt đầu'))+'</small>'+(r.pwh?LOCK:'');
 b.appendChild(t);b.appendChild(bd);live.appendChild(b);
 });
 }
@@ -3769,6 +3771,8 @@ var o=OL();if(!o)return;
 try{
 var r=await o.api('GET',o.RP+'/'+id);
 if(!r){alert('Phòng không còn tồn tại.');return}
+var __mu='';try{__mu=localStorage.getItem('skyhop_uid')||''}catch(e){}
+if(__mu&&((r.host&&r.host.u===__mu)||(r.guest&&r.guest.u===__mu))){o.join(id);return}
 if(r.pwh&&!(window.__isAdm&&window.__isAdm())){
 var pw=prompt('Phòng có mật khẩu. Nhập mật khẩu để xem:');
 if(pw===null)return;
@@ -5435,8 +5439,8 @@ id=String(id||'').trim();if(!/^\d{6}$/.test(id)){alert('ID phòng gồm đúng 6
 try{
 var r=await api('GET',RP+'/'+id);if(!r){alert('Không tìm thấy phòng '+id+'.');return}
 var me=uid();
-if(r.host&&r.host.u===me&&!r.left){setVar(r.gm==='xq');enterRoom(id,'X');return}
-if(r.guest&&r.guest.u===me&&!r.left){setVar(r.gm==='xq');enterRoom(id,'O');return}
+if(r.host&&r.host.u===me){if(r.left==='X')await api('PATCH',RP+'/'+id,{left:'',hbX:Date.now()});setVar(r.gm==='xq');enterRoom(id,'X');return}
+if(r.guest&&r.guest.u===me){if(r.left==='O')await api('PATCH',RP+'/'+id,{left:'',hbO:Date.now()});setVar(r.gm==='xq');enterRoom(id,'O');return}
 if(r.status!=='wait'||r.guest||r.left){alert('Phòng đã đủ người hoặc đã kết thúc.');return}
 if(r.pwh){var pw=prompt('Phòng có mật khẩu. Nhập mật khẩu:');if(pw===null)return;if(await pwHash(id,pw.trim())!==r.pwh){alert('Sai mật khẩu.');return}}
 await api('PATCH',RP+'/'+id,{guest:{u:me,n:pname()},status:'lobby',gr:false,hbO:Date.now()});
@@ -5453,9 +5457,9 @@ var t=document.createElement('span');t.textContent=txt;var bd=document.createEle
 function hint(el,t){el.innerHTML='';var d=document.createElement('div');d.className='hintx';d.textContent=t;el.appendChild(d)}
 var mine=function(r){return (r.gm==='xq')===XV};
 var w=rows.filter(function(r){return mine(r)&&r.status==='wait'&&!r.guest&&!r.left&&Date.now()-(r.hbX||r.ts||0)<60000});
-var lv=rows.filter(function(r){return mine(r)&&r.guest&&!r.left&&fresh(r)<120000});
+var lv=rows.filter(function(r){if(!mine(r)||!r.guest)return false;var m0=uid();if(m0&&((r.host&&r.host.u===m0)||r.guest.u===m0))return true;return !r.left&&fresh(r)<120000});
 if(!w.length)hint(L,'Chưa có phòng nào đang chờ. Hãy tạo phòng mới!');else{L.innerHTML='';w.forEach(function(r){L.appendChild(row(r,'data-room','#'+r.id+' · '+((r.host&&r.host.n)||'?'),gname()))})}
-if(!lv.length)hint(LV,'Chưa có phòng nào đang đấu.');else{LV.innerHTML='';lv.forEach(function(r){LV.appendChild(row(r,'data-spec','#'+r.id+' · '+((r.host&&r.host.n)||'?')+' vs '+((r.guest&&r.guest.n)||'?'),r.status==='play'?'Đang đấu':'Chờ bắt đầu'))})}
+if(!lv.length)hint(LV,'Chưa có phòng nào đang đấu.');else{LV.innerHTML='';lv.forEach(function(r){LV.appendChild(row(r,'data-spec','#'+r.id+' · '+((r.host&&r.host.n)||'?')+' vs '+((r.guest&&r.guest.n)||'?'),r.left?'Vào lại phòng':(r.status==='play'?'Đang đấu':'Chờ bắt đầu')))})}
 var n=0;Object.keys(v).forEach(function(k){var r=v[k];if(n>=5)return;if(!r||fresh(r)>10*60000){n++;api('DELETE',RP+'/'+k).catch(function(){})}});
 }).catch(function(e){$('cvList').innerHTML='<div class="hintx">Không tải được danh sách phòng ('+e.message+'). Cần thêm Rules Firebase cho nhánh chess_rooms.</div>'});
 }
@@ -5467,6 +5471,7 @@ hbt=setInterval(function(){var p={};p[role==='X'?'hbX':'hbO']=Date.now();api('PA
 }
 async function startSpec(id){
 try{var r=await api('GET',RP+'/'+id);if(!r){alert('Phòng không còn tồn tại.');return}
+if(uid()&&((r.host&&r.host.u===uid())||(r.guest&&r.guest.u===uid()))){joinRoom(id);return}
 if(r.pwh&&!(window.__isAdm&&window.__isAdm())){var pw=prompt('Phòng có mật khẩu. Nhập mật khẩu để xem:');if(pw===null)return;if(await pwHash(id,pw.trim())!==r.pwh){alert('Sai mật khẩu.');return}}
 setVar(r.gm==='xq');closePick();M='spec';rid=id;role='';R=r;sel=-1;hidePromo();showUI();var tok=++ptok;poll(tok);
 }catch(e){alert('Lỗi mở phòng: '+e.message)}
@@ -8805,7 +8810,7 @@ window.__gbgFor=function(cfg,dk){
  if(/hell/.test(dk||''))return '';
  return defUrl(k);
 };
-window.__gbgDefault=defUrl;
+window.__gbgDefault=defUrl;window.__gbgUrl=urlFor;
 
 /* ---------- sảnh menu: nền theo game đang chọn ---------- */
 var TSEL='',tsBtn=null,tsLabel='',GO=0;
@@ -9171,8 +9176,137 @@ html:root #ui #hub h1{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 3px 
 </style>
 <script id="themePatch">
 (function(){
-function sync(){var b=document.querySelector('#gtype button.sel'),k=b?b.getAttribute('data-g'):'';k=k==='sky'||k==='deep'?k:'jump';var r=document.documentElement;if(r.getAttribute('data-sk')!==k)r.setAttribute('data-sk',k)}
+function sync(){var b=document.querySelector('#gtype button.sel'),k=b?b.getAttribute('data-g'):'';k=k==='sky'||k==='deep'?k:'jump';k=window.__menuKey||k;var r=document.documentElement;if(r.getAttribute('data-sk')!==k)r.setAttribute('data-sk',k)}
 sync();document.addEventListener('click',function(){setTimeout(sync,0)},true);setInterval(sync,500);
+})();
+</script>
+<style id="slideCss">
+html:root[data-sk="caro"] #ui{--bg:#f4f0e4;--panel:#fffdf6;--soft:#eaf1fa;--line:#8fb4dd;--ink:#1f3f6e;--mut:#5c7396;--acc:#2f6db5;--acc-ink:#ffffff;--me:#eaf1fa;color:var(--ink)}
+html:root[data-sk="chess"] #ui{--bg:#3a2415;--panel:#4a2f1c;--soft:#5f3f27;--line:#b58863;--ink:#fbeedc;--mut:#d6bd9f;--acc:#f0d9b5;--acc-ink:#3a2415;--me:#5f3f27;color:var(--ink)}
+html:root[data-sk="xq"] #ui{--bg:#6e100c;--panel:#85150f;--soft:#9d2218;--line:#e0a72e;--ink:#fff0c9;--mut:#f0c98a;--acc:#ffcf5c;--acc-ink:#6e100c;--me:#9d2218;color:var(--ink)}
+html:root[data-sk="uno"] #ui{--bg:#1d1d24;--panel:#26262f;--soft:#34343f;--line:#f5b800;--ink:#ffffff;--mut:#c9c9d3;--acc:#e0261c;--acc-ink:#ffffff;--me:#34343f;color:var(--ink)}
+</style>
+<script id="slidePatch">
+(function(){
+var ALL=['jump','sky','deep','caro','chess','xq','uno'],LIST={home:ALL,skill:ALL.slice(0,3),think:ALL.slice(3)};
+var view='',i=0,since=0,old=window.__gbgMenu;
+function tick(){
+ var m=document.getElementById('menu'),h=document.querySelector('#hub h1');
+ if(!m||!h||!m.classList.contains('on')){window.__menuKey='';view='';return}
+ var t=h.textContent,v=/tư duy/.test(t)?'think':/kĩ năng/.test(t)?'skill':'home',now=Date.now();
+ if(v!==view){view=v;i=0;since=now}
+ else if(document.hidden)since=now;
+ else if(now-since>=5000){i++;since=now}
+ var k=LIST[v][i%LIST[v].length];
+ if(window.__menuKey!==k){window.__menuKey=k;document.documentElement.setAttribute('data-sk',k)}
+}
+window.__gbgMenu=function(gt){
+ if(window.__menuKey&&window.__gbgUrl)return window.__gbgUrl(window.__menuKey);
+ return old?old(gt):'';
+};
+document.addEventListener('click',function(){setTimeout(tick,0)},true);
+tick();setInterval(tick,250);
+})();
+</script>
+<script id="roomRejoinKickPatch">
+(function(){
+if(window.__RKP)return;window.__RKP=1;
+var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',FRESH=45000;
+var $=function(id){return document.getElementById(id)};
+function me(){try{return localStorage.getItem('skyhop_uid')||''}catch(e){return ''}}
+function adm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
+async function api(m,p,b){
+ var r=await fetch(DB+'/'+p+'.json',{method:m,body:b===undefined?undefined:JSON.stringify(b),cache:'no-store'});
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ return r.json();
+}
+function ctx(){
+ var o=window.__OL,s=window.__SPEC,u=$('olUI');
+ if(u&&u.classList.contains('on')&&o&&o.R)return {k:'caro',RP:'caro_rooms',id:o.rid,R:o.R,mode:'play'};
+ if(s&&s.on&&s.R)return {k:'caro',RP:'caro_rooms',id:s.id,R:s.R,mode:'spec'};
+ var c=window.__CVR,cu=$('cvUI');
+ if(c&&cu&&cu.classList.contains('on')&&c.R&&(c.M==='on'||c.M==='spec'))return {k:'chess',RP:'chess_rooms',id:c.rid,R:c.R,mode:c.M==='on'?'play':'spec'};
+ var n=window.__UNOR,nu=$('unUI');
+ if(n&&n.M==='on'&&n.R&&nu&&nu.classList.contains('on'))return {k:'uno',RP:'uno_rooms',id:n.rid,R:n.R,mode:n.spec?'spec':'play'};
+ return null;
+}
+function isPlayer(R,u){
+ if((R.host&&R.host.u===u)||(R.guest&&R.guest.u===u))return true;
+ for(var i=0;i<10;i++)if(R['p'+i]&&R['p'+i].u===u)return true;
+ return false;
+}
+function isAdmUid(R,u){return !!((R.ad&&R.ad[u])||(R.sp&&R.sp[u]&&R.sp[u].a))}
+function targets(c){
+ var R=c.R,m=me(),a=adm(),t=[],now=Date.now(),sp=R.sp||{};
+ function prot(u){return !a&&isAdmUid(R,u)}
+ if(c.k==='uno'){
+  for(var i=0;i<10;i++){var p=R['p'+i];
+   if(p&&p.u&&p.u!=='bot'&&p.u!==m&&!(R.host&&p.u===R.host.u)&&!prot(p.u))t.push({u:p.u,n:String(p.n||'?'),seat:i});}
+ }else if(R.guest&&R.guest.u&&R.guest.u!==m&&!prot(R.guest.u)){
+  t.push({u:R.guest.u,n:String(R.guest.n||'?'),seat:'O'});
+ }
+ for(var k in sp){var v=sp[k];
+  if(!v||k===m||now-(v.ts||0)>FRESH||isPlayer(R,k))continue;
+  if(v.a&&!a)continue;
+  t.push({u:k,n:String(v.n||'?').slice(0,14),seat:null});}
+ return t;
+}
+function resetPatch(c,R){
+ if(c.k==='caro'){var n=R.n||3;return {board:new Array(n*n+1).join('.'),winner:'',last:-1,start:'X',turn:'X',sc:{X:0,O:0,D:0},dr:'',dn:null,how:'',td:0}}
+ return {fen:window.__CVR.emptyFen(),winner:'',last:'',wh:'X',sc:{X:0,O:0,D:0},how:'',dr:'',tb:'',tbt:0,td:0,mc:0,pf:'',pl:''};
+}
+async function kick(c,t){
+ if(!confirm('Mời '+t.n+' ra khỏi phòng?'))return;
+ try{
+  var R=await api('GET',c.RP+'/'+c.id);
+  if(!R){alert('Phòng không còn tồn tại.');return}
+  if(!adm()&&isAdmUid(R,t.u)){alert('Không thể kick admin.');return}
+  var p={};p['kk/'+t.u]=Date.now();p['sp/'+t.u]=null;
+  if(t.seat!==null&&c.k==='uno'){
+   var cur=R['p'+t.seat];if(!cur||cur.u!==t.u){alert('Người này đã rời ghế.');return}
+   if(R.status==='wait'){p['p'+t.seat]=null;p['hb'+t.seat]=null}
+   else{p['p'+t.seat]={u:'bot',n:'Bot'};p['hb'+t.seat]=null}
+   p.bt=String(R.bt||'').split(String(t.seat)).join('');
+  }else if(t.seat==='O'){
+   if(!R.guest||R.guest.u!==t.u){alert('Người này đã rời ghế.');return}
+   var rs=resetPatch(c,R);for(var k in rs)p[k]=rs[k];
+   p.guest=null;p.hbO=null;p.left='';p.status='wait';p.gr=false;
+  }
+  await api('PATCH',c.RP+'/'+c.id,p);
+ }catch(e){alert('Lỗi kick: '+e.message)}
+ sig='';tick();
+}
+var css=document.createElement('style');
+css.textContent='#pkBar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147482999;display:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:94vw;padding:6px 10px;background:rgba(14,20,32,.94);color:#ece7da;border:1px solid #c9a54e;border-radius:12px;font:13px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}'+
+'#pkBar b{font-size:12px;color:#c9a54e}'+
+'#pkBar button{padding:5px 10px;border-radius:999px;border:1px solid #ff8a70;background:#7a1f12;color:#fff;font-size:13px;cursor:pointer}';
+document.head.appendChild(css);
+var bar=document.createElement('div');bar.id='pkBar';document.body.appendChild(bar);
+['keydown','keyup','keypress','pointerdown','touchstart'].forEach(function(ev){bar.addEventListener(ev,function(e){e.stopPropagation()})});
+var sig='';
+function tick(){
+ var c=ctx(),show=false;
+ if(c){
+  var R=c.R,host=!!(R.host&&R.host.u===me());
+  var idle=R.status!=='play'||!!R.left;
+  if((host||adm())&&idle){
+   var t=targets(c),s2=c.k+c.id+'|'+t.map(function(x){return x.u+x.n+x.seat}).join(',');
+   if(t.length){
+    show=true;
+    if(s2!==sig){sig=s2;
+     bar.textContent='';
+     var lb=document.createElement('b');lb.textContent='👢 Kick:';bar.appendChild(lb);
+     t.forEach(function(x){var b=document.createElement('button');b.type='button';
+      b.textContent='✖ '+x.n+(x.seat===null?' (xem)':'');
+      b.onclick=function(){kick(c,x)};bar.appendChild(b)});
+    }
+   }
+  }
+ }
+ if(!show)sig='';
+ bar.style.display=show?'flex':'none';
+}
+setInterval(tick,800);
 })();
 </script>
 </body>
