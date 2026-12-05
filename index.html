@@ -280,7 +280,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.27+[STOCKFISH ADDED]</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.28+[STOCKFISH ADDED]</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -671,7 +671,7 @@ me.addEventListener('patch',e=>apply(e,1));
 ['cancel','auth_revoked'].forEach(n=>me.addEventListener(n,()=>{if(es===me)setTimeout(open,3000)}));
 me.onerror=()=>{if(me.readyState===2&&es===me)setTimeout(open,3000)};
 };
-const wake=()=>{if(!document.hidden){open();full()}};
+const wake=()=>{if(document.hidden){try{if(es){es.close();es=null}}catch(e){}}else{open();full()}};
 open();
 setInterval(()=>{if(!document.hidden&&Date.now()-seen>50000){open();full()}},10000);
 if(path==='lb')setInterval(()=>{if(!document.hidden)full()},15000);
@@ -3580,7 +3580,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.5-ver.27+[STOCKFISH LEVELS + EVAL BAR]</div>
+<div class="chver">Phiên bản 2026.12.5-ver.28+[STOCKFISH LEVELS + EVAL BAR]</div>
 </div>
 </div>
 <script>
@@ -9634,7 +9634,7 @@ window.__gbgTab=function(out,h,btn){
   out.push(h('h4',{textContent:g[1]}),h('div',{className:'rw'},sel),info);
  });
 };
-apply();pull();stream();
+/*fixConnV1*/apply();pull();
 setInterval(function(){if(!document.hidden)pull()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
 })();
