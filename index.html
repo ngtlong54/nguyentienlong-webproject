@@ -7281,7 +7281,7 @@ function h(t,a,k){var e=document.createElement(t);
  if(a)for(var x in a){if(x==='text')e.textContent=a[x];else if(x.slice(0,2)==='on')e[x]=a[x];else e.setAttribute(x,a[x])}
  (k||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
 
-function isPlayer(R,u){if((R.host&&R.host.u===u)||(R.guest&&R.guest.u===u))return true;for(var i=0;i<4;i++)if(R['p'+i]&&R['p'+i].u===u)return true;return false}
+function isPlayer(R,u){if((R.host&&R.host.u===u)||(R.guest&&R.guest.u===u))return true;for(var i=0;i<10;i++)if(R['p'+i]&&R['p'+i].u===u)return true;return false}
 function isAdmUid(R,u){return !!((R.ad&&R.ad[u])||(R.sp&&R.sp[u]&&R.sp[u].a))}
 /* kick: seat = null nếu là người xem */
 async function doKick(c,u,name,seat){
@@ -7303,7 +7303,7 @@ async function doUnoSeat(c,sp,seat){
   if(old&&R.host&&old.u===R.host.u)p.host=who;
   await api('PATCH',c.g.RP+'/'+c.id,p);say('Đã cho '+who.n+' vào ghế '+(seat+1)+'.')}catch(e){say('Lỗi đổi người: '+e.message)}
  tick()}
-function seated(R,u){for(var i=0;i<4;i++)if(R['p'+i]&&R['p'+i].u===u)return true;return false}
+function seated(R,u){for(var i=0;i<10;i++)if(R['p'+i]&&R['p'+i].u===u)return true;return false}
 function kickBtn(c,u,name,seat){return h('button',{type:'button','class':'rb red',text:'✖ Kick '+name,onclick:function(){doKick(c,u,name,seat)}})}
 function spList(R){var o=[],now=Date.now(),sp=R.sp||{};
  for(var k in sp){var v=sp[k];if(!v||now-(v.ts||0)>FRESH)continue;
@@ -7411,7 +7411,7 @@ function tick(){
  if(!st.open)return;
  var R=c.R;
  var sig=[c.key,c.id,c.mode,c.role,isAdm()?1:0,R.status,R.left||'',(R.host&&R.host.u)||'',(R.guest&&R.guest.u)||'',
-  spList(R).map(function(x){return x.u+x.n+x.a}).join(','),[0,1,2,3].map(function(i){var p=R['p'+i];return p?p.u+p.n:''}).join(','),st.msg,st.err].join('|');
+  spList(R).map(function(x){return x.u+x.n+x.a}).join(','),[0,1,2,3,4,5,6,7,8,9].map(function(i){var p=R['p'+i];return p?p.u+p.n:''}).join(','),st.msg,st.err].join('|');
  if(sig===st.sig)return;st.sig=sig;build(c);
 }
 setInterval(tick,700);
@@ -7486,7 +7486,7 @@ function finish(S,s){S.rk=String(S.rk||'')+s;if(S.n-S.rk.length<=1){for(var i=0;
 function can(S,c){return c.charAt(0)==='k'||c.charAt(0)===S.col||c.charAt(1)===S.top.charAt(1)}
 function drawN(S,s,k){var got=[];if(S.uw===s)S.uw=-1;
 while(k-->0){
-if(!S.dk.length){if(!S.ds.length)break;S.dk=shuf(S.ds);S.ds=[]}
+if(!S.dk.length){S.dk=shuf(S.ds.length<20?S.ds.concat(deck()):S.ds);S.ds=[]}
 got.push(S.dk.shift())}
 S.h[s]=S.h[s].concat(got);return got}
 function playable(S,s){return S.h[s].filter(function(c){return (!S.dw||c===S.dw)&&can(S,c)})}
@@ -7555,7 +7555,7 @@ var p={dk:a2s(S.dk),ds:a2s(S.ds),top:S.top,col:S.col,t:S.t,dr:S.dr,dw:S.dw,win:S
 for(i=0;i<S.n;i++)p['h'+i]=a2s(S.h[i]);
 if(S.win>=0){
 var sc=String((R&&R.sc)||'0,0,0,0').split(',').map(Number);
-while(sc.length<4)sc.push(0);
+while(sc.length<Math.max(4,S.n))sc.push(0);
 sc[S.win]=(sc[S.win]||0)+1;p.sc=sc.join(',');p.status='done'}
 else p.status='play';
 return p}
@@ -7597,11 +7597,11 @@ if(a==='T')return n+' hết giờ — tự bốc bài';
 if(a==='A')return n+' (admin) '+({g:'cho thêm bài',z:'dùng tia sét ⚡',t:'đổi lá trên cùng',s:'đổi lượt',r:'đảo chiều',c:'đổi màu',k:'bỏ lượt',n:'bắt bốc bài',l:'đổi thời gian lượt',m:'tráo bài',x:'chia lại bài'}[p[2]]||'can thiệp');
 return ''}
 var CFG={nb:2,mx:4},SC={win:0,lose:0};
-try{var o=JSON.parse(localStorage.getItem('skynohope_uno')||'{}');if(o.nb>=1&&o.nb<=3)CFG.nb=o.nb|0;if(o.mx>=2&&o.mx<=4)CFG.mx=o.mx|0}catch(e){}
+try{var o=JSON.parse(localStorage.getItem('skynohope_uno')||'{}');if(o.nb>=1&&o.nb<=9)CFG.nb=o.nb|0;if(o.mx>=2&&o.mx<=10)CFG.mx=o.mx|0}catch(e){}
 try{var o2=JSON.parse(localStorage.getItem('skynohope_uno_score')||'null');if(o2&&o2.win>=0&&o2.lose>=0)SC=o2}catch(e){}
 function saveCfg(){try{localStorage.setItem('skynohope_uno',JSON.stringify(CFG));localStorage.setItem('skynohope_uno_score',JSON.stringify(SC))}catch(e){}}
 
-var wp=document.createElement('div');wp.innerHTML="<div id=\"unPick\" class=\"olov\" role=\"dialog\" aria-label=\"UNO\">\n<div class=\"olbox\">\n<h2>UNO</h2>\n<div class=\"opstep on\" id=\"unMode\">\n<button type=\"button\" class=\"btn big-btn\" data-op=\"off\">Chơi với Bot<small>Đấu với 1–3 máy ngay trên thiết bị</small></button>\n<button type=\"button\" class=\"btn big-btn\" data-op=\"on\">Chơi Online<small>2–4 người, tạo phòng hoặc vào phòng</small></button>\n<button type=\"button\" class=\"btn alt\" data-op=\"close\">← Quay lại</button>\n</div>\n<div class=\"opstep\" id=\"unOff\">\n<div class=\"cr-seg\" id=\"unBots\"><button type=\"button\" data-b=\"1\">1 Bot</button><button type=\"button\" data-b=\"2\">2 Bot</button><button type=\"button\" data-b=\"3\">3 Bot</button></div>\n<button type=\"button\" class=\"btn big-btn\" data-op=\"start\">Bắt đầu</button>\n<p class=\"unh\" id=\"unScore\"></p>\n<button type=\"button\" class=\"btn alt\" data-op=\"back\">← Quay lại</button>\n</div>\n<div class=\"opstep\" id=\"unOn\">\n<div class=\"olsec\"><b>Tạo phòng mới</b>\n<div class=\"cr-seg\" id=\"unMx\"><button type=\"button\" data-m=\"2\">2 người</button><button type=\"button\" data-m=\"3\">3 người</button><button type=\"button\" data-m=\"4\">4 người</button></div>\n<input class=\"in\" id=\"unPw\" maxlength=\"20\" autocomplete=\"off\" placeholder=\"Mật khẩu (để trống = không cần)\">\n<button type=\"button\" class=\"btn good\" data-op=\"create\">Tạo phòng</button></div>\n<div class=\"olsec\"><b>Vào phòng bằng ID</b>\n<input class=\"in\" id=\"unId\" maxlength=\"6\" inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"ID phòng (6 chữ số)\">\n<button type=\"button\" class=\"btn\" data-op=\"join\">Vào phòng</button></div>\n<div class=\"olhead\"><span>Phòng đang chờ</span><button type=\"button\" data-op=\"refresh\">Làm mới</button></div>\n<div id=\"unList\"></div>\n<button type=\"button\" class=\"btn alt\" data-op=\"back\">← Quay lại</button>\n</div>\n</div>\n</div>\n<div id=\"unUI\" class=\"olov\" role=\"dialog\" aria-label=\"Bàn UNO\">\n<div class=\"olbox\">\n<h2 id=\"unT\">UNO</h2>\n<div id=\"unLobby\" style=\"display:none\">\n<div class=\"unh\">Mã phòng</div><div class=\"uno-id\" id=\"unRid\"></div>\n<div id=\"unPls\"></div>\n<div class=\"unh\" id=\"unLh\"></div>\n<div class=\"olacts\"><button type=\"button\" id=\"unAddBot\" class=\"alt\">+ Bot</button><button type=\"button\" id=\"unGo\">Bắt đầu</button></div>\n</div>\n<div id=\"unGame\">\n<div id=\"unOpp\" class=\"uno-opp\"></div>\n<div id=\"unSt\"></div>\n<div id=\"unMsg\"></div>\n<div id=\"unTbl\"></div>\n<div id=\"unCol\"><b>Chọn màu</b><div class=\"cp\"></div><button type=\"button\" class=\"btn alt\" id=\"unColX\">Hủy</button></div>\n<div id=\"unHand\"></div>\n<div class=\"olacts\"><button type=\"button\" id=\"unUno\" class=\"alt\">UNO!</button><button type=\"button\" id=\"unPass\" class=\"alt\">Bỏ lượt</button></div>\n<div id=\"unLog\"></div>\n</div>\n<div class=\"olacts\"><button type=\"button\" id=\"unNew\">Ván mới</button><button type=\"button\" id=\"unExit\" class=\"alt\">Thoát</button></div>\n</div>\n</div>";
+var wp=document.createElement('div');wp.innerHTML="<div id=\"unPick\" class=\"olov\" role=\"dialog\" aria-label=\"UNO\">\n<div class=\"olbox\">\n<h2>UNO</h2>\n<div class=\"opstep on\" id=\"unMode\">\n<button type=\"button\" class=\"btn big-btn\" data-op=\"off\">Chơi với Bot<small>Đấu với 1–9 máy ngay trên thiết bị</small></button>\n<button type=\"button\" class=\"btn big-btn\" data-op=\"on\">Chơi Online<small>2–4 người, tạo phòng hoặc vào phòng</small></button>\n<button type=\"button\" class=\"btn alt\" data-op=\"close\">← Quay lại</button>\n</div>\n<div class=\"opstep\" id=\"unOff\">\n<div class=\"cr-seg\" id=\"unBots\"><button type=\"button\" data-b=\"1\">1 Bot</button><button type=\"button\" data-b=\"2\">2 Bot</button><button type=\"button\" data-b=\"3\">3 Bot</button><button type=\"button\" data-b=\"4\">4 Bot</button><button type=\"button\" data-b=\"5\">5 Bot</button><button type=\"button\" data-b=\"6\">6 Bot</button><button type=\"button\" data-b=\"7\">7 Bot</button><button type=\"button\" data-b=\"8\">8 Bot</button><button type=\"button\" data-b=\"9\">9 Bot</button></div>\n<button type=\"button\" class=\"btn big-btn\" data-op=\"start\">Bắt đầu</button>\n<p class=\"unh\" id=\"unScore\"></p>\n<button type=\"button\" class=\"btn alt\" data-op=\"back\">← Quay lại</button>\n</div>\n<div class=\"opstep\" id=\"unOn\">\n<div class=\"olsec\"><b>Tạo phòng mới</b>\n<div class=\"cr-seg\" id=\"unMx\"><button type=\"button\" data-m=\"2\">2 người</button><button type=\"button\" data-m=\"3\">3 người</button><button type=\"button\" data-m=\"4\">4 người</button><button type=\"button\" data-m=\"5\">5 người</button><button type=\"button\" data-m=\"6\">6 người</button><button type=\"button\" data-m=\"7\">7 người</button><button type=\"button\" data-m=\"8\">8 người</button><button type=\"button\" data-m=\"9\">9 người</button><button type=\"button\" data-m=\"10\">10 người</button></div>\n<input class=\"in\" id=\"unPw\" maxlength=\"20\" autocomplete=\"off\" placeholder=\"Mật khẩu (để trống = không cần)\">\n<button type=\"button\" class=\"btn good\" data-op=\"create\">Tạo phòng</button></div>\n<div class=\"olsec\"><b>Vào phòng bằng ID</b>\n<input class=\"in\" id=\"unId\" maxlength=\"6\" inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"ID phòng (6 chữ số)\">\n<button type=\"button\" class=\"btn\" data-op=\"join\">Vào phòng</button></div>\n<div class=\"olhead\"><span>Phòng đang chờ</span><button type=\"button\" data-op=\"refresh\">Làm mới</button></div>\n<div id=\"unList\"></div>\n<button type=\"button\" class=\"btn alt\" data-op=\"back\">← Quay lại</button>\n</div>\n</div>\n</div>\n<div id=\"unUI\" class=\"olov\" role=\"dialog\" aria-label=\"Bàn UNO\">\n<div class=\"olbox\">\n<h2 id=\"unT\">UNO</h2>\n<div id=\"unLobby\" style=\"display:none\">\n<div class=\"unh\">Mã phòng</div><div class=\"uno-id\" id=\"unRid\"></div>\n<div id=\"unPls\"></div>\n<div class=\"unh\" id=\"unLh\"></div>\n<div class=\"olacts\"><button type=\"button\" id=\"unAddBot\" class=\"alt\">+ Bot</button><button type=\"button\" id=\"unGo\">Bắt đầu</button></div>\n</div>\n<div id=\"unGame\">\n<div id=\"unOpp\" class=\"uno-opp\"></div>\n<div id=\"unSt\"></div>\n<div id=\"unMsg\"></div>\n<div id=\"unTbl\"></div>\n<div id=\"unCol\"><b>Chọn màu</b><div class=\"cp\"></div><button type=\"button\" class=\"btn alt\" id=\"unColX\">Hủy</button></div>\n<div id=\"unHand\"></div>\n<div class=\"olacts\"><button type=\"button\" id=\"unUno\" class=\"alt\">UNO!</button><button type=\"button\" id=\"unPass\" class=\"alt\">Bỏ lượt</button></div>\n<div id=\"unLog\"></div>\n</div>\n<div class=\"olacts\"><button type=\"button\" id=\"unNew\">Ván mới</button><button type=\"button\" id=\"unExit\" class=\"alt\">Thoát</button></div>\n</div>\n</div>";
 while(wp.firstChild)wrap.appendChild(wp.firstChild);
 var st=document.createElement('style');st.id='unoCss';st.textContent="#unPick{z-index:37}#unUI{z-index:38}\n#unUI .olbox{max-width:520px}\n#unUI h2{margin:4px 0 6px}\n.uno-opp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}\n.uno-o{padding:6px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;border:2px solid transparent}\n.uno-o.on{border-color:var(--acc);background:var(--me)}\n.uno-o small{display:inline;margin-left:4px;font-size:12px}\n#unSt{margin:8px 0 2px;font-weight:800;font-size:17px;min-height:24px}\n#unMsg{min-height:18px;font-size:13px;font-weight:700;color:var(--mut)}\n#unTbl{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}\n#unTbl .uno-inf{font-size:12px;font-weight:700;color:var(--mut);text-align:center;min-width:64px}\n.uc{position:relative;flex:none;width:54px;height:80px;border-radius:9px;border:3px solid #fff;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}\n.uc b{font-size:24px;text-shadow:0 2px 0 rgba(0,0,0,.28);transform:rotate(-8deg)}\n.uc i{position:absolute;font-style:normal;font-size:11px}\n.uc i.tl{top:2px;left:4px}.uc i.br{bottom:2px;right:4px;transform:rotate(180deg)}\n.uc.k-r{background:#e53935}.uc.k-y{background:#f9a825}.uc.k-g{background:#43a047}.uc.k-b{background:#1e88e5}\n.uc.k-k{background:conic-gradient(#e53935 0 25%,#f9a825 0 50%,#43a047 0 75%,#1e88e5 0)}\n.uc.back{background:#1d1d1f}.uc.back b{color:#e53935;font-size:15px;transform:rotate(-18deg);text-shadow:none}\n.uc.big{width:64px;height:96px}.uc.big b{font-size:30px}\n#unHand{display:flex;gap:6px;overflow-x:auto;padding:16px 6px 10px;margin:0 -4px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}\n#unHand .uc.ok{transform:translateY(-10px);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 8px 16px rgba(0,0,0,.45);cursor:pointer}\n#unHand .uc.no{filter:brightness(.5)}\n#unTbl .uc.ok{box-shadow:0 0 0 4px var(--acc);cursor:pointer}\n#unCol{display:none;margin:6px 0;text-align:center}\n#unCol.on{display:block}\n#unCol .cp{display:flex;gap:10px;justify-content:center;margin:8px 0}\n#unCol .cp button{width:56px;height:56px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35)}\n#unUno.on{background:#e53935;color:#fff}\n#unUno.hot{animation:unpulse .9s ease-in-out infinite}\n@keyframes unpulse{50%{transform:scale(1.07)}}\n#unLog{margin-top:10px;font-size:13px;color:var(--mut);font-weight:700;min-height:18px}\n.uno-pl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;margin:6px 0;border-radius:12px;background:var(--soft);font-weight:800;font-size:14px;text-align:left}\n.uno-pl button{padding:4px 10px;border:0;border-radius:8px;background:var(--panel);color:var(--ink);font-weight:800;cursor:pointer}\n.uno-id{font-size:26px;font-weight:900;letter-spacing:4px;margin:6px 0}\n.unh{font-size:13px;color:var(--mut);margin:10px 0;text-align:center}";document.head.appendChild(st);
 ['unPw','unId'].forEach(function(id){['keydown','keyup','keypress'].forEach(function(ev){$(id).addEventListener(ev,function(e){e.stopPropagation()})})});
@@ -7609,8 +7609,8 @@ var st=document.createElement('style');st.id='unoCss';st.textContent="#unPick{z-
 var M='',G=null,R=null,rid='',ptok=0,pt=0,hbt=0,wbusy=0,botT=0,UNOF=false,pend=null,mySeat=-1,lastMc=-1,msgT=0,lt=null,doneSnd='',SPEC=false;
 window.__UNOR={get M(){return M},get R(){return R},get rid(){return rid},get spec(){return SPEC},join:function(id){joinRoom(id)},watch:function(id){watchRoom(id)},close:function(){stopRoom();M='';R=null;hideUI()}};
 function msg(t){var e=$('unMsg');e.textContent=t||'';clearTimeout(msgT);if(t)msgT=setTimeout(function(){e.textContent=''},2600)}
-function seatsOf(r){var a=[],i;for(i=0;i<4;i++){var p=r['p'+i];if(p&&p.u)a.push(i)}return a}
-function seatOfMe(r){for(var i=0;i<4;i++){var p=r['p'+i];if(p&&p.u===uid())return i}return -1}
+function seatsOf(r){var a=[],i;for(i=0;i<10;i++){var p=r['p'+i];if(p&&p.u)a.push(i)}return a}
+function seatOfMe(r){for(var i=0;i<10;i++){var p=r['p'+i];if(p&&p.u===uid())return i}return -1}
 function isBotSeat(r,i){var p=r['p'+i];return !!(p&&p.u==='bot')||String(r.bt||'').indexOf(String(i))>=0}
 function view(){
 if(M==='off'&&G)return {S:G.S,me:0,names:G.names};
@@ -7748,22 +7748,22 @@ DEAL.done=true;HIDE.disc++;applyHold();
 fly({from:deckRect,to:discRect,card:S.top,flip:true,dur:520,rot:rotOf(S.mc),done:function(){HIDE.disc--;applyHold();pop()}})}
 function ARENA(S,V,myTurn){
 var tbl=$('unTbl'),n=S.n,me=V.me<0?0:V.me,names=V.names,i,k;
-tbl.innerHTML='';FANS=[];FC=[];
+tbl.innerHTML='';FANS=[];FC=[];var many=n>4,top=null;tbl.classList.toggle('many',many);if(many){top=h('div','uno-many');tbl.appendChild(top)}
 var map=n===2?['b','t']:n===3?['b','l','r']:['b','l','t','r'];
 for(i=0;i<n;i++){
-var a=map[(i-me+n)%n],c=S.h[i].length,on=S.t===i&&S.win<0,u1=c===1&&S.win<0;
+var a=many?(i===me?'b':'t'):map[(i-me+n)%n],c=S.h[i].length,on=S.t===i&&S.win<0,u1=c===1&&S.win<0;
 var seat=h('div','uno-seat s-'+a+(on?' on':''));
 var nm=seatInfo(i,S,V);
 if(a==='b'){seat.appendChild(nm)}
 else{
-var fan=h('div','uno-fan'),vis=Math.min(c,14),ov=a==='t'?(c<=7?-16:c<=11?-22:-26):(c<=7?-34:c<=10?-38:-43);
+var fan=h('div','uno-fan'),vis=Math.min(c,many?5:14),ov=a==='t'?(c<=7?-16:c<=11?-22:-26):(c<=7?-34:c<=10?-38:-43);
 for(k=0;k<vis;k++){var bc=AXSHOWN()?cardEl(S.h[i][k]||'r0'):backEl();
 if(k>0){if(a==='t')bc.style.marginLeft=ov+'px';else bc.style.marginTop=ov+'px'}
 if(isAdm()){(function(si,card){bc.style.cursor=AX.tool==='zap'?'crosshair':'';bc.onclick=function(){admFan(si,card)}})(i,S.h[i][k]);}
 FC.push({e:bc,s:i,k:k});fan.appendChild(bc)}
 FANS[i]=fan;
 if(a==='t'){seat.appendChild(nm);seat.appendChild(fan)}else{seat.appendChild(fan);seat.appendChild(nm)}}
-tbl.appendChild(seat)}
+if(many&&a!=='b'){seat.style.order=(i-me+n)%n;top.appendChild(seat)}else tbl.appendChild(seat)}
 var cen=h('div','uno-cen'),row=h('div','uno-row');
 var dkw=h('div','uno-col'),dk=h('div','uno-pile'+((myTurn&&!S.dw)?' ok':''));dk.id='unDeck';
 for(k=2;k>=0;k--){var b=backEl();b.classList.add('big');b.style.left=(k*2)+'px';b.style.top=(k*2)+'px';dk.appendChild(b)}
@@ -7948,7 +7948,7 @@ var first=!UCS[id],seen=UCS[id]||(UCS[id]={});
 Object.keys(v).forEach(function(k){
 if(seen[k])return;seen[k]=1;if(first)return;
 var m=v[k],V=view();if(!m||!R||!V)return;
-var seat=-1,i;for(i=0;i<4;i++){var p=R['p'+i];if(p&&p.u===m.u)seat=i}
+var seat=-1,i;for(i=0;i<10;i++){var p=R['p'+i];if(p&&p.u===m.u)seat=i}
 if(seat<0)return;
 bubble(seatRect(seat,V.me<0?0:V.me),m)})}
 async function chatPoll(){
@@ -8214,9 +8214,9 @@ else if(a==='zapPile')admZap('p',0,S.top);
 else if(a==='zapAll')zapSeatAll(p);
 else if(a==='rain')admRain(6);
 else if(a==='zapSel')admZap('h',p,AX.card);
-else if(a==='give')admEdit(function(S){if(!S.h[p]||S.h[p].length>=100||out(S,p))return false;S.h[p].push(AX.card)},'','g');
+else if(a==='give')admEdit(function(S){if(!S.h[p]||out(S,p))return false;S.h[p].push(AX.card)},'','g');
 else if(a==='settop')admEdit(function(S){S.ds.push(S.top);S.top=AX.card;if(AX.card.charAt(0)!=='k')S.col=AX.card.charAt(0);S.dw=''},'','t');
-else if(a==='drawn'){var n=Math.max(1,Math.min(20,parseInt($('uxN').value,10)||2));admEdit(function(S){if(out(S,p))return false;drawN(S,p,n)},'','n')}
+else if(a==='drawn'){var n=Math.max(1,Math.min(500,parseInt($('uxN').value,10)||2));admEdit(function(S){if(out(S,p))return false;drawN(S,p,n)},'','n')}
 else if(a==='turn')admEdit(function(S){if(out(S,p))return false;S.t=p;S.dw=''},'','s');
 else if(a==='rev')admEdit(function(S){S.dr=-S.dr},'','r');
 else if(a==='skip')admEdit(function(S){S.dw='';S.t=adv(S,S.t)},'','k');
@@ -8241,7 +8241,7 @@ return ['<div id="unAdmLogin"><b>Đăng nhập admin</b><input class="in" id="ux
 '<b>⚡ Tia sét</b><div class="uxacts"><button type="button" data-act="zapTool">⚡ Chọn tia sét rồi chạm vào lá bài</button><button type="button" data-act="zapTop">Đánh lá vừa đánh</button><button type="button" data-act="zapPile">Đánh cả chồng đã đánh</button><button type="button" data-act="zapAll">Sét hết bài người đã chọn</button><button type="button" data-act="rain">⛈ Mưa sét ×6 (trừ bạn)</button></div>',
 '<b>🃏 Lá bài (chọn lá rồi bấm hành động)</b><div class="uxpal">'+pal+'</div>',
 '<div class="uxacts"><button type="button" data-act="give">Cho người chọn lá này</button><button type="button" data-act="settop">Đặt làm lá trên cùng</button><button type="button" data-act="zapSel">Sét lá này khỏi tay người chọn</button></div>',
-'<div class="uxrow">Bốc <input type="number" id="uxN" min="1" max="20" value="2"> lá cho người chọn <button type="button" data-act="drawn" class="uxb">Bốc</button></div>',
+'<div class="uxrow">Bốc <input type="number" id="uxN" min="1" max="500" value="2"> lá cho người chọn <button type="button" data-act="drawn" class="uxb">Bốc</button></div>',
 '<b>⚙ Luật &amp; lượt</b><div class="uxacts"><button type="button" data-act="turn">Đặt lượt cho người chọn</button><button type="button" data-act="rev">Đảo chiều</button><button type="button" data-act="skip">Bỏ lượt hiện tại</button><button type="button" data-act="win">Cho người chọn thắng</button></div>',
 '<div class="uxrow">Đổi màu: <span class="uxpal" id="uxCol">'+'rygb'.split('').map(function(c){return '<button type="button" data-col="'+c+'" style="background:'+HEX[c]+'"></button>'}).join('')+'</span></div>',
 '<div class="uxrow">Thời gian mỗi lượt: <input type="number" id="uxT" min="0" max="300" value="30"> giây (0 = tắt) <button type="button" data-act="tl" class="uxb">Đặt</button></div>',
@@ -8316,7 +8316,7 @@ if(sel.getAttribute('data-l')!==sig){sel.setAttribute('data-l',sig);sel.innerHTM
 if(document.activeElement!==sel)sel.value=String(v);
 sel.disabled=!unCanTl()},500)})();
 
-function rankText(S,names,me){var L=['🥇 Nhất','🥈 Nhì','🥉 Ba','4️⃣ Tư'];return String(S.rk||S.win).split('').map(function(x,i){return L[i]+': '+(+x===me?'Bạn':names[+x])}).join(' · ')}
+function rankText(S,names,me){var L=['🥇 Nhất','🥈 Nhì','🥉 Ba','Hạng 4','Hạng 5','Hạng 6','Hạng 7','Hạng 8','Hạng 9','Hạng 10'];return String(S.rk||S.win).split('').map(function(x,i){return L[i]+': '+(+x===me?'Bạn':names[+x])}).join(' · ')}
 function render(){
 if(!$('unUI').classList.contains('on'))return;
 var online=M==='on';
@@ -8368,7 +8368,7 @@ if(!R){$('unRid').textContent='…';$('unPls').innerHTML='';$('unLh').textConten
 $('unRid').textContent=rid;
 var isHost=R.host&&R.host.u===uid(),ps=$('unPls'),i,cnt=0,mx=R.mx||2;
 ps.innerHTML='';
-for(i=0;i<4;i++){var p=R['p'+i];if(!p||!p.u)continue;cnt++;
+for(i=0;i<10;i++){var p=R['p'+i];if(!p||!p.u)continue;cnt++;
 var row=h('div','uno-pl'),nm=h('span','',p.n+(p.u==='bot'?' 🤖':'')+(R.host&&p.u===R.host.u?' · chủ phòng':'')+(p.u===uid()?' (bạn)':''));
 row.appendChild(nm);
 if(isHost&&p.u==='bot'){(function(s){var b=h('button','','✕');b.onclick=function(){write(mk('p'+s,null));render()};row.appendChild(b)})(i)}
@@ -8416,7 +8416,7 @@ function closeGame(){if(G)clearTimeout(G.tm);G=null;M='';pend=null;hideUI()}
 function write(p){
 wbusy=1;for(var k in p)R[k]=p[k];
 return api('PATCH',RP+'/'+rid,p).catch(function(e){msg('Lỗi ghi dữ liệu: '+e.message)}).then(function(){wbusy=0})}
-function fresh(r){return Date.now()-Math.max(r.hb0||0,r.hb1||0,r.hb2||0,r.hb3||0,r.ts||0)}
+function fresh(r){var m=r.ts||0;for(var i=0;i<10;i++)m=Math.max(m,r['hb'+i]||0);return Date.now()-m}
 async function createRoom(){
 var pw=$('unPw').value.trim(),id=null;
 try{
@@ -8479,7 +8479,7 @@ function hostTick(){
 if(!R||!R.host||R.host.u!==uid()||wbusy)return;
 var now=Date.now(),i,p;
 if(R.status==='wait'){
-for(i=0;i<4;i++){p=R['p'+i];if(p&&p.u&&p.u!=='bot'&&p.u!==uid()&&now-(R['hb'+i]||R.ts||now)>45000){write(mk('p'+i,null));render();return}}
+for(i=0;i<10;i++){p=R['p'+i];if(p&&p.u&&p.u!=='bot'&&p.u!==uid()&&now-(R['hb'+i]||R.ts||now)>45000){write(mk('p'+i,null));render();return}}
 }else if(R.status==='play'&&R.win<0){
 if(hostUno())return;
 for(i=0;i<(R.n||0);i++){p=R['p'+i];
@@ -8499,9 +8499,9 @@ var S=NG(n),p;S.mc=(R.mc|0)+1;p=toPatch(S,{sc:R.sc});p.uc=null;
 if(!rematch){
 var now=Date.now();
 seats.forEach(function(s,k){p['p'+k]=R['p'+s];p['hb'+k]=(R['p'+s].u==='bot')?null:(R['hb'+s]||now)});
-for(i=seats.length;i<4;i++){p['p'+i]=null;p['hb'+i]=null}}
+for(i=seats.length;i<10;i++){p['p'+i]=null;p['hb'+i]=null}}
 p.n=n;p.bt='';
-for(i=n;i<4;i++)p['h'+i]=null;
+for(i=n;i<10;i++)p['h'+i]=null;
 sfx('click');write(p);render()}
 function leaveRoom(){
 var r=R,id=rid,me=mySeat;
@@ -8519,7 +8519,7 @@ else api('PATCH',RP+'/'+id,{bt:String(r.bt||'')+me,lg:me+'|q'}).catch(function()
 $('unGo').onclick=function(){startGame(false)};
 $('unAddBot').onclick=function(){
 if(!R||R.host.u!==uid()||wbusy)return;
-var i,k=0;for(i=0;i<4;i++)if(R['p'+i]&&R['p'+i].u==='bot')k++;
+var i,k=0;for(i=0;i<10;i++)if(R['p'+i]&&R['p'+i].u==='bot')k++;
 for(i=0;i<(R.mx||2);i++)if(!R['p'+i]){var o={};o['p'+i]={u:'bot',n:'Bot '+(k+1)};sfx('click');write(o);render();return}}
 
 /* ---------- menu chọn chế độ ---------- */
@@ -8589,8 +8589,8 @@ function place(){
   box.style.left=(m.right+12)+'px';box.style.top=Math.max(8,m.top)+'px';box.style.maxHeight=Math.min(innerHeight-16,Math.max(m.height,360))+'px'}
  else{if(box.parentNode!==menu)menu.appendChild(box);box.style.left=box.style.top=box.style.maxHeight=''}
  box.classList.toggle('side',side);box.classList.toggle('under',!side);box.classList.add('on');return true}
-function players(g,r){if(g==='uno')return [0,1,2,3].map(function(i){return r['p'+i]&&r['p'+i].n}).filter(Boolean);return [r.host&&r.host.n,r.guest&&r.guest.n].filter(Boolean)}
-function alive(r){return Date.now()-Math.max(r.hbX||0,r.hbO||0,r.hb0||0,r.hb1||0,r.hb2||0,r.hb3||0,r.ts||0)<120000}
+function players(g,r){if(g==='uno')return [0,1,2,3,4,5,6,7,8,9].map(function(i){return r['p'+i]&&r['p'+i].n}).filter(Boolean);return [r.host&&r.host.n,r.guest&&r.guest.n].filter(Boolean)}
+function alive(r){return Date.now()-Math.max(r.hbX||0,r.hbO||0,r.hb0||0,r.hb1||0,r.hb2||0,r.hb3||0,r.hb4||0,r.hb5||0,r.hb6||0,r.hb7||0,r.hb8||0,r.hb9||0,r.ts||0)<120000}
 function canJoin(g,r){return r.status==='wait'&&(g==='uno'?players(g,r).length<(r.mx||2):!r.guest&&!r.left)}
 function go(g,r,watch){
  if(g==='caro'){if(watch)window.__SPEC.watch(r.id);else window.__OL.join(r.id)}
@@ -8615,5 +8615,10 @@ document.body.appendChild(box);draw();
 setInterval(place,300);setInterval(load,3000);addEventListener('resize',place);load();
 })();
 </script>
+<style>
+#unTbl .uno-many{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}
+#unTbl .uno-many .uno-seat{width:31%;max-width:150px;grid-area:auto;overflow:hidden}
+#unTbl.many .uno-many .up-av{width:24px;height:24px}
+</style>
 </body>
 </html>
