@@ -280,7 +280,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.28+[STOCKFISH ADDED]</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.30+[STOCKFISH ADDED]</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -616,6 +616,7 @@ const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWi
 const j=await r.json();if(!r.ok)throw new Error((j&&j.error&&j.error.message)||'login');
 const em0=String(j.email||em||FB.admin).trim().toLowerCase(),role=em0===String(FB.admin).toLowerCase()?'admin':em0===MODMAIL?'mod':'';
 if(!role)throw new Error('Tài khoản này không có quyền quản trị (chỉ admin hoặc mod).');
+/*modOffV1*/if(role==='mod'){let off=false;try{off=(await (await fetch(FB.db+'/config/modOff.json?_='+Date.now(),{cache:'no-store'})).json())===true}catch(e){}if(off)throw new Error('Tài khoản mod đã bị admin vô hiệu hóa.')}
 ADM={id:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn-60)*1000,role:role,email:em0};
 }
 async function token(){
@@ -1226,6 +1227,16 @@ h('div',{className:'rw'},inp),h('div',{className:'rw'},nm),
 h('div',{className:'rw'},btn('Dùng ID này',useId,'sm'))
 ];
 }
+function modSwitch(){
+const p=h('p',{className:'hp',style:'min-height:16px',textContent:'Đang kiểm tra…'});
+const b=btn('Vô hiệu hóa mod',()=>{},'sm');
+const paint=off=>{b._off=off;b.textContent=off?'Bật lại mod':'Vô hiệu hóa mod';p.textContent=off?'Mod đang BỊ VÔ HIỆU HÓA: không đăng nhập và không chỉnh sửa được.':'Mod đang hoạt động bình thường.'};
+api('GET','config/modOff').then(v=>paint(v===true)).catch(()=>{p.textContent='Không đọc được trạng thái mod.'});
+b.onclick=()=>{const off=!b._off;
+if(off&&!confirm('Vô hiệu hóa tài khoản mod? Mod đang đăng nhập sẽ bị đăng xuất.'))return;
+(off?api('PUT','config/modOff',true,1):api('DELETE','config/modOff',undefined,1)).then(()=>{setAt(CF,'/modOff',off?true:null);paint(off)}).catch(err)};
+return h('div',{},p,h('div',{className:'rw'},b));
+}
 function modPanel(){
 const pw=h('input',{className:'in',type:'password',placeholder:'Mật khẩu cho tài khoản mod (tối thiểu 6 ký tự)',autocomplete:'new-password'}),
 st=h('p',{className:'hp',style:'min-height:16px'});
@@ -1240,7 +1251,7 @@ pw.value='';st.textContent='✔ Đã tạo '+MODMAIL+'. Mod đăng nhập ở b�
 }catch(e){const m=String(e&&e.message||e);
 st.textContent='✖ '+(/EMAIL_EXISTS/.test(m)?'Tài khoản mod đã tồn tại (muốn đổi mật khẩu: Firebase Console → Authentication).':/OPERATION_NOT_ALLOWED/.test(m)?'Chưa bật đăng nhập Email/Password hoặc đã tắt đăng ký trong Firebase.':/WEAK_PASSWORD/.test(m)?'Mật khẩu quá yếu.':m)}
 };
-return [h('h3',{className:'gh',textContent:'👷 Tài khoản MOD'}),
+return [h('h3',{className:'gh',textContent:'Tài khoản MOD'}),modSwitch(),
 h('p',{textContent:'Email: '+MODMAIL+' — Mod được tạo/sửa chế độ (map, game) do mình tạo và thêm nền công khai cho mọi người. Mod không quản lý được người chơi, âm thanh hay cấu hình hệ thống. Nếu tài khoản đã có sẵn trong Firebase Authentication thì không cần bấm tạo.'}),
 h('div',{className:'rw'},pw),h('div',{className:'rw'},btn('Tạo tài khoản mod',mk,'sm')),st];
 }
@@ -3580,7 +3591,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.5-ver.28+[STOCKFISH LEVELS + EVAL BAR]</div>
+<div class="chver">Phiên bản 2026.12.5-ver.30+[STOCKFISH LEVELS + EVAL BAR]</div>
 </div>
 </div>
 <script>
@@ -11130,7 +11141,7 @@ if(cv&&cv.parentNode&&ui&&!$('cvBw')){
 #admin>button[data-b="back"]{order:-2;width:auto!important;margin:0 0 8px!important;padding:7px 14px!important;
   font-size:13px!important;border-radius:999px!important;box-shadow:none!important}
 #admin>h2{order:-1;flex:1 1 0;margin:0 0 8px!important;font-size:18px!important;text-align:left!important}
-#admin>h2::before{content:'🛠 '}
+#admin>h2::before{content:''}
 #admin>#admBody{order:0;flex:0 0 100%;min-width:0}
 #admBody [hidden]{display:none!important}
 
@@ -11740,6 +11751,108 @@ window.__unoKick=function(){
   var p=document.getElementById('unPick');
   if(p&&p.classList.contains('on'))p.classList.remove('on');
 };
+</script>
+
+<script>
+/* modOffV1 */
+(function(){
+var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',busy=0;
+setInterval(function(){
+  if(busy||document.hidden||!(window.__isMod&&window.__isMod()))return;
+  busy=1;
+  fetch(DB+'/config/modOff.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+    if(v===true){
+      window.__admOut();
+      var ad=document.getElementById('admin'),w=document.getElementById('wrenchBtn');
+      alert('Tài khoản mod đã bị admin vô hiệu hóa.');
+      if(ad&&ad.classList.contains('on')&&w)w.click();
+    }
+  }).catch(function(){}).then(function(){busy=0});
+},5000);
+})();
+</script>
+
+<style id="iconFixAllV1">
+.twe{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .05em;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none}
+</style>
+<script>
+/* iconFixAllV1: emoji nào chưa có SVG riêng -> ảnh Twemoji; placeholder/title/option/alert -> bỏ emoji */
+(function(){
+'use strict';
+if(window.__ICONALL)return;window.__ICONALL=1;
+var CDN='https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/';
+/* các emoji đã có SVG riêng trong ICONFIX -> không đụng vào */
+var KEEP={};['🎯','🕹','🟫','🪨','👾','⏫','🛡','🚀','❤','💖','🔄','🏠','▶','⚙','🎮','⏸','🎉','📣','🧪','🔧','💥','🏆','❓','✔','👆','💣','🔫'].forEach(function(k){KEEP[k]=1});
+var RE=/(?:\p{Regional_Indicator}{2}|[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)/gu;
+var TEST=new RegExp(RE.source,'u');
+var SKIPTAG={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,TITLE:1,NOSCRIPT:1};
+function first(m){return m.codePointAt(0)}
+function ignore(m){var c=first(m);return c===0xA9||c===0xAE||c===0x2122||(c>=0x2190&&c<=0x21FF)||(c>=0x30&&c<=0x39&&m.length<3&&!/\u20E3/.test(m))}
+function keep(m){return KEEP[m.replace(/\uFE0F/g,'')]===1}
+function url(m){
+  var a=[],i,zwj=m.indexOf('\u200D')>=0;
+  for(var ch of m){var h=ch.codePointAt(0).toString(16);if(h==='fe0f'&&!zwj)continue;a.push(h)}
+  return CDN+a.join('-')+'.svg';
+}
+function img(m){
+  var e=document.createElement('img');
+  e.className='twe';e.alt=m;e.draggable=false;e.src=url(m);
+  e.onerror=function(){e.style.display='none'};
+  return e;
+}
+function strip(t){return String(t).replace(RE,function(m){return ignore(m)?m:''}).replace(/^\s+/,'')}
+function fixText(n){
+  var p=n.parentNode;if(!p)return;
+  var nn=p.nodeName,t=n.nodeValue;
+  if(!t||SKIPTAG[nn]||(p.namespaceURI||'').indexOf('svg')>=0)return;
+  if(!TEST.test(t))return;
+  if(nn==='OPTION'){n.nodeValue=strip(t);return}
+  var f=document.createDocumentFragment(),last=0,m,any=false;
+  RE.lastIndex=0;
+  while((m=RE.exec(t))){
+    var s=m[0];
+    if(ignore(s)||keep(s))continue;
+    if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index)));
+    f.appendChild(img(s));any=true;last=RE.lastIndex;
+  }
+  if(!any)return;
+  if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));
+  p.replaceChild(f,n);
+}
+var ATTR=['placeholder','title','aria-label'];
+function fixAttr(el){
+  if(!el.getAttribute)return;
+  for(var i=0;i<ATTR.length;i++){
+    var v=el.getAttribute(ATTR[i]);
+    if(v&&TEST.test(v)){var s=strip(v);if(s!==v)el.setAttribute(ATTR[i],s)}
+  }
+}
+function walk(r){
+  if(!r)return;
+  if(r.nodeType===3){fixText(r);return}
+  if(r.nodeType!==1)return;
+  fixAttr(r);
+  var w=document.createTreeWalker(r,5,null),a=[],x;
+  while((x=w.nextNode()))a.push(x);
+  a.forEach(function(n){if(n.nodeType===3)fixText(n);else fixAttr(n)});
+}
+/* hộp thoại gốc của trình duyệt cũng không hiện được emoji */
+['alert','confirm','prompt'].forEach(function(k){
+  var o=window[k];if(typeof o!=='function')return;
+  window[k]=function(a){var r=Array.prototype.slice.call(arguments);if(typeof r[0]==='string')r[0]=strip(r[0]);return o.apply(window,r)};
+});
+function go(){
+  walk(document.body);
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      if(m.type==='characterData')fixText(m.target);
+      else if(m.type==='attributes')fixAttr(m.target);
+      else m.addedNodes.forEach(walk);
+    });
+  }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+}
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+})();
 </script>
 </body>
 </html>

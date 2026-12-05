@@ -1,0 +1,569 @@
+{
+  "rules": {
+    "lb": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      "$mode": {
+        "$uid": {
+          ".write": "newData.exists() && (!data.exists() || newData.child('score').val() >= data.child('score').val())",
+          ".validate": "newData.hasChildren(['name','score','time','ts'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50000"
+          },
+          "time": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "config": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      "gbg": {
+        "$k": {
+          ".validate": "$k.matches(/^(jump|sky|deep|caro|chess|xq|uno|lib_[a-z0-9]+)$/) && newData.isString() && newData.val().length <= 240000",
+          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $k.matches(/^lib_[a-z0-9]+$/) && root.child('config/modOff').val() != true"
+        }
+      },
+      "modes": {
+        "$m": {
+          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $m.matches(/^c[a-z0-9]{6,}$/) && root.child('config/modOff').val() != true"
+        }
+      }
+    },
+    "caro_rooms": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^[0-9]{6}$/) && (!newData.exists() || root.child('config/onlineOff').val() != true)",
+        ".validate": "newData.hasChildren(['n','board','status','host'])",
+        "n": {
+          ".validate": "newData.val() == 3 || newData.val() == 15"
+        },
+        "board": {
+          ".validate": "newData.isString() && newData.val().length <= 225"
+        },
+        "status": {
+          ".validate": "newData.val() == 'wait' || newData.val() == 'lobby' || newData.val() == 'play' || newData.val() == 'done'"
+        },
+        "turn": {
+          ".validate": "newData.val() == 'X' || newData.val() == 'O'"
+        },
+        "tl": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+        },
+        "td": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999999999999"
+        }
+      }
+    },
+    "caro_chat": {
+      "$room": {
+        ".read": true,
+        ".write": "root.child('config/onlineOff').val() != true",
+        "$m": {
+          ".validate": "newData.hasChildren(['u','n','t','ts']) && newData.child('t').isString() && (newData.child('t').val().length <= 300 || (newData.child('t').val().length <= 60000 && newData.child('t').val().matches(/^\\[img\\]data:image\\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\\/=]+$/)))"
+        }
+      }
+    },
+    "caro_hist": {
+      "$room": {
+        ".read": true,
+        ".write": "root.child('config/onlineOff').val() != true"
+      }
+    },
+    "caro_feed": {
+      ".read": true,
+      "$k": {
+        ".write": "!data.exists() && newData.exists() && root.child('config/onlineOff').val() != true",
+        ".validate": "newData.hasChildren(['rm','ts','n','board'])"
+      }
+    },
+    "chess_rooms": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^[0-9]{6}$/) && (!newData.exists() || root.child('config/onlineOff').val() != true)",
+        ".validate": "newData.hasChildren(['fen','status','host'])",
+        "fen": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "status": {
+          ".validate": "newData.val() == 'wait' || newData.val() == 'lobby' || newData.val() == 'play' || newData.val() == 'done'"
+        },
+        "gm": {
+          ".validate": "newData.val() == '' || newData.val() == 'xq'"
+        },
+        "tl": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+        },
+        "tX": {
+          ".validate": "newData.isNumber() && newData.val() >= -86400000 && newData.val() <= 86400000"
+        },
+        "tO": {
+          ".validate": "newData.isNumber() && newData.val() >= -86400000 && newData.val() <= 86400000"
+        }
+      }
+    },
+    "chess_chat": {
+      "$room": {
+        ".read": true,
+        ".write": "root.child('config/onlineOff').val() != true",
+        "$m": {
+          ".validate": "newData.hasChildren(['u','n','t','ts']) && newData.child('t').isString() && (newData.child('t').val().length <= 300 || (newData.child('t').val().length <= 60000 && newData.child('t').val().matches(/^\\[img\\]data:image\\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\\/=]+$/)))"
+        }
+      }
+    },
+    "chess_hist": {
+      "$room": {
+        ".read": true,
+        ".write": "root.child('config/onlineOff').val() != true"
+      }
+    },
+    "chess_levi_cfg": {
+      ".read": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      "admin": {
+        ".validate": "newData.hasChildren(['ts'])",
+        "img": {
+          ".validate": "newData.isString() && newData.val().length <= 120000"
+        },
+        "sd": {
+          ".validate": "newData.isString() && newData.val().length <= 450000"
+        },
+        "sn": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "ey": {
+          ".validate": "newData.isNumber()"
+        },
+        "es": {
+          ".validate": "newData.isNumber()"
+        },
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "sv": {
+          ".validate": "newData.isNumber()"
+        },
+        "ts": {
+          ".validate": "newData.isNumber()"
+        },
+        "pre": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "vd": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "so": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "dl": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "dc": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "am": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "vol": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "rn": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "keep": {
+          ".validate": "newData.isNumber() && newData.val() >= -10000 && newData.val() <= 10000"
+        },
+        "on": {
+          ".validate": "newData.isBoolean()"
+        },
+        "auto": {
+          ".validate": "newData.isBoolean()"
+        },
+        "snd": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chess_levi_av": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid.matches(/^[A-Za-z0-9_.:-]{1,64}$/)",
+        ".validate": "newData.hasChildren(['img','v'])",
+        "img": {
+          ".validate": "newData.isString() && newData.val().length <= 130000 && (newData.val().matches(/^data:image\\/.*/) || newData.val().matches(/^https:\\/\\/.*/))"
+        },
+        "ey": {
+          ".validate": "newData.isNumber() && newData.val() >= -1000 && newData.val() <= 1000"
+        },
+        "es": {
+          ".validate": "newData.isNumber() && newData.val() >= -1000 && newData.val() <= 1000"
+        },
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chess_levi_snd": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid.matches(/^[A-Za-z0-9_.:-]{1,64}$/)",
+        ".validate": "newData.hasChildren(['d'])",
+        "d": {
+          ".validate": "newData.isString() && newData.val().length <= 450000 && newData.val().matches(/^data:audio\\/.*/)"
+        },
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chess_skins": {
+      ".read": "auth != null && auth.token.email == 'admin@skynohope.local'",
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+        "n": {
+          ".write": "!root.child('chess_skins').child($uid).child('ban').exists()",
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "ban": {
+          ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
+          ".validate": "newData.isBoolean()"
+        },
+        "p": {
+          "$k": {
+            ".write": "!root.child('chess_skins').child($uid).child('ban').exists()",
+            ".validate": "$k.matches(/^[a-z]$/) && newData.hasChild('t') && (newData.hasChild('u') || newData.hasChild('d'))",
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "u": {
+              ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().matches(/^https:\\/\\/([a-zA-Z0-9-]+\\.)*(github\\.com|githubusercontent\\.com|github\\.io)(\\/.*)?$/)"
+            },
+            "d": {
+              ".validate": "newData.isString() && newData.val().length <= 45000 && newData.val().matches(/^data:image\\/(png|jpeg|webp|gif);base64,.*/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "uno_rooms": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^[0-9]{6}$/) && (!newData.exists() || root.child('config/onlineOff').val() != true)",
+        ".validate": "newData.hasChildren(['id','status','host'])",
+        "id": {
+          ".validate": "newData.isString() && newData.val().length <= 6 && newData.val().matches(/^[0-9]{6}$/)"
+        },
+        "status": {
+          ".validate": "newData.val() == 'wait' || newData.val() == 'play' || newData.val() == 'done'"
+        },
+        "host": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "mx": {
+          ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 10"
+        },
+        "n": {
+          ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 10"
+        },
+        "t": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9"
+        },
+        "dr": {
+          ".validate": "newData.val() == 1 || newData.val() == -1"
+        },
+        "win": {
+          ".validate": "newData.isNumber() && newData.val() >= -2 && newData.val() <= 9"
+        },
+        "mc": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "ts": {
+          ".validate": "newData.isNumber()"
+        },
+        "lg": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "dw": {
+          ".validate": "newData.isString() && (newData.val() == '' || newData.val().matches(/^[rygbk][0-9sdrwf]$/))"
+        },
+        "top": {
+          ".validate": "newData.isString() && newData.val().matches(/^[rygbk][0-9sdrwf]$/)"
+        },
+        "col": {
+          ".validate": "newData.isString() && newData.val().matches(/^[rygb]$/)"
+        },
+        "bt": {
+          ".validate": "newData.isString() && newData.val().length <= 10 && newData.val().matches(/^[0-9]*$/)"
+        },
+        "sc": {
+          ".validate": "newData.isString() && newData.val().length <= 40 && newData.val().matches(/^[0-9]{1,3}(,[0-9]{1,3}){3,9}$/)"
+        },
+        "sp": {
+          ".validate": true
+        },
+        "kk": {
+          ".validate": true
+        },
+        "ad": {
+          ".validate": true
+        },
+        "rk": {
+          ".validate": "newData.isString() && newData.val().length <= 10 && newData.val().matches(/^[0-9]*$/)"
+        },
+        "pwh": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "dk": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "ds": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "p0": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h0": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb0": {
+          ".validate": "newData.isNumber()"
+        },
+        "p1": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h1": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb1": {
+          ".validate": "newData.isNumber()"
+        },
+        "p2": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h2": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb2": {
+          ".validate": "newData.isNumber()"
+        },
+        "p3": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h3": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb3": {
+          ".validate": "newData.isNumber()"
+        },
+        "p4": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h4": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb4": {
+          ".validate": "newData.isNumber()"
+        },
+        "p5": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h5": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb5": {
+          ".validate": "newData.isNumber()"
+        },
+        "p6": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h6": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb6": {
+          ".validate": "newData.isNumber()"
+        },
+        "p7": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h7": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb7": {
+          ".validate": "newData.isNumber()"
+        },
+        "p8": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h8": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb8": {
+          ".validate": "newData.isNumber()"
+        },
+        "p9": {
+          ".validate": "newData.hasChildren(['u','n'])",
+          "u": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bot|[A-Za-z0-9_.:-]{1,64})$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "h9": {
+          ".validate": "newData.isString() && newData.val().matches(/^([rygbk][0-9sdrwf])*$/)"
+        },
+        "hb9": {
+          ".validate": "newData.isNumber()"
+        },
+        "tl": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 300"
+        },
+        "uw": {
+          ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 9"
+        },
+        "uk": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
+        },
+        "zp": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "uc": {
+          "$s": {
+            ".validate": "$s.matches(/^[0-9]$/) && newData.hasChildren(['m','t'])"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "uno_chat": {
+      "$room": {
+        ".read": true,
+        ".write": "root.child('config/onlineOff').val() != true",
+        "$m": {
+          ".validate": "newData.hasChildren(['u','n','t','ts']) && newData.child('t').isString() && (newData.child('t').val().length <= 300 || (newData.child('t').val().length <= 60000 && newData.child('t').val().matches(/^\\[img\\]data:image\\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\\/=]+$/)))"
+        }
+      }
+    }
+  }
+}
