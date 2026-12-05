@@ -280,7 +280,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.30+[STOCKFISH ADDED]</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.32</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -2666,6 +2666,37 @@ var e=document.getElementById('sc');if(!e||!window.MutationObserver)return;
 new MutationObserver(function(){if(e.animate)e.animate([{transform:'scale(1)'},{transform:'scale(1.28)',offset:.4},{transform:'scale(1)'}],{duration:280,easing:'ease-out'})})
 .observe(e,{childList:true,characterData:true,subtree:true});
 })();
+/* lazyMapPatch */
+(function(){
+var building=false,fullReset=reset,fullStart=start,fullLoop=loop;
+/* Ở sảnh: chỉ dọn sạch map cũ và cập nhật chữ trên giao diện, không sinh gì mới */
+function clearWorld(){
+  plats=[];rocks=[];warns=[];mons=[];bul=[];fx=[];fsIt=[];fsPb=[];fsBm=[];fsEx=[];
+  P=null;lastPlat=null;dvOn=null;dvThru=null;fsOK=false;dvOK=false;GFX.tr.length=0;
+  playT=0;scoreT=0;score=0;speed=1;won=false;camY=0;sp=0;shT=0;rk=0;gunT=0;hits=0;lives=cfg.lives;
+  refresh();
+}
+/* map chỉ được tạo khi reset() được gọi từ start() */
+reset=function(){
+  if(building)return fullReset.apply(this,arguments);
+  AUS.o=null;clearWorld();
+};
+start=function(){
+  building=true;
+  try{return fullStart.apply(this,arguments)}finally{building=false}
+};
+/* Ở sảnh: bỏ qua vật lý và vẽ map, chỉ giữ hình nền */
+loop=function(ts){
+  if(st!=='menu')return fullLoop(ts);
+  if(!last||ts-last>=200){
+    last=ts;
+    ctx.clearRect(0,0,W,H);
+    try{drawBg()}catch(e){}
+    if(dvBtnOn!==false){dvBtnOn=false;dvBtn.style.display='none'}
+  }
+  requestAnimationFrame(loop);
+};
+})();
 reset();$('pauseBtn').style.visibility='hidden';show('menu');
 if(myName&&bad(myName)){myName='';try{localStorage.removeItem('skyhop_name')}catch(e){}updNameBtn()}if(!myName){ret='menu';openName()}
 /* publicBgmPatch */
@@ -3694,7 +3725,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.5-ver.30+[STOCKFISH LEVELS + EVAL BAR]</div>
+<div class="chver">Phiên bản 2026.12.6-ver.32</div>
 </div>
 </div>
 <script>
