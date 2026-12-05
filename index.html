@@ -273,7 +273,7 @@ button.btn.big-btn::after{content:'';position:absolute;top:0;left:-60%;width:40%
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.4-ver.20</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.22</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -3549,7 +3549,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.4-ver.20</div>
+<div class="chver">Phiên bản 2026.12.5-ver.22</div>
 </div>
 </div>
 <script>
@@ -6258,6 +6258,11 @@ var x=(Math.floor(Math.random()*8)+.5)/8,y=(Math.floor(Math.random()*4)+.5)/8;
 play({img:C.img||'',ey:C.ey,es:C.es},x,y,false,mySnd());
 sendEvent({k:'l',x:x,y:y},true)}
 window.__leviStrike=strike;
+window.__lv={C:function(){return C},publish:function(){publishAv();publishSnd()},
+rec:function(u,v,sv,onAv,onSnd){var me=u===uid();
+if(!me)getRec('chess_levi_av',avCache,u,v).then(onAv);
+var go=function(sn){onSnd(function(){ac();playSnd(sn)})};
+if(me)go(mySnd());else sndOf({u:u,sv:sv},go)}};
 window.__leviPeek=function(r){try{if(r&&(rid||r.id))onRoom(rid||r.id,r)}catch(e){}};
 function syncAv(){
 if(running||(storm&&storm.rem))return;
@@ -7693,7 +7698,7 @@ var map=n===2?['b','t']:n===3?['b','l','r']:['b','l','t','r'];
 for(i=0;i<n;i++){
 var a=map[(i-me+n)%n],c=S.h[i].length,on=S.t===i&&S.win<0,u1=c===1&&S.win<0;
 var seat=h('div','uno-seat s-'+a+(on?' on':''));
-var nm=h('div','uno-nm'+(u1?' u1':''),'🃏'+c+' · '+(i===V.me?'Bạn':names[i])+(u1?' · UNO!':''));
+var nm=seatInfo(i,S,V);
 if(a==='b'){seat.appendChild(nm)}
 else{
 var fan=h('div','uno-fan'),vis=Math.min(c,14),ov=a==='t'?(c<=7?-16:c<=11?-22:-26):(c<=7?-34:c<=10?-38:-43);
@@ -7966,6 +7971,8 @@ else rc=seatRect(seat,me)}
 else rc=discRect();
 ZR=null;
 var cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
+var lp=String(V.S.zp||'').split('|');
+if(lp[4]==='L'){leviShow(rc,lp[5],parseInt(lp[6],36)||0,parseInt(lp[7],36)||0,function(){burn(card,rc);shake()});return}
 thunder();
 zapBolt(cx,cy,function(){burn(card,rc);shake()})}
 function ZAPFX(S,V,key,me){
@@ -7976,6 +7983,139 @@ ZS[key]=z;if(!z)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var p=z.split('|');if(p.length<4)return;
 playZap(p[1],+p[2],p[3],V,me)}
+
+/*PATCH:uno-plus v2*/
+var UP_DB=DB+'/chess_levi_av/',UPC={};
+function okImg(u){return typeof u==='string'&&/^(data:image\/|https:\/\/)/.test(u)&&u.length<=130000}
+function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function letterAv(n){var c=(String(n||'?').trim().charAt(0)||'?').toUpperCase(),x=0,i;for(i=0;i<String(n).length;i++)x=(x*31+String(n).charCodeAt(i))|0;
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="hsl('+(Math.abs(x)%360)+',45%,42%)"/><text x="32" y="44" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Arial">'+c.replace(/[<>&]/g,'?')+'</text></svg>')}
+function lvC(){return window.__lv?window.__lv.C():null}
+function myImg(){var c=lvC();if(isAdm()&&c&&okImg(c.img))return c.img;var p=lsGet('skynohope_pav');return okImg(p)?p:''}
+function peerImg(u){var c=UPC[u]||(UPC[u]={img:'',t:0});
+if(Date.now()-c.t>20000){c.t=Date.now();fetch(UP_DB+encodeURIComponent(u)+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var i=v&&okImg(v.img)?v.img:'';if(i!==c.img){c.img=i;if($('unUI').classList.contains('on'))render()}}).catch(function(){})}
+return c.img}
+var upPub='';
+function pubAv(){var i=myImg();if(!i)return;var k=i.length+i.slice(-30);if(k===upPub)return;upPub=k;
+fetch(UP_DB+encodeURIComponent(uid())+'.json',{method:'PUT',cache:'no-store',body:JSON.stringify({img:i,v:Date.now()})}).then(function(r){if(!r.ok)upPub=''}).catch(function(){upPub=''})}
+var upFile=document.createElement('input');upFile.type='file';upFile.accept='image/*';upFile.style.display='none';document.body.appendChild(upFile);
+upFile.onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;var fr=new FileReader();
+fr.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=128;var m=Math.min(im.width,im.height);
+c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);
+try{localStorage.setItem('skynohope_pav',c.toDataURL('image/jpeg',.82))}catch(e){msg('Không lưu được ảnh');return}
+upPub='';if(M==='on')pubAv();render()};im.onerror=function(){msg('Ảnh không hợp lệ')};im.src=fr.result};fr.readAsDataURL(f)};
+function seatInfo(seat,S,V){
+var mine=seat===V.me,name=V.names[seat]||'?',p=M==='on'&&R?R['p'+seat]:null,bot=M==='off'?seat>0:!!(p&&p.u==='bot'),img;
+if(mine)img=myImg()||letterAv(pname());
+else if(bot)img=letterAv('Bot');
+else img=(p&&peerImg(p.u))||letterAv(name);
+var c=S.h[seat].length,u1=c===1&&S.win<0;
+var box=h('div','up-info'+(u1?' u1':'')),av=document.createElement('img');av.className='up-av'+(mine?' mine':'');av.alt='';av.src=img;
+if(mine){av.title='Bấm để đổi avatar';av.onclick=function(){if(isAdm()&&lvC()&&okImg(lvC().img)){msg('Admin dùng ảnh LEVI MODE, đổi trong bảng admin');return}upFile.click()}}
+var tx=h('div','up-tx');tx.appendChild(h('div','up-name',(mine?'Bạn':name)+(bot?' 🤖':'')+(p&&R.host&&p.u===R.host.u?' 👑':'')));
+var wins=M==='on'&&R?(+String(R.sc||'').split(',')[seat]||0):null;
+tx.appendChild(h('div','up-meta','🃏 '+c+(wins===null?'':' · 🏆 '+wins)+(u1?' · UNO!':'')));
+box.appendChild(av);box.appendChild(tx);
+if(isAdm()&&!mine){var z=h('button','up-zap','⚡ Xóa bài');z.type='button';z.onclick=function(e){e.stopPropagation();openPickZap(seat)};box.appendChild(z)}
+return box}
+
+/* ---- bảng xóa bài trực tiếp ---- */
+var pz=document.createElement('div');pz.id='upPick';
+pz.innerHTML='<div class="up-box"><b id="upTitle"></b><div id="upCards"></div><div class="up-btns"><button type="button" id="upAll">⚡ Sét hết bài</button><button type="button" id="upClose">Đóng</button></div></div>';
+document.body.appendChild(pz);
+var pzSeat=-1,pzSig='';
+function openPickZap(s){pzSeat=s;pzSig='';pz.classList.add('on');drawPick()}
+function closePickZap(){pzSeat=-1;pz.classList.remove('on')}
+function drawPick(){
+if(pzSeat<0)return;var V=view();if(!isAdm()||!V||!V.S.h[pzSeat]||!$('unUI').classList.contains('on')){closePickZap();return}
+var hd=V.S.h[pzSeat],sig=pzSeat+'|'+hd.join('');if(sig===pzSig)return;pzSig=sig;
+$('upTitle').textContent='Bài của '+V.names[pzSeat]+' ('+hd.length+') — chạm lá để đánh sét';
+var b=$('upCards');b.innerHTML='';hd.forEach(function(c){var e=cardEl(c);e.onclick=function(){admZap('h',pzSeat,c)};b.appendChild(e)})}
+setInterval(drawPick,300);
+$('upClose').onclick=closePickZap;
+$('upAll').onclick=function(){var s=pzSeat;closePickZap();zapSeatAll(s)};
+pz.onclick=function(e){if(e.target===pz)closePickZap()};
+
+/* ---- Levi mode cho UNO ---- */
+function levyTag(){var c=lvC();if(!(c&&c.on&&isAdm()))return '';window.__lv.publish();return '|L|'+uid()+'|'+(c.v||0).toString(36)+'|'+(c.sv||0).toString(36)}
+function leviShow(rc,u,v,sv,hit){
+var mine=u===uid(),W=innerWidth,H=innerHeight,cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
+var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='position:fixed;inset:0;z-index:90;pointer-events:none';document.body.appendChild(cv);
+var g=cv.getContext('2d'),S=Math.min(120,W*.26),ax=W/2,ay=Math.max(S/2+8,H*.14),av=new Image(),ey=40,es=24,t0=performance.now(),done=0,rain=[],i;
+for(i=0;i<110;i++)rain.push([Math.random()*W,Math.random()*H,9+Math.random()*9]);
+var c=lvC();if($('lvPrev'))av.src=$('lvPrev').src;if(mine&&c){if(c.img)av.src=c.img;ey=c.ey;es=c.es}
+if(window.__lv){window.__lv.rec(u,v,sv,function(a){if(a&&okImg(a.img)){av.src=a.img;if(a.ey!=null)ey=a.ey;if(a.es!=null)es=a.es}},function(play){setTimeout(play,150)})}else thunder();
+function bolt(x0,y0,a){var p=boltPts(x0,y0,cx,cy);strokePts(g,p,11,'rgba(120,160,255,A)',a*.35);strokePts(g,p,4,'rgba(190,220,255,A)',a*.8);strokePts(g,p,1.6,'rgba(255,255,255,A)',a)}
+function frame(now){
+var t=now-t0,fade=t<1100?1:Math.max(0,1-(t-1100)/400);
+g.clearRect(0,0,W,H);g.fillStyle='rgba(4,8,22,'+(.55*fade)+')';g.fillRect(0,0,W,H);
+g.strokeStyle='rgba(170,200,255,'+(.45*fade)+')';g.lineWidth=1;g.beginPath();rain.forEach(function(r){r[0]-=r[2]*.25;r[1]+=r[2];if(r[1]>H){r[1]=-20;r[0]=Math.random()*(W+100)}g.moveTo(r[0],r[1]);g.lineTo(r[0]-4,r[1]+16)});g.stroke();
+g.globalAlpha=fade;g.fillStyle='#223';g.fillRect(ax-S/2,ay-S/2,S,S);if(av.complete&&av.naturalWidth)g.drawImage(av,ax-S/2,ay-S/2,S,S);else{g.font=(S*.6)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('⚡',ax,ay)}
+g.strokeStyle='#9cf';g.lineWidth=3;g.strokeRect(ax-S/2,ay-S/2,S,S);g.globalAlpha=1;
+if(t>250&&t<800){[-1,1].forEach(function(d){var ex=ax+d*S*es/200,eyy=ay-S/2+S*ey/100;g.lineCap='round';[[12,'rgba(255,40,40,.35)'],[5,'#f33'],[2,'#fff']].forEach(function(q){g.lineWidth=q[0];g.strokeStyle=q[1];g.beginPath();g.moveTo(ex,eyy);g.lineTo(cx,cy);g.stroke()})})}
+if(t>380&&t<1000){bolt(cx-W*.3,-20,1);bolt(cx+W*.25,-20,.8);bolt(cx+(Math.random()-.5)*80,-20,1);if(Math.random()<.35){g.fillStyle='rgba(225,235,255,.35)';g.fillRect(0,0,W,H)}}
+if(t>420&&!done){done=1;if(hit)hit()}
+if(t<1500)requestAnimationFrame(frame);else cv.remove()}
+requestAnimationFrame(frame)}
+
+/* ---- đặt khung Levi vào bảng admin UNO, bố cục ---- */
+setInterval(function(){
+var on=$('unUI').classList.contains('on'),adm=isAdm(),box=$('lvBox'),bar=$('unAdmBar'),chess=$('cvAdm');
+if(bar){bar.classList.toggle('isadm',adm);$('unUI').classList.toggle('adm',adm&&bar.style.display!=='none')}
+if(box&&chess){if(on&&adm){if(box.parentNode!==$('unAdmBody'))$('unAdmBody').appendChild(box)}else if(box.parentNode!==chess)chess.appendChild(box)}
+if(on&&M==='on'&&R)pubAv();
+if(!on)closePickZap()},300);
+(function(){var s=document.createElement('style');s.id='unoPlusCss';s.textContent=`
+#unUI .olbox{width:100%;max-width:640px;box-sizing:border-box}
+#unUI{overflow-x:hidden;overflow-y:auto}
+#unTbl{grid-template-columns:minmax(0,1fr) minmax(130px,1.5fr) minmax(0,1fr);width:100%;box-sizing:border-box;min-height:0}
+.up-info{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:100%;min-width:0;padding:4px 6px;border-radius:12px;background:rgba(0,0,0,.4)}
+.uno-seat.on .up-info{background:var(--acc);color:var(--acc-ink);animation:unoturn 1s ease-in-out infinite}
+.up-info.u1{box-shadow:0 0 0 3px #e53935}
+.up-av{width:clamp(34px,10vw,52px);height:clamp(34px,10vw,52px);border-radius:50%;object-fit:cover;border:2px solid #fff;background:#222}
+.up-av.mine{cursor:pointer}
+.up-tx{text-align:center;max-width:100%}
+.up-name{font-size:clamp(11px,3vw,13px);font-weight:800;overflow-wrap:anywhere;line-height:1.2}
+.up-meta{font-size:clamp(10.5px,2.8vw,12px);font-weight:700}
+.up-zap{border:0;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;background:#2563eb;color:#fff;cursor:pointer}
+.uno-seat.s-b .up-info{flex-direction:row;gap:8px}
+.uno-seat .uno-fan{max-width:100%}
+.s-t .uno-fan{overflow:hidden}
+#unHand{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:14px;margin:0}
+#unHand .uc{width:clamp(40px,11.5vw,54px);height:clamp(60px,17vw,80px)}
+#unSt,#unLog{overflow-wrap:anywhere}
+#upPick{display:none;position:fixed;inset:0;z-index:77;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:12px}
+#upPick.on{display:flex}
+.up-box{background:var(--panel);color:var(--ink);border-radius:16px;padding:14px;width:min(520px,100%);max-height:86vh;overflow:auto;text-align:center}
+#upCards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+#upCards .uc{cursor:pointer}
+.up-btns{display:flex;gap:8px;justify-content:center}
+.up-btns button{padding:10px 14px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+#unAdm #lvAuto,#unAdm label:has(#lvAuto),#unAdm #lvGo,#unAdm #lvStorm,#unAdm label:has(#lvKeep),#unAdm #lvBox>div:nth-of-type(1){display:none}
+@media (max-height:520px) and (orientation:landscape){
+#unUI h2{font-size:15px;margin:0}#unSt{margin:2px 0;font-size:13px;min-height:0}#unMsg{min-height:0}#unTm{margin:2px 0}
+#unTbl{margin:2px 0;padding:6px;gap:3px}
+.uno-fan{display:none}
+.uno-seat .up-info{flex-direction:row;gap:6px}
+.up-av{width:28px;height:28px}
+.uno-pile{zoom:.7}
+#unHand{padding:12px 2px 4px;row-gap:12px}
+#unHand .uc{width:36px;height:52px}#unHand .uc b{font-size:17px}
+}
+@media (min-width:700px){
+#unUI.adm .olbox{max-width:none;display:grid;grid-template-columns:minmax(0,600px) minmax(260px,360px);justify-content:center;column-gap:16px;align-items:start;align-content:start}
+#unUI.adm .olbox>*{grid-column:1;min-width:0}
+#unUI.adm .olbox>#unAdmBar{grid-column:2;grid-row:1 / span 40;position:sticky;top:8px;margin:0}
+#unUI.adm #unAdmBtn{display:none}
+#unUI.adm #unAdm{display:block;margin:0;max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media (min-width:700px) and (max-width:899px){
+html #cvUI .olbox:has(#cvAdmBar.on){max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);column-gap:14px;align-items:start;align-content:start}
+html #cvUI .olbox:has(#cvAdmBar.on)>*{grid-column:1;min-width:0}
+html #cvUI .olbox:has(#cvAdmBar.on)>#cvAdmBar{grid-column:2;grid-row:1 / span 40;position:sticky;top:8px;margin:0}
+html #cvAdmBar.on #cvAdmBtn{display:none}
+html #cvAdmBar.on #cvAdm{display:block;margin-top:0;max-height:calc(100dvh - 24px);overflow-y:auto}
+}`;document.head.appendChild(s)})();
 
 /* ---------- admin ---------- */
 function admEdit(fn,zp,lg,tries){
@@ -7989,7 +8129,7 @@ S.lg=(typeof r==='string')?r:((V.me>=0?V.me:0)+'|A|'+(lg||''));
 if(S.uw>=0&&(S.win>=0||!S.h[S.uw]||S.h[S.uw].length!==1))S.uw=-1;
 if(M==='off'){G.S=S;offAfter()}else{write(toPatch(S,R));render()}}
 function admZap(kind,seat,card){
-var zp=Date.now().toString(36).slice(-9)+'|'+kind+'|'+seat+'|'+(card||'');
+var zp=(Date.now().toString(36).slice(-6)+'|'+kind+'|'+seat+'|'+(card||'')+levyTag()).slice(0,80);
 admEdit(function(S){
 if(kind==='h'){var i=S.h[seat]?S.h[seat].indexOf(card):-1;if(i<0)return false;S.h[seat].splice(i,1)}
 else if(kind==='t'){if(S.ds.length)S.top=S.ds.pop();else S.top=S.dk.length?S.dk.shift():'r0'}
