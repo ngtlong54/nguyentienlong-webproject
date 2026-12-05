@@ -9890,11 +9890,12 @@ function saveCfg(){try{localStorage.setItem('sf_cfg',JSON.stringify({rate:CFG.ra
 var EN={st:'idle',w:null,err:'',q:[],cur:null,opt:{},cache:{},pend:{},seq:0,hb:0};
 function esend(t){try{EN.w.postMessage(t)}catch(e){}}
 function eopt(n,v){if(EN.opt[n]===v)return;EN.opt[n]=v;esend('setoption name '+n+' value '+v)}
-function eflag(s,msg){EN.st='error';EN.err=msg;
+function eflag(s,msg){EN.st='error';EN.err=msg;clearInterval(EN.ri);clearTimeout(EN.hb);
 try{if(EN.w)EN.w.terminate()}catch(e){}EN.w=null;
 var c=EN.cur;EN.cur=null;if(c)c.res(null);
 EN.q.splice(0).forEach(function(j){j.res(null)});
 EN.pend={};ui()}
+/*PATCH:sf-fix-v2*/
 function loadEngine(){
 if(EN.st!=='idle')return;
 EN.st='loading';ui();
@@ -9903,38 +9904,66 @@ var last='';
 for(var b=0;b<BASES.length;b++){
 try{
 var base=BASES[b];
-var jr=await fetch(base+JS_FILE,{cache:'force-cache'});
+var jr=await fetch(base+JS_FILE);
 if(!jr.ok)throw new Error('JS '+jr.status);
 var jt=await jr.text();
-if(jt.length<2000||/^\s*</.test(jt))throw new Error('file JS không hợp lệ');
-var wr=await fetch(base+WASM_FILE,{cache:'force-cache'});
+if(jt.length<2000||/^\s*</.test(jt)||/git-lfs/.test(jt.slice(0,200)))throw new Error('file JS không hợp lệ');
+var wr=await fetch(base+WASM_FILE);
 if(!wr.ok)throw new Error('WASM '+wr.status);
 var wb=await wr.arrayBuffer(),mg=new Uint8Array(wb.slice(0,4));
 if(!(mg[0]===0&&mg[1]===0x61&&mg[2]===0x73&&mg[3]===0x6d))throw new Error('file WASM không hợp lệ');
-startWorker(jt,wb);return;
+EN.jt=jt;EN.wb=wb;EN.base=base;EN.mode=-1;
+nextMode();return;
 }catch(e){last=String(e&&e.message||e)}
 }
 eflag(0,last||'không tải được');
 })();
 }
-function startWorker(jt,wb){
-var wurl=URL.createObjectURL(new Blob([wb],{type:'application/wasm'}));
-/* Worker tạo từ Blob nên không tự tìm được file .wasm -> chuyển hướng mọi yêu cầu .wasm sang blob đã tải */
+function killWorker(){
+clearInterval(EN.ri);clearTimeout(EN.hb);
+if(EN.w){try{EN.w.onmessage=null;EN.w.onerror=null;EN.w.terminate()}catch(e){}}
+EN.w=null;
+}
+function nextMode(why){
+if(why)console.warn('[SF] mode lỗi:',why);
+killWorker();
+var modes=['hash','inline'];
+if(EN.base==='')modes.push('direct');
+EN.mode++;
+if(EN.mode>=modes.length){eflag(0,'engine không phản hồi (đã thử '+modes.join('/')+(why?'; '+why:'')+')');return}
+startWorker(modes[EN.mode]);
+}
+function b64(buf){var u=new Uint8Array(buf),s='',i,n=0x8000;for(i=0;i<u.length;i+=n)s+=String.fromCharCode.apply(null,u.subarray(i,i+n));return btoa(s)}
+function startWorker(mode){
+var w;EN.gotUci=0;
+try{
+if(mode==='direct'){
+w=new Worker(JS_FILE+'#'+WASM_FILE);
+}else{
+var wurl=URL.createObjectURL(new Blob([EN.wb],{type:'application/wasm'}));
 var shim='var __SFW='+JSON.stringify(wurl)+';(function(){var own=String(self.location.href).split("#")[0];'+
 'function hit(u){u=String(u);var p=u.split("#")[0].split("?")[0];return /\\.wasm$/i.test(p)||p===own}'+
 'var f=self.fetch;if(f)self.fetch=function(u,o){try{var s=(typeof u==="string")?u:((u&&u.url)||String(u));if(hit(s))u=__SFW}catch(e){}return f.call(self,u,o)};'+
 'var X=self.XMLHttpRequest;if(X){var op=X.prototype.open;X.prototype.open=function(m,u){var a=Array.prototype.slice.call(arguments);try{if(hit(u))a[1]=__SFW}catch(e){}return op.apply(this,a)}}})();\n';
-var w;
-try{w=new Worker(URL.createObjectURL(new Blob([shim,jt],{type:'text/javascript'})))}catch(e){eflag(0,'không tạo được Worker: '+e.message);return}
+if(mode==='inline'){
+shim+='(function(){var b=atob("'+b64(EN.wb)+'"),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);'+
+'self.Module={wasmBinary:u,instantiateWasm:function(im,cb){WebAssembly.instantiate(u,im).then(function(r){cb(r.instance,r.module)}).catch(function(e){self.postMessage("info string wasm error "+e)});return {}}}})();\n';
+}
+var ju=URL.createObjectURL(new Blob([shim,EN.jt],{type:'text/javascript'}));
+w=new Worker(mode==='hash'?ju+'#'+encodeURIComponent(wurl):ju);
+}
+}catch(e){nextMode('không tạo được Worker ('+mode+'): '+e.message);return}
 EN.w=w;
-w.onmessage=function(e){var d=e.data;onLine(typeof d==='string'?d:String((d&&d.data)||d||''))};
-w.onerror=function(e){eflag(0,'Worker lỗi '+(e&&e.message?e.message:''))};
-clearTimeout(EN.hb);EN.hb=setTimeout(function(){if(EN.st==='loading')eflag(0,'engine không phản hồi (hết thời gian chờ)')},30000);
+var seen=0;
+w.onmessage=function(e){if(EN.w!==w)return;var d=e.data,s=typeof d==='string'?d:String((d&&d.data)||d||'');if(seen++<6)console.log('[SF:'+mode+']',s);onLine(s)};
+w.onerror=function(e){if(EN.w!==w)return;if(e&&e.preventDefault)e.preventDefault();if(EN.st==='loading')nextMode(mode+': '+(e&&e.message?e.message:'Worker lỗi'));else eflag(0,'Worker lỗi '+(e&&e.message?e.message:''))};
+EN.hb=setTimeout(function(){if(EN.st==='loading'&&EN.w===w)nextMode(mode+': hết thời gian chờ')},20000);
 esend('uci');
+EN.ri=setInterval(function(){if(EN.st!=='loading'||EN.w!==w||EN.gotUci){clearInterval(EN.ri);return}esend('uci')},2500);
 }
 function onLine(l){
 l=l.trim();if(!l)return;
-if(l==='uciok'){esend('setoption name Hash value 16');esend('isready');return}
+if(l==='uciok'){if(EN.st!=='loading'||EN.gotUci)return;EN.gotUci=1;esend('setoption name Hash value 16');esend('isready');return}
 if(l==='readyok'){if(EN.st==='loading'){EN.st='ready';clearTimeout(EN.hb);ui()}pump();return}
 var j=EN.cur;if(!j)return;
 if(l.indexOf('info ')===0&&l.indexOf(' score ')>0&&l.indexOf('bound')<0){
