@@ -280,7 +280,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.26+[STOCKFISH ADDED]</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.27+[STOCKFISH ADDED]</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -3580,7 +3580,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.5-ver.26+[STOCKFISH LEVELS + EVAL BAR]</div>
+<div class="chver">Phiên bản 2026.12.5-ver.27+[STOCKFISH LEVELS + EVAL BAR]</div>
 </div>
 </div>
 <script>
@@ -11606,6 +11606,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 'use strict';
 if(window.__FBCHK)return;window.__FBCHK=1;
 var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',KEY='AIzaSyA7DnOWgebkuOn19Ps9KLO80CzWqBY14E0',SLOW=1500,EVERY=20000;
+/*fbChipFixV1*/var FLAME='<svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#f97316"/><path d="M12 22a3 3 0 0 1-3-3c0-2 2-3 3-5 1 2 3 3 3 5a3 3 0 0 1-3 3z" fill="#fde047"/></svg>';
 var st={net:navigator.onLine,ok:null,ms:0,code:0,err:'',t:0,hist:[],auth:null};
 var busy=false;
 
@@ -11630,8 +11631,8 @@ function paint(){
 }
 function avg(){if(!st.hist.length)return 0;var s=0;st.hist.forEach(function(v){s+=v});return Math.round(s/st.hist.length)}
 function role(){
-  if(window.__isAdm&&window.__isAdm())return '👑 Admin';
-  if(window.__isMod&&window.__isMod())return '👷 Mod';
+  if(window.__isAdm&&window.__isAdm())return 'Admin';
+  if(window.__isMod&&window.__isMod())return 'Mod';
   return 'Khách (người chơi)';
 }
 function clock(t){if(!t)return '—';var d=new Date(t),p=function(n){return String(n).padStart(2,'0')};return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
@@ -11640,7 +11641,7 @@ function row(k,v,cls){var r=el('div','fbr'),a=el('span','',k),b=el('b',cls||'',v
 function drawPop(){
   var l=level();
   pop.replaceChildren();
-  pop.append(el('h4','','🔥 Kết nối Firebase'));
+  var h4=el('h4','','');h4.innerHTML=FLAME+' Kết nối Firebase';pop.append(h4);
   pop.append(row('Mạng thiết bị',st.net?'Đang online':'Offline',st.net?'g':'r'));
   pop.append(row('Realtime Database',
     st.ok===null?'Đang kiểm tra…':st.ok?(l==='slow'?'Kết nối chậm':'Kết nối tốt'):('Lỗi'+(st.code?' (HTTP '+st.code+')':'')),
@@ -11675,7 +11676,7 @@ addEventListener('resize',function(){if(!pop.classList.contains('gone'))place()}
 /* --- kiểm tra thật --- */
 function timed(url,opt){
   var t0=performance.now(),ac=window.AbortController?new AbortController():null,tm;
-  if(ac){opt=Object.assign({},opt,{signal:ac.signal});tm=setTimeout(function(){ac.abort()},8000)}
+  if(ac){opt=Object.assign({},opt,{signal:ac.signal});tm=setTimeout(function(){ac.abort()},15000)}
   return fetch(url,opt).then(function(r){clearTimeout(tm);return {r:r,ms:Math.round(performance.now()-t0)}},
     function(e){clearTimeout(tm);throw e});
 }
@@ -11683,10 +11684,10 @@ function checkDb(){
   return timed(DB+'/config/onlineOff.json?_='+Date.now(),{cache:'no-store'}).then(function(x){
     st.t=Date.now();st.code=x.r.status;
     if(!x.r.ok){st.ok=false;st.err=x.r.status===401||x.r.status===403?'Rules từ chối đọc':'Máy chủ trả lỗi '+x.r.status;return}
-    st.ok=true;st.err='';st.ms=x.ms;st.hist.push(x.ms);if(st.hist.length>6)st.hist.shift();
+    st.ok=true;st.fail=0;st.err='';st.ms=x.ms;st.hist.push(x.ms);if(st.hist.length>6)st.hist.shift();
   }).catch(function(e){
-    st.t=Date.now();st.ok=false;st.code=0;
-    st.err=(e&&e.name==='AbortError')?'Quá thời gian chờ (8 giây)':'Không kết nối được máy chủ';
+    st.t=Date.now();st.fail=(st.fail||0)+1;if(st.fail>=2||st.ok===null)st.ok=false;st.code=0;
+    st.err=(e&&e.name==='AbortError')?'Quá thời gian chờ (15 giây)':'Không kết nối được máy chủ';
   });
 }
 function checkAuth(){
