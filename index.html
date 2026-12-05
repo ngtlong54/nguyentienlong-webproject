@@ -8626,6 +8626,10 @@ setInterval(place,300);setInterval(load,3000);addEventListener('resize',place);l
 #caroUI .cr-box,#olPick .olbox,#olUI .olbox,#olSpec .olbox,#unPick .olbox,#unUI .olbox{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:20px;padding:12px 10px}
 #cvPick .olbox,#cvUI .olbox{background:rgba(38,36,33,.70);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:14px;padding:12px 10px}
 .tabs{flex-wrap:wrap}
+/* fix tràn ô: hàng chọn 2-10 người / 1-9 Bot của UNO xuống dòng gọn trong khung */
+#unMx,#unBots{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#unMx button,#unBots button{min-width:0;padding:8px 2px;white-space:normal;line-height:1.2;font-size:12.5px;overflow-wrap:anywhere}
+#unPick .olsec,#unPick .olbox{min-width:0;max-width:100%;box-sizing:border-box}
 .gbg-card{border:1px solid var(--line,rgba(0,0,0,.15));border-radius:14px;padding:10px;margin:10px 0;text-align:left}
 .gbg-card h4{margin:0 0 2px;font-size:15px}
 .gbg-card small{display:block;opacity:.75;margin-bottom:6px}
