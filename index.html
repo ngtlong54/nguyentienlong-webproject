@@ -280,7 +280,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.24</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.5-ver.25+[STOCKFISH ADDED]</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -3558,7 +3558,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.5-ver.25[STOCKFISH LEVELS + EVAL BAR]</div>
+<div class="chver">Phiên bản 2026.12.5-ver.25+[STOCKFISH LEVELS + EVAL BAR]</div>
 </div>
 </div>
 <script>
@@ -4786,7 +4786,7 @@ catch(e){$('tdAx').textContent='Lỗi: '+(e&&e.message||e)}
 <div class="opstep" id="cvOff">
 <div class="cr-seg" id="cvDiff"><button type="button" data-d="easy">Bot: Dễ</button><button type="button" data-d="hard">Bot: Khó</button></div>
 <div class="sfdl" id="sfDiffLbl">🐟 Độ khó Stockfish</div>
-<div class="cr-seg" id="cvDiff2"><button type="button" data-d="sf1">Cấp 1<small>Rất yếu</small></button><button type="button" data-d="sf2">Cấp 2<small>Yếu</small></button><button type="button" data-d="sf3">Cấp 3<small>Trung bình</small></button><button type="button" data-d="sf4">Cấp 4<small>Khá</small></button><button type="button" data-d="sf5">Cấp 5<small>Mạnh</small></button><button type="button" data-d="sf6">Cấp 6<small>Tối đa</small></button></div>
+<div class="cr-seg" id="cvDiff2"><button type="button" data-d="sf1"><i class="sfi" style="color:#6fcf7f"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7.5 9 5 4.5 5 4.5 9.5 7.5 12 12 12zM12 14c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></i>Dễ<small>Stockfish cấp thấp</small></button><button type="button" data-d="sf2"><i class="sfi" style="color:#f0b84a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l11 11M19 5L8 16M3.5 20.5l3-3M20.5 20.5l-3-3M5 5h4M5 5v4M19 5h-4M19 5v4"/></svg></i>Trung bình<small>Stockfish vừa sức</small></button><button type="button" data-d="sf3"><i class="sfi" style="color:#ff6a4d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.2 1.8 1 2.8 2 3C11 9 10.8 6 12 3z"/></svg></i>Khó<small>Stockfish tối đa</small></button></div>
 <div class="sfdh" id="sfDiffHint"></div>
 <div class="cr-seg" id="cvSide"><button type="button" data-s="w">Cầm Trắng</button><button type="button" data-s="b">Cầm Đen</button><button type="button" data-s="r">Ngẫu nhiên</button></div>
 <button type="button" class="btn big-btn" data-op="bot">Chơi với Bot</button>
@@ -5182,7 +5182,7 @@ var xb=document.createElement('button');xb.type='button';xb.className='btn big-b
 xb.innerHTML='Cờ tướng<small>Chiếu bí tướng đối phương để thắng</small>';tb.appendChild(xb);
 xb.addEventListener('click',function(e){e.stopPropagation();setVar(true);openPick()})}
 var CFG={diff:'hard',side:'w'},SC={ai:{win:0,lose:0,draw:0},pvp:{w:0,b:0,d:0}};
-try{var o=JSON.parse(localStorage.getItem('skynohope_chess')||'{}');if(o.diff==='easy'||/^sf[1-6]$/.test(o.diff))CFG.diff=o.diff;if(/^[wbr]$/.test(o.side))CFG.side=o.side}catch(e){}
+try{var o=JSON.parse(localStorage.getItem('skynohope_chess')||'{}');if(o.diff==='easy'||/^sf[1-3]$/.test(o.diff))CFG.diff=o.diff;if(/^[wbr]$/.test(o.side))CFG.side=o.side}catch(e){}
 try{var o2=JSON.parse(localStorage.getItem('skynohope_chess_score')||'null');if(o2&&o2.ai&&o2.pvp)SC=o2}catch(e){}
 function saveCfg(){try{localStorage.setItem('skynohope_chess',JSON.stringify(CFG));localStorage.setItem(scKey(),JSON.stringify(SC))}catch(e){}}
 function segs(){
@@ -5539,7 +5539,7 @@ function sched(){
 G.busy=1;render();
 G.tm=setTimeout(function(){
 G.busy=0;if(M!=='off'||!aiTurn()){render();return}
-if(/^sf[1-6]$/.test(G.diff)&&window.__SFBOT){var g0=G,s0=G.s;G.busy=1;render();
+if(/^sf[1-3]$/.test(G.diff)&&window.__SFBOT){var g0=G,s0=G.s;G.busy=1;render();
 window.__SFBOT(s0,G.diff,XV).then(function(m){
 if(G!==g0)return;G.busy=0;
 if(G.s!==s0||M!=='off'||G.over||!aiTurn()){render();return}
@@ -10958,6 +10958,8 @@ navigator.serviceWorker.ready.then(function(){if(!navigator.serviceWorker.contro
 /* độ khó Stockfish ở màn chọn Bot */
 #cvDiff2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
 #cvDiff2 button{padding:7px 4px;line-height:1.15}
+#cvDiff2 button .sfi{display:block;font-style:normal;line-height:0;margin-bottom:3px}
+#cvDiff2 button .sfi svg{display:inline-block;vertical-align:middle}
 #cvDiff2 button small{display:block;font-size:10.5px;font-weight:700;opacity:.72;margin-top:2px}
 .sfdl{margin:10px 2px 0;font-weight:800;font-size:13px;text-align:left;color:var(--mut)}
 .sfdh{font-size:11.5px;line-height:1.4;opacity:.78;margin:2px 2px 8px;text-align:left}
@@ -10987,12 +10989,9 @@ var $=function(id){return document.getElementById(id)};
 /* ========== 1) ĐỘ KHÓ STOCKFISH ========== */
 /* skill: Skill Level của engine (0-20) · d: giới hạn độ sâu · mt: thời gian nghĩ tối đa (ms) */
 var LV={
- sf1:{n:1,skill:0, d:1, mt:100},
- sf2:{n:2,skill:3, d:3, mt:200},
- sf3:{n:3,skill:7, d:6, mt:350},
- sf4:{n:4,skill:12,d:10,mt:600},
- sf5:{n:5,skill:17,d:14,mt:1000},
- sf6:{n:6,skill:20,d:20,mt:2000}
+ sf1:{n:'Dễ',skill:3, d:3, mt:200},
+ sf2:{n:'Trung bình',skill:10,d:8, mt:500},
+ sf3:{n:'Khó',skill:20,d:20,mt:2000}
 };
 function isXq(){try{var i=window.__SFI;return !!(i&&i.XV())}catch(e){return false}}
 window.__dfLbl=function(d){return LV[d]?('Stockfish '+LV[d].n):(d==='hard'?'Khó':'Dễ')};
