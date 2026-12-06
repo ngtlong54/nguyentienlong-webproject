@@ -1,0 +1,13 @@
+/* tách từ index.html, dòng 9913 */
+/* PM-AR-PATCH-v1 : thanh công cụ premove / mũi tên (điện thoại + máy tính) */
+.cvtools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px;max-width:100%}
+.cvtools button{flex:1 1 auto;min-width:0;min-height:42px;padding:8px 10px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.25));background:var(--soft,#2a2f38);color:var(--ink,#fff);font:inherit;font-weight:800;font-size:13px;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cvtools button.on{background:var(--acc,#2f6db5);color:var(--acc-ink,#fff)}
+.cvtools button:disabled{opacity:.45;cursor:default}
+#cvArCo{flex:0 0 46px;padding:0}
+#cvArCo i{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);vertical-align:middle;background:#20a040}
+.cvhint{font-size:11.5px;line-height:1.4;opacity:.72;margin:4px 6px 0;text-align:center}
+@media (max-width:420px){.cvtools button{font-size:12px;padding:8px 6px}}
+/* PM-AR-PATCH-v1 : căn giữa màn hình mọi menu / hộp thoại toàn màn hình */
+html .olov.on,html #caroUI.on,html #caroHelp.on{display:flex;flex-direction:column}
+html .olov.on>.olbox,html #caroUI.on>.cr-box,html #caroHelp.on>.chb{margin:auto;width:100%;box-sizing:border-box}
