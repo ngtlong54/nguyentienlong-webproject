@@ -34,7 +34,7 @@ window.__dip=null;addEventListener("beforeinstallprompt",function(e){e.preventDe
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Sky NoHope</title>
 <style id="noFlashCss">
-/*UPD-NOW-PATCH-v1*/
+
 /* menu cũ: ẩn ngay từ đầu (vẫn còn trong DOM vì menu mới điều khiển chúng) */
 #menu>:not(#hub){display:none!important}
 /* chưa dựng xong menu mới -> không vẽ khung rỗng */
@@ -44,27 +44,27 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 </style>
 <script>setTimeout(function(){document.documentElement.classList.add('sk-ready')},3500);</script>
 
-<link rel="stylesheet" href="css/core/core.css?v=31">
+<link rel="stylesheet" href="css/core/core.css?v=32">
 <style>
 .gh{margin:16px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:800;color:var(--acc);text-align:left}.hp{margin:0 0 10px;font-size:11.5px;line-height:1.45;text-align:left;color:var(--mut)}body.nohp .hp{display:none}
 </style>
-<link rel="stylesheet" href="css/core/core-2.css?v=31">
+<link rel="stylesheet" href="css/core/core-2.css?v=32">
 <style>
 #lbGt{margin:6px 0 8px}#lbGt button{padding:7px 4px;flex-direction:row;justify-content:center}
 </style>
 <style>
 .icp{display:inline-block;width:30px;height:30px}.icp svg,.icp img{width:30px;height:30px;display:block;object-fit:contain}.texr{flex-wrap:nowrap}.texr label{flex:1 1 auto}.texp{width:34px;height:34px;object-fit:contain;border-radius:8px;background:var(--soft);flex:none}.texs{font-size:11px;color:var(--mut);min-width:54px;text-align:center}
 </style>
-<link rel="stylesheet" href="css/core/core-3.css?v=31">
-<script src="js/core/fitw.js?v=31"></script>
-<link rel="stylesheet" href="css/theme/skthemefixcss.css?v=31" id="skThemeFixCss">
-<script src="js/theme/skuithemeearly.js?v=31" id="skUiThemeEarly"></script>
-<link rel="stylesheet" href="css/theme/skfxcss.css?v=31" id="skFxCss">
-<script src="js/theme/skfxearly.js?v=31" id="skFxEarly"></script>
-<link rel="stylesheet" href="css/theme/gfxcss.css?v=31" id="gfxCss">
-<script src="js/theme/gfxcore.js?v=31" id="gfxCore"></script>
-<link rel="stylesheet" href="css/theme/skultracss.css?v=31" id="skUltraCss">
-<script src="js/theme/skultracore.js?v=31" id="skUltraCore"></script>
+<link rel="stylesheet" href="css/core/core-3.css?v=32">
+<script src="js/core/fitw.js?v=32"></script>
+<link rel="stylesheet" href="css/theme/skthemefixcss.css?v=32" id="skThemeFixCss">
+<script src="js/theme/skuithemeearly.js?v=32" id="skUiThemeEarly"></script>
+<link rel="stylesheet" href="css/theme/skfxcss.css?v=32" id="skFxCss">
+<script src="js/theme/skfxearly.js?v=32" id="skFxEarly"></script>
+<link rel="stylesheet" href="css/theme/gfxcss.css?v=32" id="gfxCss">
+<script src="js/theme/gfxcore.js?v=32" id="gfxCore"></script>
+<link rel="stylesheet" href="css/theme/skultracss.css?v=32" id="skUltraCss">
+<script src="js/theme/skultracore.js?v=32" id="skUltraCore"></script>
 </head>
 <body>
 <div id="wrap">
@@ -107,7 +107,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.41</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.50</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -170,14 +170,14 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 </div>
 </div>
 </div>
-<script src="js/core/dprcap.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-4.css?v=31">
-<script src="js/menu/iconfix.js?v=31"></script>
-<script src="js/core/script-l3116.js?v=31"></script>
-<script src="js/core/script-l3125.js?v=31"></script>
-<script src="js/core/script-l3145.js?v=31"></script>
-<script src="js/core/script-l3150.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-5.css?v=31">
+<script src="js/core/dprcap.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-4.css?v=32">
+<script src="js/menu/iconfix.js?v=32"></script>
+<script src="js/core/script-l3116.js?v=32"></script>
+<script src="js/core/script-l3125.js?v=32"></script>
+<script src="js/core/script-l3145.js?v=32"></script>
+<script src="js/core/script-l3150.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-5.css?v=32">
 <div id="caroUI" role="dialog" aria-label="Cờ caro">
 <div class="cr-box">
 <h2>Cờ caro</h2>
@@ -191,10 +191,10 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <p id="crScore"></p>
 </div>
 </div>
-<script src="js/caro/caro.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-6.css?v=31">
-<script src="js/caro/caro_tabs.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-7.css?v=31">
+<script src="js/caro/caro.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-6.css?v=32">
+<script src="js/caro/caro_tabs.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-7.css?v=32">
 <div id="olPick" class="olov" role="dialog" aria-label="Chọn cách chơi">
 <div class="olbox">
 <h2 id="opT"></h2>
@@ -235,10 +235,10 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <p id="ogSc"></p>
 </div>
 </div>
-<script src="js/caro/caro_online.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-8.css?v=31">
-<script src="js/core/logo_text.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-9.css?v=31">
+<script src="js/caro/caro_online.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-8.css?v=32">
+<script src="js/core/logo_text.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-9.css?v=32">
 <div id="caroHelp" role="dialog" aria-label="Hướng dẫn Game Tư Duy">
 <div class="chb">
 <h2>Hướng dẫn · Game Tư Duy</h2>
@@ -271,12 +271,12 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.6-ver.41</div>
+<div class="chver">Phiên bản 2026.12.6-ver.50</div>
 </div>
 </div>
-<script src="js/caro/caro_thinkui.js?v=31"></script>
-<script src="js/caro/caro_ready.js?v=31"></script>
-<link rel="stylesheet" href="css/core/core-10.css?v=31">
+<script src="js/caro/caro_thinkui.js?v=32"></script>
+<script src="js/caro/caro_ready.js?v=32"></script>
+<link rel="stylesheet" href="css/core/core-10.css?v=32">
 <div id="olSpec" class="olov" role="dialog" aria-label="Xem phòng caro">
 <div class="olbox">
 <h2 id="spT"></h2>
@@ -287,15 +287,15 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <div class="olacts"><button type="button" id="spBack" class="alt">Thoát xem</button></div>
 </div>
 </div>
-<script src="js/caro/caro_spec.js?v=31"></script>
-<link rel="stylesheet" href="css/theme/luxecss.css?v=31" id="luxeCss">
-<script src="js/think/think_audio.js?v=31"></script>
-<link rel="stylesheet" href="css/theme/ver10css.css?v=31" id="ver10Css">
+<script src="js/caro/caro_spec.js?v=32"></script>
+<link rel="stylesheet" href="css/theme/luxecss.css?v=32" id="luxeCss">
+<script src="js/think/think_audio.js?v=32"></script>
+<link rel="stylesheet" href="css/theme/ver10css.css?v=32" id="ver10Css">
 
-<link rel="stylesheet" href="css/td/tdroomcss.css?v=31" id="tdRoomCss">
-<script src="js/online/chatfxpatch.js?v=31" id="chatFxPatch"></script>
-<script src="js/td/td_room.js?v=31"></script>
-<link rel="stylesheet" href="css/chess/chesscss.css?v=31" id="chessCss">
+<link rel="stylesheet" href="css/td/tdroomcss.css?v=32" id="tdRoomCss">
+<script src="js/online/chatfx.js?v=32"></script>
+<script src="js/td/td_room.js?v=32"></script>
+<link rel="stylesheet" href="css/chess/chesscss.css?v=32" id="chessCss">
 <div id="cvPick" class="olov" role="dialog" aria-label="Cờ vua">
 <div class="olbox">
 <h2>Cờ vua</h2>
@@ -347,113 +347,106 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <div id="cvHist" style="display:none"></div>
 </div>
 </div>
-<script src="js/chess/chessengine.js?v=31" id="chessEngine"></script>
-<script src="js/chess/chessadminengine.js?v=31" id="chessAdminEngine"></script>
-<script src="js/xiangqi/xqengine.js?v=31" id="xqEngine"></script>
-<script src="js/chess/chessui.js?v=31" id="chessUI"></script>
-<link rel="stylesheet" href="css/chess/chesscomcss.css?v=31" id="chesscomCss">
-<script src="js/levi/levimode.js?v=31" id="leviMode"></script>
-<link rel="stylesheet" href="css/menu/avbarcss.css?v=31" id="avbarCss">
-<script src="js/menu/avbarjs.js?v=31" id="avbarJs"></script>
-<script src="js/menu/nameavatarjs.js?v=31" id="nameAvatarJs"></script>
-<link rel="stylesheet" href="css/core/core-11.css?v=31">
-<script src="js/online/onlineoffjs.js?v=31" id="onlineOffJs"></script>
-<link rel="stylesheet" href="css/chess/pskcss.css?v=31" id="pskCss">
-<script src="js/chess/pieceskin.js?v=31" id="pieceSkin"></script>
+<script src="js/chess/chessengine.js?v=32" id="chessEngine"></script>
+<script src="js/chess/chessadminengine.js?v=32" id="chessAdminEngine"></script>
+<script src="js/xiangqi/xqengine.js?v=32" id="xqEngine"></script>
+<script src="js/chess/chessui.js?v=32" id="chessUI"></script>
+<link rel="stylesheet" href="css/chess/chesscomcss.css?v=32" id="chesscomCss">
+<script src="js/levi/levimode.js?v=32" id="leviMode"></script>
+<link rel="stylesheet" href="css/menu/avbarcss.css?v=32" id="avbarCss">
+<script src="js/menu/avbarjs.js?v=32" id="avbarJs"></script>
+<script src="js/menu/nameavatarjs.js?v=32" id="nameAvatarJs"></script>
+<link rel="stylesheet" href="css/core/core-11.css?v=32">
+<script src="js/online/onlineoffjs.js?v=32" id="onlineOffJs"></script>
+<link rel="stylesheet" href="css/chess/pskcss.css?v=32" id="pskCss">
+<script src="js/chess/pieceskin.js?v=32" id="pieceSkin"></script>
 <!-- ui-refresh-v1:start -->
-<link rel="stylesheet" href="css/theme/uirefreshcss.css?v=31" id="uiRefreshCss">
+<link rel="stylesheet" href="css/theme/uirefreshcss.css?v=32" id="uiRefreshCss">
 <!-- ui-refresh-v1:end -->
 
-<script src="js/online/roomadminpatch.js?v=31" id="roomAdminPatch"></script>
-<script src="js/uno/unogame.js?v=31" id="unoGame"></script>
-<script src="js/online/spectimejs.js?v=31" id="specTimeJs"></script>
-<link rel="stylesheet" href="css/core/core-12.css?v=31">
-<script src="js/online/roomboard.js?v=31" id="roomBoard"></script>
-<link rel="stylesheet" href="css/core/core-13.css?v=31">
-<!--GBG-PATCH-START-->
-<link rel="stylesheet" href="css/background/gamebgcss.css?v=31" id="gameBgCss">
-<!--GBG-PATCH-END-->
-<link rel="stylesheet" href="css/theme/perfcss.css?v=31" id="perfCss">
-<link rel="stylesheet" href="css/menu/hubcss.css?v=31" id="hubCss">
-<script src="js/menu/hubpatch.js?v=31" id="hubPatch"></script>
-<link rel="stylesheet" href="css/theme/themecss.css?v=31" id="themeCss">
-<script src="js/theme/themepatch.js?v=31" id="themePatch"></script>
-<link rel="stylesheet" href="css/menu/slidecss.css?v=31" id="slideCss">
-<script src="js/menu/slidepatch.js?v=31" id="slidePatch"></script>
-<script src="js/online/roomrejoinkickpatch.js?v=31" id="roomRejoinKickPatch"></script>
-<script src="js/background/animbgpatch.js?v=31" id="animBgPatch"></script>
-<link rel="stylesheet" href="css/menu/pmcss.css?v=31" id="pmCss">
-<!--UPD-PATCH-START-->
-<link rel="stylesheet" href="css/menu/updbtncss.css?v=31" id="updBtnCss">
-<script src="js/menu/updbtnpatch.js?v=31" id="updBtnPatch"></script>
-<!--UPD-PATCH-END-->
-<link rel="stylesheet" href="css/menu/updnowcss.css?v=31" id="updNowCss">
-<script src="js/menu/updnowpatch.js?v=31" id="updNowPatch"></script>
-<script src="js/core/script-l10086.js?v=31"></script>
-<script src="js/uno/unohelppatch.js?v=31" id="unoHelpPatch"></script>
-<script src="js/background/bgpickpatch.js?v=31" id="bgPickPatch"></script>
-<link rel="stylesheet" href="css/theme/helpsamecss.css?v=31" id="helpSameCss">
-<link rel="stylesheet" href="css/background/mbgcss.css?v=31" id="mbgCss">
-<script src="js/background/mybgpatch.js?v=31" id="myBgPatch"></script>
-<script src="js/chess/stockfishpatch.js?v=31" id="stockfishPatch"></script>
-<script src="js/xiangqi/xqstockfishpatch.js?v=31" id="xqStockfishPatch"></script>
+<script src="js/online/roomadmin.js?v=32"></script>
+<script src="js/uno/unogame.js?v=32" id="unoGame"></script>
+<script src="js/online/spectimejs.js?v=32" id="specTimeJs"></script>
+<link rel="stylesheet" href="css/core/core-12.css?v=32">
+<script src="js/online/roomboard.js?v=32" id="roomBoard"></script>
+<link rel="stylesheet" href="css/core/core-13.css?v=32">
+<link rel="stylesheet" href="css/background/gamebgcss.css?v=32" id="gameBgCss">
+<link rel="stylesheet" href="css/theme/perfcss.css?v=32" id="perfCss">
+<link rel="stylesheet" href="css/menu/hubcss.css?v=32" id="hubCss">
+<script src="js/menu/hub.js?v=32"></script>
+<link rel="stylesheet" href="css/theme/themecss.css?v=32" id="themeCss">
+<script src="js/theme/theme.js?v=32"></script>
+<link rel="stylesheet" href="css/menu/slidecss.css?v=32" id="slideCss">
+<script src="js/menu/slide.js?v=32"></script>
+<script src="js/online/roomrejoinkick.js?v=32"></script>
+<script src="js/background/animbg.js?v=32"></script>
+<link rel="stylesheet" href="css/menu/pmcss.css?v=32" id="pmCss">
+<link rel="stylesheet" href="css/menu/updbtncss.css?v=32" id="updBtnCss">
+<script src="js/menu/updbtn.js?v=32"></script>
+<link rel="stylesheet" href="css/menu/updnowcss.css?v=32" id="updNowCss">
+<script src="js/menu/updnow.js?v=32"></script>
+<script src="js/core/script-l10086.js?v=32"></script>
+<script src="js/uno/unohelp.js?v=32"></script>
+<script src="js/background/bgpick.js?v=32"></script>
+<link rel="stylesheet" href="css/theme/helpsamecss.css?v=32" id="helpSameCss">
+<link rel="stylesheet" href="css/background/mbgcss.css?v=32" id="mbgCss">
+<script src="js/background/mybg.js?v=32"></script>
+<script src="js/chess/stockfish.js?v=32"></script>
+<script src="js/xiangqi/xqstockfish.js?v=32"></script>
 
-<!--SF-LEVELS-EVALBAR-PATCH-v1-->
-<link rel="stylesheet" href="css/chess/sflevelscss.css?v=31" id="sfLevelsCss">
-<script src="js/chess/sflevelspatch.js?v=31" id="sfLevelsPatch"></script>
-<!--ADMUX-PATCH-START-->
-<link rel="stylesheet" href="css/admin/admuxcss.css?v=31" id="admUxCss">
-<script src="js/admin/admuxjs.js?v=31" id="admUxJs"></script>
-<!--ADMUX-PATCH-END-->
+<link rel="stylesheet" href="css/chess/sflevelscss.css?v=32" id="sfLevelsCss">
+<script src="js/chess/sflevels.js?v=32"></script>
+<link rel="stylesheet" href="css/admin/admuxcss.css?v=32" id="admUxCss">
+<script src="js/admin/admuxjs.js?v=32" id="admUxJs"></script>
 <!--MODACC-CHIP-START-->
-<link rel="stylesheet" href="css/menu/fbchipcss.css?v=31" id="fbChipCss">
-<script src="js/menu/fbchipjs.js?v=31" id="fbChipJs"></script>
-<script src="js/core/script-l12403.js?v=31"></script>
+<link rel="stylesheet" href="css/menu/fbchipcss.css?v=32" id="fbChipCss">
+<script src="js/menu/fbchipjs.js?v=32" id="fbChipJs"></script>
+<script src="js/core/script-l12403.js?v=32"></script>
 <!--MODACC-CHIP-END-->
 
-<link rel="stylesheet" href="css/online/fixonlinev1.css?v=31" id="fixOnlineV1">
-<script src="js/core/unokick.js?v=31"></script>
+<link rel="stylesheet" href="css/online/fixonlinev1.css?v=32" id="fixOnlineV1">
+<script src="js/core/unokick.js?v=32"></script>
 
-<script src="js/core/ismod.js?v=31"></script>
+<script src="js/core/ismod.js?v=32"></script>
 
-<link rel="stylesheet" href="css/menu/iconfixallv1.css?v=31" id="iconFixAllV1">
-<script src="js/core/iconall.js?v=31"></script>
-<link rel="stylesheet" href="css/menu/publicbgmcss.css?v=31" id="publicBgmCss">
+<link rel="stylesheet" href="css/menu/iconfixallv1.css?v=32" id="iconFixAllV1">
+<script src="js/core/iconall.js?v=32"></script>
+<link rel="stylesheet" href="css/menu/publicbgmcss.css?v=32" id="publicBgmCss">
 
-<!-- /*SKY-PATCH-UI-v1*/ bắt đầu -->
-<link rel="stylesheet" href="css/theme/skpatchcss.css?v=31" id="skPatchCss">
+<!-- bắt đầu -->
+<link rel="stylesheet" href="css/theme/skcss.css?v=32">
 
-<script src="js/theme/skthemelockjs.js?v=31" id="skThemeLockJs"></script>
+<script src="js/theme/skthemelockjs.js?v=32" id="skThemeLockJs"></script>
 
-<script src="js/menu/pdnmenujs.js?v=31" id="pdnMenuJs"></script>
+<script src="js/menu/pdnmenujs.js?v=32" id="pdnMenuJs"></script>
 
-<script src="js/online/specchatjs.js?v=31" id="specChatJs"></script>
-<!-- /*SKY-PATCH-UI-v1*/ kết thúc -->
+<script src="js/online/specchatjs.js?v=32" id="specChatJs"></script>
+<!-- kết thúc -->
 
-<!-- /*SKY-PATCH-ADMFLOAT-v1*/ bắt đầu -->
-<link rel="stylesheet" href="css/admin/admfloatcss.css?v=31" id="admFloatCss">
+<!-- bắt đầu -->
+<link rel="stylesheet" href="css/admin/admfloatcss.css?v=32" id="admFloatCss">
 
-<script src="js/admin/admfloatjs.js?v=31" id="admFloatJs"></script>
-<!-- /*SKY-PATCH-ADMFLOAT-v1*/ kết thúc -->
+<script src="js/admin/admfloatjs.js?v=32" id="admFloatJs"></script>
+<!-- kết thúc -->
 
-<!-- /*SKY-PATCH-INGAMEADM-v1*/ bắt đầu -->
-<link rel="stylesheet" href="css/admin/ingadmfloatcss.css?v=31" id="ingAdmFloatCss">
+<!-- bắt đầu -->
+<link rel="stylesheet" href="css/admin/ingadmfloatcss.css?v=32" id="ingAdmFloatCss">
 
-<script src="js/admin/ingadmfloatjs.js?v=31" id="ingAdmFloatJs"></script>
-<!-- /*SKY-PATCH-INGAMEADM-v1*/ kết thúc -->
+<script src="js/admin/ingadmfloatjs.js?v=32" id="ingAdmFloatJs"></script>
+<!-- kết thúc -->
 
-<!-- /*SKY-PATCH-ADMDOCK-v1*/ bắt đầu -->
-<link rel="stylesheet" href="css/admin/admdockcss.css?v=31" id="admDockCss">
-<script src="js/admin/admdockjs.js?v=31" id="admDockJs"></script>
-<!-- /*SKY-PATCH-ADMDOCK-v1*/ kết thúc -->
-<link rel="stylesheet" href="css/menu/fixinstallcss.css?v=31" id="fixInstallCss">
-<script src="js/menu/fixinstallhub.js?v=31" id="fixInstallHub"></script>
-<script src="js/theme/skthemefixjs.js?v=31" id="skThemeFixJs"></script>
-<script src="js/theme/skfxjs.js?v=31" id="skFxJs"></script>
+<!-- bắt đầu -->
+<link rel="stylesheet" href="css/admin/admdockcss.css?v=32" id="admDockCss">
+<script src="js/admin/admdockjs.js?v=32" id="admDockJs"></script>
+<!-- kết thúc -->
+<link rel="stylesheet" href="css/menu/fixinstallcss.css?v=32" id="fixInstallCss">
+<script src="js/menu/fixinstallhub.js?v=32" id="fixInstallHub"></script>
+<script src="js/theme/skthemefixjs.js?v=32" id="skThemeFixJs"></script>
+<script src="js/theme/skfxjs.js?v=32" id="skFxJs"></script>
 
-<script src="js/uno/gfxui.js?v=31" id="gfxUi"></script>
+<script src="js/uno/gfxui.js?v=32" id="gfxUi"></script>
 
-<script src="js/uno/unohelpextra.js?v=31" id="unoHelpExtra"></script>
-<script src="js/theme/skultraui.js?v=31" id="skUltraUi"></script>
+<script src="js/uno/unohelpextra.js?v=32" id="unoHelpExtra"></script>
+<script src="js/theme/skultraui.js?v=32" id="skUltraUi"></script>
 </body>
 </html>
