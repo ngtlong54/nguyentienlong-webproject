@@ -238,6 +238,75 @@ window.__fitW=function(ui,w){
  return Math.floor(inner);
 };
 </script>
+<style id="skThemeFixCss">
+/*SKY-PATCH-THEMEFIX-v1*/
+html[data-ui="light"]:root:root:root{--bg:#eef3fa;--panel:#ffffff;--soft:#eef2f8;--line:#d3dce8;--ink:#16233a;--mut:#5d6f87;--acc:#2563eb;--acc-ink:#ffffff;--acc2:#16a34a;--good-ink:#ffffff;--me:#dbe8ff;color-scheme:light}
+html[data-ui="light"]:root:root:root #ui,html[data-ui="light"]:root:root:root #caroUI,html[data-ui="light"]:root:root:root #olPick,html[data-ui="light"]:root:root:root #olUI,html[data-ui="light"]:root:root:root #olSpec,html[data-ui="light"]:root:root:root #cvPick,html[data-ui="light"]:root:root:root #cvUI,html[data-ui="light"]:root:root:root #unPick,html[data-ui="light"]:root:root:root #unUI,html[data-ui="light"]:root:root:root #caroHelp,html[data-ui="light"]:root:root:root #bgPick,html[data-ui="light"]:root:root:root #olHist,html[data-ui="light"]:root:root:root #wrap #ui #help{--bg:#eef3fa;--panel:#ffffff;--soft:#eef2f8;--line:#d3dce8;--ink:#16233a;--mut:#5d6f87;--acc:#2563eb;--acc-ink:#ffffff;--acc2:#16a34a;--good-ink:#ffffff;--me:#dbe8ff;color:var(--ink)}
+html[data-ui="dark"]:root:root:root{--bg:#0d1117;--panel:#141a24;--soft:#1b2330;--line:#27313f;--ink:#e9ecf1;--mut:#8f9bb0;--acc:#d4b25c;--acc-ink:#16120a;--acc2:#6fbf9d;--good-ink:#08170f;--me:#222a38;color-scheme:dark}
+html[data-ui="dark"]:root:root:root #ui,html[data-ui="dark"]:root:root:root #caroUI,html[data-ui="dark"]:root:root:root #olPick,html[data-ui="dark"]:root:root:root #olUI,html[data-ui="dark"]:root:root:root #olSpec,html[data-ui="dark"]:root:root:root #cvPick,html[data-ui="dark"]:root:root:root #cvUI,html[data-ui="dark"]:root:root:root #unPick,html[data-ui="dark"]:root:root:root #unUI,html[data-ui="dark"]:root:root:root #caroHelp,html[data-ui="dark"]:root:root:root #bgPick,html[data-ui="dark"]:root:root:root #olHist,html[data-ui="dark"]:root:root:root #wrap #ui #help{--bg:#0d1117;--panel:#141a24;--soft:#1b2330;--line:#27313f;--ink:#e9ecf1;--mut:#8f9bb0;--acc:#d4b25c;--acc-ink:#16120a;--acc2:#6fbf9d;--good-ink:#08170f;--me:#222a38;color:var(--ink)}
+
+html[data-ui="light"] body{background:radial-gradient(1100px 600px at 50% -10%,#ffffff 0%,#e9f2fb 62%)}
+html[data-ui="dark"] body{background:radial-gradient(1100px 600px at 50% -10%,#1a2333 0%,#0d1117 62%)}
+/* chữ cứng màu trắng trong màn cờ -> theo màu giao diện khi sáng */
+html[data-ui="light"] #cvSt,html[data-ui="light"] .pbar{color:var(--ink)}
+html[data-ui="light"] #cvPl,html[data-ui="light"] #cvSc,html[data-ui="light"] .pbar .pt{color:var(--mut)}
+html[data-ui="light"] .pbar .px{background:var(--soft);color:var(--ink)}
+/* Quản trị: thanh tiêu đề đủ rộng, không còn khoảng trống thừa */
+html #ui #admin>.fwBar{flex:0 0 calc(100% + 28px);width:calc(100% + 28px);box-sizing:border-box}
+html #ui #admin.on{align-content:flex-start!important;align-items:flex-start!important}
+html #ui #admin.fw-closeok>h2,html #ui #admin.fw-closeok>button[data-b="back"]{display:none!important}
+html #admin>.fwBar .fwX{background:#8d2b2b;color:#fff;border-color:transparent}
+/* hàng nút cờ online: 2x2 trên màn hình hẹp */
+@media (max-width:420px){html #cvOnA:not([style*="none"]){display:grid!important;grid-template-columns:1fr 1fr}}
+</style>
+<script id="skUiThemeEarly">/*SKY-PATCH-THEMEFIX-v1*/
+(function(){
+var v='';try{v=localStorage.getItem('skUiTheme')||''}catch(e){}
+if(!/^(light|dark|auto)$/.test(v))v='light';
+var r=document.documentElement;
+function meta(x){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',x==='light'?'#e9f2fb':'#0b0f17')}
+window.__skUiApply=function(x){r.setAttribute('data-ui',x);meta(x)};
+window.__skUiApply(v);
+})();
+</script>
+<style id="skFxCss">
+/*SKY-PATCH-FX-v1*/
+
+html[data-fx="low"] *,html[data-fx="low"] *::before,html[data-fx="low"] *::after{
+ animation:none!important;transition:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ text-shadow:none!important;scroll-behavior:auto!important}
+html[data-fx="low"] canvas{image-rendering:auto}
+html[data-fx="high"] .btn,html[data-fx="high"] .dbtn,html[data-fx="high"] .ibtn{
+ transition:transform .14s ease,filter .14s ease,background-color .2s ease}
+html[data-fx="high"] .btn:hover,html[data-fx="high"] .dbtn:hover{filter:brightness(1.08)}
+html[data-fx="high"] .btn:active,html[data-fx="high"] .dbtn:active{transform:scale(.97)}
+html[data-fx="high"] canvas{image-rendering:auto}
+</style>
+<script id="skFxEarly">/*SKY-PATCH-FX-v1*/
+(function(){
+var r=document.documentElement,raf=window.requestAnimationFrame.bind(window),lt=-1,lr=-1e9;
+function get(){var v='';try{v=localStorage.getItem('skFx')||''}catch(e){}return /^(low|mid|high)$/.test(v)?v:'mid'}
+window.__skFxApply=function(x){
+ window.__FX=x;r.setAttribute('data-fx',x);
+ if(x==='low'){window.__QK=1;window.__DPRCAP=1}
+ else if(x==='high'){window.__QK=2.5;window.__DPRCAP=3}
+ else{try{delete window.__QK}catch(e){window.__QK=undefined}window.__DPRCAP=2}
+};
+/* Chế độ Thấp: giới hạn ~30 FPS (game dùng delta-time nên tốc độ không đổi) */
+window.requestAnimationFrame=function(cb){
+ var f=function(t){
+  if(window.__FX==='low'){
+   if(t!==lt){if(t-lr<28){raf(f);return}lr=t}
+   lt=t;
+  }
+  cb(t)
+ };
+ return raf(f)
+};
+window.__skFxApply(get());
+})();
+</script>
 </head>
 <body>
 <div id="wrap">
@@ -280,7 +349,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.36</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.38</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -318,6 +387,12 @@ window.__fitW=function(ui,w){
 <p id="diffDesc"></p>
 <p id="lockNote"></p>
 </div>
+<div class="row"><span>Giao diện</span></div>
+<div class="dgrid" id="uiThemeGrid" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="dbtn" data-ui="light">Sáng</button><button type="button" class="dbtn" data-ui="dark">Tối</button><button type="button" class="dbtn" data-ui="auto">AUTO</button></div>
+<p class="hint" id="uiThemeDesc" style="margin:6px 0 2px"></p>
+<div class="row"><span>Hiệu ứng</span></div>
+<div class="dgrid" id="fxGrid" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="dbtn" data-fx="low">Thấp</button><button type="button" class="dbtn" data-fx="mid">Chuẩn</button><button type="button" class="dbtn" data-fx="high">Cao</button></div>
+<p class="hint" id="fxDesc" style="margin:6px 0 2px"></p>
 <button class="btn" data-a="back">✔ Xong</button>
 </div>
 <div class="panel" id="win">
@@ -335,7 +410,7 @@ window.__fitW=function(ui,w){
 (()=>{
 let W=400,H=640;const GOAL=1000;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-const dpr=Math.min(window.devicePixelRatio||1,2);
+let dpr=Math.min(window.devicePixelRatio||1,window.__DPRCAP||2);
 function fit(){
 const wrap=document.getElementById('wrap');
 const vw=Math.max(200,document.body.clientWidth||innerWidth),
@@ -343,7 +418,7 @@ vh=Math.max(300,Math.min(document.body.clientHeight||innerHeight,innerHeight));
 wrap.style.width=vw+'px';wrap.style.height=vh+'px';
 const a=vw/vh;
 if(a<=.625){W=400;H=Math.round(400/a)}else{H=640;W=Math.round(640*a)}
-const k=Math.min(window.__QK||1.75,Math.max(1,vw*dpr/W));
+dpr=Math.min(window.devicePixelRatio||1,window.__DPRCAP||2);const k=Math.min(window.__QK||1.75,Math.max(1,vw*dpr/W));
 cv.width=Math.round(W*k);cv.height=Math.round(H*k);
 ctx.setTransform(k,0,0,k,0,0);
 try{clouds.forEach(c=>{c.x=Math.random()*W})}catch(e){}
@@ -3154,7 +3229,7 @@ return bi;
 function fit(){
 var box=$('caroUI');
 size=Math.floor(Math.max(220,Math.min(560,window.__fitW(box,box.clientWidth),innerHeight-330)));
-dpr=Math.min(2,window.devicePixelRatio||1);
+dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=size+'px';
 cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);
 cx.setTransform(dpr,0,0,dpr,0,0);
@@ -3542,7 +3617,7 @@ return null;
 function fit(){
 var w=$('olUI').clientWidth||innerWidth;
 size=Math.floor(Math.max(220,Math.min(560,window.__fitW($('olUI'),w),innerHeight-300)));
-var dpr=Math.min(2,window.devicePixelRatio||1);
+var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=size+'px';
 cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);
 cx.setTransform(dpr,0,0,dpr,0,0);
@@ -3744,7 +3819,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.6-ver.36</div>
+<div class="chver">Phiên bản 2026.12.6-ver.38</div>
 </div>
 </div>
 <script>
@@ -3986,7 +4061,7 @@ return null;
 function fit(){
 var w=$('olSpec').clientWidth||innerWidth;
 size=Math.floor(Math.max(200,Math.min(520,window.__fitW($('olSpec'),w),innerHeight-380)));
-var dpr=Math.min(2,window.devicePixelRatio||1);
+var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=size+'px';
 cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);
 cx.setTransform(dpr,0,0,dpr,0,0);
@@ -4764,7 +4839,7 @@ if(cells.length>=need)return cells;
 return null;
 }
 function drawBoard(c,r,css,dp){
-var n=r.n,b=r.board||'',dpr=dp||Math.min(2,window.devicePixelRatio||1),x=c.getContext('2d'),cs=css/n,i;
+var n=r.n,b=r.board||'',dpr=dp||Math.min(window.__DPRCAP||2,window.devicePixelRatio||1),x=c.getContext('2d'),cs=css/n,i;
 c.style.width=css+'px';c.style.height=css+'px';
 c.width=Math.round(css*dpr);c.height=Math.round(css*dpr);
 x.setTransform(dpr,0,0,dpr,0,0);
@@ -5495,7 +5570,7 @@ else{x.arc(q[0]+cs/2,q[1]+cs/2,cs*.15,0,6.2832);x.fill()}});
 function fit(){
 var w=$('cvUI').clientWidth||innerWidth;
 size=Math.floor(Math.max(220,Math.min(520,window.__fitW($('cvUI'),w),(innerHeight-(M==='off'?312:382))*COLS/ROWS)));var ht=Math.round(size*ROWS/COLS);
-var dpr=Math.min(2,window.devicePixelRatio||1);
+var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=ht+'px';cv.width=Math.round(size*dpr);cv.height=Math.round(ht*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
 }
 function draw(){
@@ -5528,7 +5603,7 @@ return key},
 rel:function(key){var S=ghS();if(!S.g[key])return;delete S.g[key];
 if(!window.__cvInDraw){try{draw()}catch(e){}}}
 };
-function thumb(c,fen,last,sz){var dpr=Math.min(2,window.devicePixelRatio||1),x=c.getContext('2d');
+function thumb(c,fen,last,sz){var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1),x=c.getContext('2d');
 var th=Math.round(sz*ROWS/COLS);c.style.width=sz+'px';c.style.height=th+'px';c.width=Math.round(sz*dpr);c.height=Math.round(th*dpr);x.setTransform(dpr,0,0,dpr,0,0);
 window.__pskOff=1;try{paintBoard(x,sz,E.parse(fen),last?String(last).split('-').map(Number):null,false,-1,null)}finally{window.__pskOff=0}}
 cv.addEventListener('pointerdown',function(e){
@@ -6319,7 +6394,7 @@ if(br<2&&Math.random()<.16)mk(mx,my,mx+(Math.random()-.5)*off*3,my+Math.random()
 function drawBolt(c,segs,al,k){
 k=k||1;c.save();c.lineCap='round';c.lineJoin='round';
 [['rgba(90,160,255,.5)',17,30],['#9fd0ff',7.5,14],['#ffffff',3.2,0]].forEach(function(p){
-c.strokeStyle=p[0];c.shadowColor='#6aa8ff';c.shadowBlur=p[2]*k;c.globalAlpha=al;
+c.strokeStyle=p[0];c.shadowColor='#6aa8ff';c.shadowBlur=(window.__FX==='low'?0:p[2]*k);c.globalAlpha=al;
 segs.forEach(function(s){c.lineWidth=(s[4]?p[1]*.45:p[1])*k;c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke()})});
 c.restore()}
 function fire(c,X,Y,Rm,age,len){
@@ -6335,7 +6410,7 @@ function stepParts(c,parts,dt){
 var alive=[];parts.forEach(function(p){p.l-=dt;if(p.l<=0)return;p.vy+=p.g*dt/1000;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;
 c.globalAlpha=Math.min(1,p.l/p.m*1.5);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();alive.push(p)});
 c.globalAlpha=1;return alive}
-function setup(cn){var r=R(),w=r.w,b=r.b,W=w.width,H=w.height,dpr=Math.min(2,window.devicePixelRatio||1);
+function setup(cn){var r=R(),w=r.w,b=r.b,W=w.width,H=w.height,dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cn.width=Math.round(W*dpr);cn.height=Math.round(H*dpr);cn.style.width=W+'px';cn.style.height=H+'px';cn.style.display='block';
 var c=cn.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
 return {c:c,W:W,H:H,bl:b.left-w.left,bt:b.top-w.top,bw:b.width,bh:b.height,cell:b.width/8}}
@@ -6399,7 +6474,7 @@ c.fillStyle=g;c.beginPath();c.arc(e[0],e[1],rr,0,6.283);c.fill()});
 if(t>=500&&t<1750){
 if(!zapped){zapped=1;zap()}
 var ba=Math.min(1,(t-500)/120)*(t>1550?Math.max(0,1-(t-1550)/200):1);
-eyes.forEach(function(e){c.save();c.globalAlpha=ba;c.lineCap='round';c.shadowColor='#ff2a2a';c.shadowBlur=16;
+eyes.forEach(function(e){c.save();c.globalAlpha=ba;c.lineCap='round';c.shadowColor='#ff2a2a';c.shadowBlur=(window.__FX==='low'?0:16);
 c.strokeStyle='rgba(255,40,40,.85)';c.lineWidth=5+Math.random()*3;c.beginPath();c.moveTo(e[0],e[1]);c.lineTo(X,Y);c.stroke();
 c.shadowBlur=0;c.strokeStyle='#ffe6e6';c.lineWidth=1.6+Math.random();c.beginPath();c.moveTo(e[0],e[1]);c.lineTo(X,Y);c.stroke();c.restore()});
 var ig=c.createRadialGradient(X,Y,0,X,Y,cell*(.55+Math.random()*.2));
@@ -6607,7 +6682,7 @@ setInterval(syncAv,500);addEventListener('resize',syncAv);
 var cs=document.createElement('style');cs.id='leviFaceCss';
 cs.textContent='.lvface{position:absolute;pointer-events:none;mix-blend-mode:screen;z-index:3}.pbar{position:relative}';
 document.head.appendChild(cs);
-var dpr=Math.min(2,window.devicePixelRatio||1);
+var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 function face(c,W,H){
 c.clearRect(0,0,W,H);
 c.fillStyle='rgba(70,130,255,'+(.1+.12*Math.random())+')';c.fillRect(0,0,W,H);
@@ -10466,15 +10541,15 @@ extra=' · Nước tốt nhất: <b>'+(bs||shown.bestUci)+'</b>';
 lm.innerHTML=icon(shown.cls,22)+' <span><b style="color:'+CLS[shown.cls].col+'">'+CLS[shown.cls].vn+'</b> — '+pre+extra+(shown.pub?' <i style="opacity:.6">(Stockfish công khai)</i>':'')+'</span>';
 lm.style.display='flex';
 }else lm.style.display='none';
-var ml=$('sfMoves');ml.innerHTML='';
+var ml=$('sfMoves');var __mS=LOG.map(function(x){return x.key+'.'+x.cls}).join('|'),__mK=(ml._sig===__mS),__mN=ml.scrollHeight-ml.scrollTop-ml.clientHeight<40,__mT=ml.scrollTop,__mF=(ml._sig===undefined);if(!__mK){ml.innerHTML='';ml._sig=__mS}
 if(LOG.length){
 var row=null;
-LOG.forEach(function(e2){
+if(!__mK)LOG.forEach(function(e2){
 if(e2.color==='w'||!row){row=el('div','sfrow');row.appendChild(el('span','sfn',Math.ceil(e2.ply/2)+(e2.color==='b'?'…':'.')));ml.appendChild(row)}
 row.appendChild(el('span','sfm',icon(e2.cls,15)+'<span>'+e2.san+'</span>'));
 });
-ml.scrollTop=ml.scrollHeight;
 ml.style.display='';
+if(!__mK)ml.scrollTop=(__mN||__mF)?ml.scrollHeight:__mT;
 var aw=accOf('w'),ab=accOf('b');
 $('sfAcc').textContent='🎯 Độ chính xác — Trắng: '+(aw==null?'–':aw.toFixed(1)+'%')+' · Đen: '+(ab==null?'–':ab.toFixed(1)+'%');
 $('sfAcc').style.display='';
@@ -11023,15 +11098,15 @@ extra=' · Nước tốt nhất: <b>'+(shown.bestSan||shown.bestUci)+'</b>';
 lm.innerHTML=icon(shown.cls,22)+' <span><b style="color:'+CLS[shown.cls].col+'">'+CLS[shown.cls].vn+'</b> — '+pre+extra+(shown.pub?' <i style="opacity:.6">(Fairy-Stockfish công khai)</i>':'')+'</span>';
 lm.style.display='flex';
 }else lm.style.display='none';
-var ml=$('xfMoves');ml.innerHTML='';
+var ml=$('xfMoves');var __mS=LOG.map(function(x){return x.key+'.'+x.cls}).join('|'),__mK=(ml._sig===__mS),__mN=ml.scrollHeight-ml.scrollTop-ml.clientHeight<40,__mT=ml.scrollTop,__mF=(ml._sig===undefined);if(!__mK){ml.innerHTML='';ml._sig=__mS}
 if(LOG.length){
 var row=null;
-LOG.forEach(function(e2){
+if(!__mK)LOG.forEach(function(e2){
 if(e2.color==='w'||!row){row=el('div','xfrow');row.appendChild(el('span','xfn',Math.ceil(e2.ply/2)+(e2.color==='b'?'…':'.')));ml.appendChild(row)}
 row.appendChild(el('span','xfm',icon(e2.cls,15)+'<span>'+e2.san+'</span>'));
 });
-ml.scrollTop=ml.scrollHeight;
 ml.style.display='';
+if(!__mK)ml.scrollTop=(__mN||__mF)?ml.scrollHeight:__mT;
 var aw=accOf('w'),ab=accOf('b');
 $('xfAcc').textContent='🎯 Độ chính xác — Đỏ: '+(aw==null?'–':aw.toFixed(1)+'%')+' · Đen: '+(ab==null?'–':ab.toFixed(1)+'%');
 $('xfAcc').style.display='';
@@ -12529,6 +12604,78 @@ var t='📲 '+(window.__installText||'Cài đặt ứng dụng');
 if(old.firstChild.textContent!==t)old.firstChild.textContent=t;
 }
 sync();setInterval(sync,400);
+})();
+</script>
+<script id="skThemeFixJs">/*SKY-PATCH-THEMEFIX-v1*/
+(function(){
+if(window.__SKTHEMEFIX)return;window.__SKTHEMEFIX=1;
+var K='skUiTheme';
+var DESC={
+ light:'Giao diện sáng (mặc định).',
+ dark:'Giao diện tối.',
+ auto:'Giao diện AUTO: màu giao diện tự đổi theo từng game (giao diện mặc định trước đây).'
+};
+function get(){var v='';try{v=localStorage.getItem(K)||''}catch(e){}return /^(light|dark|auto)$/.test(v)?v:'light'}
+function paint(){
+ var v=get(),g=document.getElementById('uiThemeGrid'),d=document.getElementById('uiThemeDesc');
+ if(g)[].forEach.call(g.querySelectorAll('button[data-ui]'),function(b){b.classList.toggle('sel',b.getAttribute('data-ui')===v)});
+ if(d)d.textContent=DESC[v];
+}
+var grid=document.getElementById('uiThemeGrid');
+if(grid)grid.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button[data-ui]');if(!b)return;
+ var v=b.getAttribute('data-ui');
+ try{localStorage.setItem(K,v)}catch(x){}
+ if(window.__skUiApply)window.__skUiApply(v);else document.documentElement.setAttribute('data-ui',v);
+ paint();
+});
+paint();
+setInterval(paint,1500);
+
+/* cửa sổ Quản trị: thêm nút ✕ đóng, ẩn tiêu đề + nút "Quay lại" bị lặp */
+function admClose(){
+ var adm=document.getElementById('admin'),bar=adm&&adm.querySelector(':scope>.fwBar');
+ if(!bar)return false;
+ if(!bar.querySelector('.fwX')){
+  var b=document.createElement('button');
+  b.type='button';b.className='fwX';b.textContent='\u2715';b.title='Đóng';b.setAttribute('aria-label','Đóng');
+  b.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  b.addEventListener('click',function(e){
+   e.stopPropagation();e.preventDefault();
+   var k=adm.querySelector(':scope>button[data-b="back"]');if(k)k.click();
+  });
+  bar.appendChild(b);
+ }
+ adm.classList.add('fw-closeok');
+ return true;
+}
+var n=0,iv=setInterval(function(){if(admClose()||++n>60)clearInterval(iv)},250);
+})();
+</script>
+<script id="skFxJs">/*SKY-PATCH-FX-v1*/
+(function(){
+if(window.__SKFXJS)return;window.__SKFXJS=1;
+var DESC={
+ low:'Thấp: tắt hiệu ứng động, làm mờ, ánh sáng; hình vẽ nhẹ hơn, ~30 FPS. Dành cho máy yếu.',
+ mid:'Chuẩn: cân bằng (mặc định).',
+ high:'Cao: hình nét hơn, 60 FPS, nút mượt hơn. Dành cho máy mạnh (có thể nóng máy / hao pin).'
+};
+function get(){var v='';try{v=localStorage.getItem('skFx')||''}catch(e){}return /^(low|mid|high)$/.test(v)?v:'mid'}
+function paint(){
+ var v=get(),g=document.getElementById('fxGrid'),d=document.getElementById('fxDesc');
+ if(g)[].forEach.call(g.querySelectorAll('button[data-fx]'),function(b){b.classList.toggle('sel',b.getAttribute('data-fx')===v)});
+ if(d)d.textContent=DESC[v];
+}
+var grid=document.getElementById('fxGrid');
+if(grid)grid.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button[data-fx]');if(!b)return;
+ var v=b.getAttribute('data-fx');
+ try{localStorage.setItem('skFx',v)}catch(x){}
+ if(window.__skFxApply)window.__skFxApply(v);
+ paint();
+ try{window.dispatchEvent(new Event('resize'))}catch(x){}
+});
+paint();setInterval(paint,1500);
 })();
 </script>
 </body>
