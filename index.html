@@ -280,7 +280,7 @@ window.__fitW=function(ui,w){
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.34</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản 2026.12.6-ver.35</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -2937,31 +2937,50 @@ if(w&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&w.scrollHeight<=w.clientHeight+1)w.
 </script>
 <script>
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
-addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+navigator.serviceWorker.register('sw.js').catch(function(){});
 }
 </script>
 <script>
+/*FIXUI-PATCH-v1*/
 (function(){
 var b=document.getElementById('installBtn');if(!b)return;
 var ua=navigator.userAgent,
 ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
-standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+inApp=/FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|MicroMessenger|TikTok|musical_ly|; wv\)/i.test(ua),
+standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement||navigator.standalone===true;
 if(standalone)return;
-var show=function(){b.style.display='flex'};
-if(window.__dip)show();
-addEventListener('dip-ready',show);
-if(ios)show();
-addEventListener('appinstalled',function(){window.__dip=null;b.style.display='none'});
-b.onclick=function(){
-var d=window.__dip;
-if(d){
-d.prompt();
-d.userChoice.then(function(r){window.__dip=null;if(r&&r.outcome==='accepted')b.style.display='none'}).catch(function(){});
+var done=false,waiting=0;
+window.__canInstall=function(){return !done};
+function label(t){var s=b.querySelector('span');if(s)s.textContent=t;window.__installText=t}
+function reset(){clearTimeout(waiting);waiting=0;label('Cài đặt ứng dụng')}
+function help(){
+if(inApp){
+var m='Trình duyệt trong app (Zalo, Facebook...) không cài được.\nHãy mở link này bằng '+(ios?'Safari':'Chrome')+':';
+prompt(m,location.origin+location.pathname);
 }else if(ios){
 alert('Cài đặt trên iPhone/iPad:\n1. Mở trang này bằng Safari\n2. Bấm nút Chia sẻ\n3. Chọn "Thêm vào MH chính"');
 }else{
-alert('Mở menu trình duyệt rồi chọn "Cài đặt Sky NoHope" hoặc "Cài đặt ứng dụng".');
+alert('Mở menu ⋮ của trình duyệt rồi chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".\nNếu đã cài rồi, hãy tìm Sky NoHope trong danh sách ứng dụng.');
 }
+}
+function ask(){
+var d=window.__dip;window.__dip=null;window.__installing=1;
+try{
+d.prompt();
+d.userChoice.then(function(r){window.__installing=0;
+if(r&&r.outcome==='accepted'){label('Đang cài, chờ chút…');done=true}else reset();
+}).catch(function(){window.__installing=0;reset()});
+}catch(e){window.__installing=0;reset();help()}
+}
+b.style.display='flex';
+addEventListener('dip-ready',function(){done=false;if(waiting){reset();label('Sẵn sàng: bấm để cài')}});
+addEventListener('appinstalled',function(){window.__dip=null;window.__installing=0;done=true;b.style.display='none';alert('Đã cài xong Sky NoHope!')});
+b.onclick=function(){
+if(window.__dip)return ask();
+if(ios||inApp||!('onbeforeinstallprompt' in window))return help();
+if(waiting)return;
+label('Đang chuẩn bị…');
+waiting=setTimeout(function(){reset();help()},5000);
 };
 })();
 </script>
@@ -3725,7 +3744,7 @@ apply();
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản 2026.12.6-ver.34</div>
+<div class="chver">Phiên bản 2026.12.6-ver.35</div>
 </div>
 </div>
 <script>
@@ -11108,7 +11127,7 @@ if(!initUI()){var tries=0,iv=setInterval(function(){if(initUI()||++tries>20)clea
 try{
 if(!window.crossOriginIsolated&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 var coiReload=function(){
-if(window.crossOriginIsolated)return;
+if(window.crossOriginIsolated||window.__installing)return;
 var k='xf_coi_ts',t=+sessionStorage.getItem(k)||0;
 if(Date.now()-t<15000)return;
 try{sessionStorage.setItem(k,String(Date.now()))}catch(e){}
@@ -12484,7 +12503,7 @@ new MutationObserver(function(){
  if(adm.classList.contains('on')){
   if(!dk){dk=1;adm.classList.toggle('fw-dock',was)}
  }else{
-  dk=0;adm.classList.remove('fw-dock')}
+  dk=0;if(adm.classList.contains('fw-dock'))adm.classList.remove('fw-dock')} /*FIXUI-PATCH-v1*/
 }).observe(adm,{attributes:true,attributeFilter:['class']});
 /* cố định: chặn kéo thanh tiêu đề */
 adm.addEventListener('pointerdown',function(e){
@@ -12492,5 +12511,25 @@ adm.addEventListener('pointerdown',function(e){
 })();
 </script>
 <!-- /*SKY-PATCH-ADMDOCK-v1*/ kết thúc -->
+<style id="fixInstallCss">/*FIXUI-PATCH-v1*/#hubInstall{grid-column:1/-1}</style>
+<script id="fixInstallHub">
+/*FIXUI-PATCH-v1: menu mới ẩn nút cài đặt cũ nên thêm nút vào hub*/
+(function(){
+function sync(){
+var hub=document.getElementById('hub');if(!hub)return;
+var bar=hub.querySelector('.hbar'),old=document.getElementById('hubInstall');
+if(!bar||!(window.__canInstall&&window.__canInstall())){if(old)old.remove();return}
+if(!old){
+old=document.createElement('button');old.type='button';old.id='hubInstall';old.className='hbtn';
+old.appendChild(document.createElement('span'));
+old.onclick=function(e){e.stopPropagation();var b=document.getElementById('installBtn');if(b)b.onclick()};
+}
+if(old.parentNode!==bar)bar.appendChild(old);
+var t='📲 '+(window.__installText||'Cài đặt ứng dụng');
+if(old.firstChild.textContent!==t)old.firstChild.textContent=t;
+}
+sync();setInterval(sync,400);
+})();
+</script>
 </body>
 </html>
