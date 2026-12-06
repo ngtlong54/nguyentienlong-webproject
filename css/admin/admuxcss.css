@@ -1,0 +1,144 @@
+/* tách từ index.html, dòng 11785 */
+
+#admin{width:100%;max-width:860px!important;margin:0 auto;padding:12px 14px 16px!important;
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;text-align:left;
+  container-type:inline-size;container-name:adm}
+#admin>button[data-b="back"]{order:-2;width:auto!important;margin:0 0 8px!important;padding:7px 14px!important;
+  font-size:13px!important;border-radius:999px!important;box-shadow:none!important}
+#admin>h2{order:-1;flex:1 1 0;margin:0 0 8px!important;font-size:18px!important;text-align:left!important}
+#admin>h2::before{content:''}
+#admin>#admBody{order:0;flex:0 0 100%;min-width:0}
+#admBody [hidden]{display:none!important}
+
+/* ---------- thanh trên cùng (dính khi cuộn) ---------- */
+#admBody .ad-top{position:sticky;top:0;z-index:6;background:var(--panel);
+  margin:0 -14px 10px;padding:4px 14px 10px;border-bottom:1px solid var(--line)}
+#admBody .ad-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;margin:0;
+  background:var(--soft);border:1px solid var(--line);border-radius:14px}
+#admBody .ad-seg .sm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:7px 2px;border-radius:10px;background:transparent;color:var(--mut);box-shadow:none;
+  font-size:11.5px;font-weight:700;white-space:nowrap;min-width:0}
+#admBody .ad-seg .sm.on{background:var(--acc);color:var(--acc-ink)}
+#admBody .ad-seg .ad-ti{font-size:16px;line-height:1}
+#admBody .ad-seg.ad-sub .sm{flex-direction:row;padding:8px 6px;font-size:12.5px}
+@container adm (min-width:520px){
+  #admBody .ad-seg:not(.ad-sub) .sm{flex-direction:row;gap:6px;font-size:13px;padding:9px 6px}
+}
+#admBody .ad-bar{display:flex;gap:6px;margin-top:8px;align-items:stretch}
+#admBody .onlbtn{width:auto!important;flex:1 1 auto;margin:0!important;padding:8px 10px!important;
+  font-size:12px!important;border-radius:10px!important}
+#admBody .ad-role{flex:0 0 auto;display:flex;align-items:center;padding:0 10px;border-radius:10px;
+  background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:800}
+#admBody .ad-out{flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--soft);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}
+
+/* ---------- công cụ: chọn chế độ, tìm kiếm ---------- */
+#admBody .ad-tools{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
+#admBody .ad-qrow{display:flex;gap:6px}
+#admBody .ad-q{flex:1;min-width:0;padding:9px 12px!important}
+#admBody .ad-all{flex:0 0 auto;padding:8px 12px}
+#admBody .ad-pick{margin:0;font-weight:800}
+#admBody .ad-empty{text-align:center;padding:22px 10px;color:var(--mut);font-size:13px}
+
+/* ---------- thẻ nhóm (có thể thu gọn) ---------- */
+#admBody .ad-card{background:var(--soft);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden}
+#admBody .ad-hd{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:12px 14px;border:0;
+  background:transparent;color:var(--ink);font:800 14px/1.3 inherit;font-family:inherit;text-align:left;cursor:pointer}
+#admBody .ad-ct{flex:1;min-width:0}
+#admBody .ad-cn{font-size:11px;font-weight:700;color:var(--mut);background:var(--panel);
+  border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+#admBody .ad-cn:empty{display:none}
+#admBody .ad-cv{color:var(--mut);transition:transform .2s}
+#admBody .ad-card.shut .ad-cv{transform:rotate(-90deg)}
+#admBody .ad-bd{padding:2px 14px 12px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:minmax(0,1fr);column-gap:22px}
+#admBody .ad-bd>*{grid-column:1/-1;min-width:0}
+#admBody .ad-bd>.ad-field{grid-column:auto}
+#admBody .ad-card.shut .ad-bd{display:none}
+#admBody.ad-filtering .ad-card.shut .ad-bd,
+#admBody .ad-root.ad-filtering .ad-card.shut .ad-bd{display:grid}
+@container adm (min-width:640px){
+  #admBody .ad-bd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #admBody .ad-bd>.ad-field.stack,#admBody .ad-bd>.ad-field.fl{grid-column:1/-1}
+}
+#admBody .ad-bd p{margin:6px 0}
+#admBody .ad-bd h3.gh{border-top:0}
+
+/* ---------- hướng dẫn gập ---------- */
+#admBody .ad-help{margin:10px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+#admBody .ad-help summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--acc)}
+#admBody .ad-help p{margin:8px 0 0;font-size:12px;line-height:1.5}
+
+/* ---------- trường nhập: nhãn trái – ô phải ---------- */
+#admBody .ad-field{padding:9px 0;border-bottom:1px dashed var(--line)}
+#admBody .ad-field>.rw{margin:0;flex-wrap:nowrap;gap:8px}
+#admBody .ad-field>.rw>label{flex:1 1 0!important;min-width:0;font-size:13px;font-weight:700;line-height:1.3}
+#admBody .ad-field>.rw>.in{flex:0 0 118px;width:118px;min-width:0}
+#admBody .ad-field>.rw>select.in{flex:0 1 52%;width:auto}
+#admBody .ad-field.fl>.rw,#admBody .ad-field.stack>.rw{flex-wrap:wrap}
+#admBody .ad-field.fl>.rw>label{flex:1 1 100%!important}
+#admBody .ad-field.fl>.rw>.in,#admBody .ad-field.stack>.rw>.in{flex:1 1 100%;width:100%}
+#admBody .ad-field.stack h4{margin:0 0 6px;font-size:13px}
+#admBody .ad-field .hp{display:none;margin:6px 0 0}
+#admBody .ad-field.show-hp .hp,#admBody .ad-root.ad-allhp .ad-field .hp{display:block}
+#admBody .ad-field.stack .hp{display:block;margin:4px 0 0}
+#admBody .ad-i{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line);
+  background:var(--panel);color:var(--mut);font-size:12px;line-height:1;cursor:pointer}
+#admBody .ad-field.show-hp .ad-i{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+
+/* ---------- công tắc ---------- */
+#admBody input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:40px;height:23px;margin:0;
+  border:0;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
+#admBody input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+#admBody input[type=checkbox]:checked{background:var(--acc2)}
+#admBody input[type=checkbox]:checked::after{transform:translateX(17px)}
+
+/* ---------- người chơi ---------- */
+#admBody .ad-user{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}
+#admBody .ad-user.me{border-color:var(--acc2)}
+#admBody .ad-urow{margin:0!important;display:flex;flex-wrap:wrap;gap:6px}
+#admBody .ad-urow>.in{flex:1 1 100%!important;font-weight:800;font-size:15px;padding:8px 10px}
+#admBody .ad-urow>.sm{flex:1 1 auto;padding:7px 10px}
+#admBody .ad-uid{margin:6px 0 0!important;font-size:11px!important;word-break:break-all}
+#admBody .ad-score{margin:6px 0 0!important;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px}
+#admBody .ad-score>label{flex:1 1 100%!important;font-size:12px}
+#admBody .ad-score>.in{flex:1 1 80px}
+#admBody .sm.danger,#admBody .btn.danger{background:rgba(220,60,50,.15)!important;color:#e5584d!important}
+
+/* ---------- âm thanh / texture ---------- */
+#admBody .ad-snd,#admBody .ad-tex{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+#admBody .ad-st{font-weight:800;font-size:13px;margin-bottom:4px}
+#admBody .ad-snd .rw{margin:5px 0;flex-wrap:wrap}
+#admBody .ad-snd .rw>label{flex:0 0 auto!important}
+#admBody .ad-tex .rw{margin:5px 0}
+
+/* ---------- nút ---------- */
+#admBody .ad-btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+#admBody .ad-btnrow .btn{flex:1 1 150px;width:auto!important;margin:0!important;padding:10px 12px!important;
+  font-size:13.5px!important;box-shadow:none!important;border-radius:12px!important}
+#admBody .ad-actions{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;
+  padding:10px 14px;margin:10px -14px -16px;background:var(--panel);border-top:1px solid var(--line);
+  box-shadow:0 -10px 18px -10px rgba(0,0,0,.35)}
+#admBody .ad-actions .btn{margin:0!important;width:auto!important;padding:9px 6px!important;font-size:12.5px!important;line-height:1.2;
+  border-radius:12px!important;box-shadow:none!important}
+#admBody .ad-actions .btn.ad-primary{grid-column:1/-1;font-size:15px!important}
+
+/* ---------- đăng nhập ---------- */
+#admBody .ad-login{display:flex;flex-direction:column;align-items:center;padding:14px 0}
+#admBody .ad-lockic{font-size:38px;margin-bottom:6px}
+#admBody .ad-logincard{width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;padding:16px;
+  background:var(--soft);border:1px solid var(--line);border-radius:16px}
+#admBody .ad-logincard p{margin:0;text-align:center;font-size:13px}
+#admBody .ad-logincard p:empty{display:none}
+#admBody .ad-logincard .btn{margin-top:4px}
+
+/* ---------- Admin cờ vua/cờ tướng & UNO: cùng phong cách thẻ ---------- */
+#cvAdm,#unAdm{border-style:solid!important;border-color:var(--line)!important;border-radius:16px!important;padding:12px!important}
+#cvAdm>b:first-child,#unAdm>b:first-child{border-top:0;padding-top:0;margin-top:0}
+#cvAdm b,#unAdm b{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);
+  margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+#cvAdm label,#unAdm label{padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0}
+#cvAdm .axrow,#unAdm .axrow{padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#cvAdm .axacts,#unAdm .axacts{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+#cvAdm .axacts button,#unAdm .axacts button{border:1px solid var(--line)!important}

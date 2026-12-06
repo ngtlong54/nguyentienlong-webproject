@@ -1,0 +1,9 @@
+/* tách từ index.html, dòng 13000 */
+/* nền mờ + chặn bấm xuyên như hộp thoại thường khi cố định */
+html #ui:has(#admin.on.fw-dock){background:rgba(7,10,16,.55)!important;
+  -webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important;pointer-events:auto!important}
+/* cố định giữa màn hình, giữ nguyên kích thước */
+html #ui #admin.on.fw-dock{left:50%!important;top:50%!important;transform:translate(-50%,-50%);resize:none!important;opacity:1!important}
+html #ui #admin.on.fw-dock.fw-max{left:4px!important;top:4px!important;transform:none}
+html #ui #admin.fw-dock>.fwBar{cursor:default}
+html #ui #admin.fw-dock>.fwBar button:first-of-type{display:none}
