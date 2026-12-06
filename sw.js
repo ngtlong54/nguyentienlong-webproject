@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v29';
+const VERSION = 'v30';
 const CACHE = 'sky-nohope-' + VERSION;
 
 /*PATCH:coi*/
