@@ -12456,5 +12456,41 @@ var iv=setInterval(init,500);init();
 })();
 </script>
 <!-- /*SKY-PATCH-INGAMEADM-v1*/ kết thúc -->
+
+<!-- /*SKY-PATCH-ADMDOCK-v1*/ bắt đầu -->
+<style id="admDockCss">
+/* nền mờ + chặn bấm xuyên như hộp thoại thường khi cố định */
+html #ui:has(#admin.on.fw-dock){background:rgba(7,10,16,.55)!important;
+  -webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important;pointer-events:auto!important}
+/* cố định giữa màn hình, giữ nguyên kích thước */
+html #ui #admin.on.fw-dock{left:50%!important;top:50%!important;transform:translate(-50%,-50%);resize:none!important;opacity:1!important}
+html #ui #admin.on.fw-dock.fw-max{left:4px!important;top:4px!important;transform:none}
+html #ui #admin.fw-dock>.fwBar{cursor:default}
+html #ui #admin.fw-dock>.fwBar button:first-of-type{display:none}
+</style>
+<script id="admDockJs">
+(function(){
+if(window.__ADMDOCK)return;window.__ADMDOCK=1;
+var adm=document.getElementById('admin'),menu=document.getElementById('menu');
+if(!adm||!menu)return;
+/* ghi nhận menu có đang hiện NGAY TRƯỚC khi bấm (pha capture chạy trước mọi handler) */
+var was=false;
+function snap(){was=menu.classList.contains('on')}
+document.addEventListener('pointerdown',snap,true);
+document.addEventListener('click',snap,true);
+document.addEventListener('touchstart',snap,true);
+var dk=0;
+new MutationObserver(function(){
+ if(adm.classList.contains('on')){
+  if(!dk){dk=1;adm.classList.toggle('fw-dock',was)}
+ }else{
+  dk=0;adm.classList.remove('fw-dock')}
+}).observe(adm,{attributes:true,attributeFilter:['class']});
+/* cố định: chặn kéo thanh tiêu đề */
+adm.addEventListener('pointerdown',function(e){
+ if(adm.classList.contains('fw-dock')&&e.target.closest&&e.target.closest('.fwBar'))e.stopPropagation()},true);
+})();
+</script>
+<!-- /*SKY-PATCH-ADMDOCK-v1*/ kết thúc -->
 </body>
 </html>
