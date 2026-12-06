@@ -25,7 +25,7 @@ window.__gfxApply=function(){
 var raf0=window.requestAnimationFrame,lastRun=-1e9,lastT=-1,fr=0,frT=-1;
 window.requestAnimationFrame=function(cb){
  var f=function(t){
-  var c=+G.fps;
+  var c=0;/*PFB_NOFPS*/
   if(c>0&&t!==lastT){if(t-lastRun<1000/c-2){raf0(f);return}lastRun=t}
   lastT=t;if(t!==frT){frT=t;fr++}
   cb(t)};

@@ -3,7 +3,7 @@
 (function(){
 if(window.__SKFXJS)return;window.__SKFXJS=1;
 var DESC={
- low:'Thấp: tắt hiệu ứng động, làm mờ, ánh sáng; hình vẽ nhẹ hơn, ~30 FPS. Dành cho máy yếu.',
+ low:'Thấp: tắt hiệu ứng động, làm mờ, ánh sáng; hình vẽ nhẹ hơn, không giới hạn FPS. Dành cho máy yếu.',
  mid:'Chuẩn: cân bằng (mặc định).',
  high:'Cao: hình nét hơn, 60 FPS, nút mượt hơn. Dành cho máy mạnh (có thể nóng máy / hao pin).'
 };

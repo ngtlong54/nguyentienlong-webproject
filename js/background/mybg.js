@@ -61,7 +61,7 @@ function sync(){
  layer.classList.toggle('full',t.full);
  if(layer.parentNode!==t.host)t.host.appendChild(layer);
  if(media.tagName==='VIDEO'){
-  if(document.hidden)media.pause();
+  /*PFB_STATIC_V2*/if(document.hidden||(window.__bgIsStatic&&window.__bgIsStatic()))media.pause();
   else if(media.paused){var p=media.play();if(p&&p.catch)p.catch(function(){})}
  }
 }

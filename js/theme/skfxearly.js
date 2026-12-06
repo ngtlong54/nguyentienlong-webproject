@@ -12,7 +12,7 @@ window.__skFxApply=function(x){
 /* Chế độ Thấp: giới hạn ~30 FPS (game dùng delta-time nên tốc độ không đổi) */
 window.requestAnimationFrame=function(cb){
  var f=function(t){
-  if(window.__FX==='low'&&!window.__ULTRA){
+  if(0/*PFB_NOFPS*/&&window.__FX==='low'&&!window.__ULTRA){
    if(t!==lt){if(t-lr<28){raf(f);return}lr=t}
    lt=t;
   }

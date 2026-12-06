@@ -1,6 +1,39 @@
 /* tách từ index.html, dòng 9735 */
 (function(){
 if(window.__gbgLive)return;
+/*PFB_STATIC_V2*/
+window.__bgIsStatic=window.__bgIsStatic||(function(){
+ var cache=false,at=0;
+ var VT=/^(static|still|tinh|tĩnh|frozen|off)$/i,ON=/^(1|true|on|yes|bat|bật)$/i;
+ /* Cài đặt chính thức của game: __GFX.bg = 'anim' (động) | giá trị khác (tĩnh / tắt) */
+ function fromGfx(){
+  try{
+   var G=window.__GFX,b=G&&G.bg,r=document.documentElement;
+   if(typeof b!=='string'||!b)b=r.getAttribute('data-gfx-bg');
+   if(typeof b==='string'&&b&&b!=='anim'&&b!=='on')return true;
+  }catch(e){}
+  return false;
+ }
+ function scan(){
+  if(fromGfx())return true;
+  try{
+   /* Tuỳ chọn thủ công: localStorage.skStaticKey = "tenKey=giaTri" */
+   var o=localStorage.getItem('skStaticKey');
+   if(o){var p=o.split('=');var v=localStorage.getItem(p[0]);return p.length>1?String(v)===p[1]:ON.test(String(v))}
+   for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i),v=localStorage.getItem(k);
+    if(/^(gbgPick|skMyBg|fbChipHide|skStaticKey|skGfx|skFx|skUltra)$/.test(k))continue;
+    if(/(bg|background|nen|nền)/i.test(k)&&/^(static|still|tinh|tĩnh|frozen)$/i.test(String(v).replace(/^"|"$/g,'')))return true;
+    if(/(static|tinh|tĩnh|still)/i.test(k)&&(ON.test(String(v))||/^(static|still|tinh|tĩnh)$/i.test(String(v))))return true;
+   }
+  }catch(e){}
+  return false;
+ }
+ var f=function(){var t=Date.now();if(t-at>200){at=t;cache=scan()}return cache};
+ window.__bgDebug=function(){var G=window.__GFX||{};console.log('static?',scan(),'| __GFX.bg =',G.bg,'| data-gfx-bg =',document.documentElement.getAttribute('data-gfx-bg'),'| skGfx =',localStorage.getItem('skGfx'));return scan()};
+ return f;
+})();
+
 var $=function(id){return document.getElementById(id)};
 function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
 function F(n){return Math.round(n*10)/10}
@@ -23,7 +56,7 @@ function T(x,y,inner,s,rot){return '<g transform="translate('+F(x)+' '+F(y)+')'+
 function stp(a){return a.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'"'+(s[2]!=null?' stop-opacity="'+s[2]+'"':'')+'/>'}).join('')}
 function lg(id,a,v){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(v?0:1)+'" y2="'+(v?1:0)+'">'+stp(a)+'</linearGradient>'}
 function rg(id,a){return '<radialGradient id="'+id+'">'+stp(a)+'</radialGradient>'}
-function svg(w,h,defs,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice"><style>'+CSS+'</style><defs>'+defs+'</defs>'+body+'</svg>'}
+function svg(w,h,defs,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice"><style>'+CSS+(window.__bgIsStatic()?'.a{animation-play-state:paused!important}':'')+'</style><defs>'+defs+'</defs>'+body+'</svg>'}
 var EA='ease-in-out';
 
 /* ---------- Sky Jump: ngày nắng, mây trôi, đảo nổi, khinh khí cầu, chim ---------- */
@@ -146,8 +179,7 @@ function tUno(){
 
 var BUILD={jump:tJump,sky:tSky,deep:tDeep,hell:tHell,caro:tCaro,chess:tChess,xq:tXq,uno:tUno},CACHE={};
 function url(k){
- if(!CACHE[k]){try{CACHE[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BUILD[k]())}catch(e){CACHE[k]=''}}
- return CACHE[k];
+ var K=k+(window.__bgIsStatic()?'#s':'');if(!CACHE[K]){try{CACHE[K]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BUILD[k]())}catch(e){CACHE[K]=''}}return CACHE[K];
 }
 window.__gbgAnimUrl=url;
 
@@ -174,4 +206,7 @@ window.__gbgLive={
  refresh:function(){if(key)this.show(key)},
  get key(){return key}
 };
+/*PFB_STATIC_V2 poll*/
+(function(){var s=window.__bgIsStatic();setInterval(function(){var n=window.__bgIsStatic();if(n!==s){s=n;var L=window.__gbgLive;if(L&&L.refresh)L.refresh()}},300)})();
+
 })();

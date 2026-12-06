@@ -2086,7 +2086,7 @@ const q=window.__QK||1.75;if(avg>21&&q>1){window.__QK=Math.max(1,q-.25);
 const k=Math.min(window.__QK,Math.max(1,(parseFloat(cv.parentNode.style.width)||W)*dpr/W));
 cv.width=Math.round(W*k);cv.height=Math.round(H*k);ctx.setTransform(k,0,0,k,0,0)}}
 loop=function(ts){
-if(st!=='play'&&last&&ts-last<30){requestAnimationFrame(loop);return}
+if(st!=='play'&&last&&ts-last<0){requestAnimationFrame(loop);return}
 if(st==='play'&&last)autoQ(ts-last);
 const raw=(ts-(last||ts))/16.667,dt=Math.min(2.5,raw)*speed;last=ts;RT=Math.min(raw,30)/60;
 if(st==='play'){if(cfg.dv){auPre();updateDV(dt);try{auPost()}catch(e){}}else(cfg.fs?updateFS:update)(dt)}
