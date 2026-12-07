@@ -1,0 +1,8 @@
+/* tách từ index.html, dòng 10462 */
+html .olov .olbox>*,html #caroUI .cr-box>*{min-width:0;max-width:100%}
+#myBgLayer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#myBgLayer.full{position:fixed;z-index:-1}
+#myBgLayer>*{width:100%;height:100%;object-fit:cover;display:block}
+#gbgLive #myBgLayer img{opacity:1}
+#myBgBox input{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px;user-select:text;-webkit-user-select:text}
+#myBgBox p{overflow-wrap:anywhere}

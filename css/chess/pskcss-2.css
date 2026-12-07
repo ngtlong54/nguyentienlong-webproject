@@ -1,0 +1,31 @@
+/* tách từ index.html, dòng 7335 */
+#pskUI{z-index:40;background:#302e2b;color:#e8e6e3}
+#pskUI .olbox{max-width:560px;text-align:left}
+#pskUI h2{text-align:center;margin:6px 0 4px}
+#pskUI h3{margin:16px 0 6px;font-size:15px}
+#pskUI .pskhint{font-size:12.5px;line-height:1.45;color:#bababa;margin:6px 0}
+#pskUI .pskmsg{min-height:20px;font-size:13px;font-weight:700;margin:6px 0;word-break:break-word}
+#pskUI .pskmsg.err{color:#ff8a80}#pskUI .pskmsg.ok{color:#9be37a}
+#pskUI .pskrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+#pskUI .pskrow .in{flex:1 1 150px;min-width:0}
+#pskUI .in{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #4a4845;background:#262421;color:#fff;font-size:14px}
+#pskUI button{padding:7px 10px;border-radius:8px;border:0;background:#454441;color:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+#pskUI button.go{background:#81b64c;box-shadow:0 3px 0 #45753c}
+#pskUI button.warn{background:#a8402f}
+#pskUI .pskp{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;background:#262421;margin:6px 0}
+#pskUI .pskpv{width:56px;height:56px;flex:none;border-radius:10px;background:#454441;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;color:#ddd}
+#pskUI .pskpv img{width:100%;height:100%;object-fit:contain;display:block}
+#pskUI .pskpi{flex:1;min-width:0}
+#pskUI .pskpi>b{display:block;margin-bottom:4px;font-size:14px}
+#pskUI label.psklb{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;margin:10px 0}
+#pskUI label.psklb input{width:18px;height:18px}
+#pskUI .pskadm{margin-top:18px;padding:10px;border:1px dashed #81b64c;border-radius:12px;background:#262421}
+#pskUI .pskuc{margin:8px 0;padding:8px;border-radius:10px;background:#302e2b;border:1px solid #454441}
+#pskUI .pskuh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#pskUI .pskuh>b{font-size:13px;word-break:break-all}
+#pskUI .pskg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#pskUI .pskt{width:84px;text-align:center;font-size:11px}
+#pskUI .pskt img{width:72px;height:72px;object-fit:contain;background:#454441;border-radius:8px;display:block;margin:0 auto 3px}
+#pskUI .pskban{color:#ff8a80;font-weight:800;font-size:13px;margin:6px 0}
+#pskToast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;max-width:88%;padding:9px 14px;border-radius:10px;background:rgba(20,20,20,.92);color:#fff;font-size:13px;font-weight:700;display:none;text-align:center}
+#pskToast.on{display:block}

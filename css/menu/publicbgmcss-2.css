@@ -1,0 +1,6 @@
+/* tách từ index.html, dòng 12666 */
+#bgmBox{margin-top:10px;text-align:left}
+#bgmBox .in{margin:6px 0 0}
+#bgmBox p{margin:6px 0 0;font-size:12px}
+#bgmBox .bgmrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700}
+#bgmBox .bgmrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
