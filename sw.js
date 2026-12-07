@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v32';
+const VERSION = 'v33';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -79,7 +79,7 @@ const CORE = [
   './js/chess/pieceskin.js?v=32',
   './css/theme/uirefreshcss.css?v=32',
   './js/online/roomadmin.js?v=32',
-  './js/uno/unogame.js?v=32',
+  './js/uno/unogame.js?v=lag1',
   './js/online/spectimejs.js?v=32',
   './css/core/core-12.css?v=32',
   './js/online/roomboard.js?v=32',
