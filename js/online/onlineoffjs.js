@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 7237 */
+/* tách từ index.html, dòng 7300 */
 (function(){
 if(window.__ONLOFF)return;window.__ONLOFF=1;
 var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',URL_=DB+'/config/onlineOff.json';

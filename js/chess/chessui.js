@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 5532 */
+/* tách từ index.html, dòng 5595 */
 (function(){
 if(window.__CHESS)return;window.__CHESS=1;
 var E=window.__CVE,$=function(id){return document.getElementById(id)};

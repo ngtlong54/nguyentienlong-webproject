@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 10081 */
+/* tách từ index.html, dòng 10106 */
 (function(){
 if(window.__UPD)return;window.__UPD=1;
 if(!/^https?:$/.test(location.protocol))return;

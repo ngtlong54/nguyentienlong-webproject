@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 232 */
-
+/* tách từ index.html, dòng 309 */
 /* bề rộng thật còn lại cho bàn cờ: trừ padding của màn hình và của khung bên trong */
 window.__fitW=function(ui,w){
  function pad(e){var s=getComputedStyle(e);return (parseFloat(s.paddingLeft)||0)+(parseFloat(s.paddingRight)||0)}

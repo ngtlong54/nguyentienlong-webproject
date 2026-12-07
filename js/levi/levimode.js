@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 6460 */
+/* tách từ index.html, dòng 6523 */
 (function(){
 if(window.__LEVI2)return;
 var $=function(id){return document.getElementById(id)};

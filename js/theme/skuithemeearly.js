@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 262 */
-
+/* tách từ index.html, dòng 338 */
 (function(){
 var v='';try{v=localStorage.getItem('skUiTheme')||''}catch(e){}
 if(!/^(light|dark|auto)$/.test(v))v='light';

@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 12834 */
+/* tách từ index.html, dòng 12987 */
 (function(){
 if(window.__ADMFLOAT)return;window.__ADMFLOAT=1;
 var K='skAdmFloat',adm=document.getElementById('admin');

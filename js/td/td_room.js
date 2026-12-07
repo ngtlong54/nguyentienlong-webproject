@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 4736 */
+/* tách từ index.html, dòng 4799 */
 (function(){
 if(window.__TD_ROOM)return;window.__TD_ROOM=1;
 var DB="https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app",KEY="AIzaSyA7DnOWgebkuOn19Ps9KLO80CzWqBY14E0",ADMIN=(function(P,k){var s='';for(var i=0;i<P.length;i++)for(var j=0;j<P[i].length;j++)s+=String.fromCharCode(P[i][j]^k);return s})([[0,5,12,8],[15,33],[18,10],[24,15,14,9],[14,17,4,79],[13,14],[2,0,13]],97);

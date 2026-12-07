@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 11932 */
+/* tách từ index.html, dòng 12086 */
 (function(){
 'use strict';
 if(window.__ADMUX)return;window.__ADMUX=1;

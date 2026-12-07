@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 3888 */
+/* tách từ index.html, dòng 3951 */
 (function(){
 if(window.__LOGO_TEXT)return;window.__LOGO_TEXT=1;
 var TAB='think';

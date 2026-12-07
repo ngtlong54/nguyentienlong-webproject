@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 7332 */
+/* tách từ index.html, dòng 7395 */
 (function(){
 if(window.__pSkin)return;
 var $=function(id){return document.getElementById(id)};

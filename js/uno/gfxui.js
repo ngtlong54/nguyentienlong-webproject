@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 13127 */
-
+/* tách từ index.html, dòng 13281 */
 (function(){
 var G=window.__GFX;if(!G||!G.__v)return;
 var DEF={fps:0,res:'auto',autoq:true,anim:true,shadow:true,bg:'anim',vig:true,shine:true,trail:true,dust:16,boom:8,showfps:false};
@@ -17,11 +16,10 @@ if(typeof ao==='function'){
 window.__gfxBg=function(){try{if(window.__gbgLive)window.__gbgLive.refresh()}catch(e){}};
 var host=document.getElementById('fxDesc');if(!host)return;
 var det=document.createElement('details');det.id='gfxAdv';
-det.innerHTML='<summary>Đồ họa nâng cao (FPS, độ phân giải, hiệu ứng…)</summary><div id="gfxBody"></div>';
+det.innerHTML='<summary>Đồ họa nâng cao (độ phân giải, hiệu ứng…)</summary><div id="gfxBody"></div>';
 host.insertAdjacentElement('afterend',det);
 var body=det.querySelector('#gfxBody');
 var ROWS=[
-['fps','Giới hạn FPS','num',[[0,'Không giới hạn'],[24,'24'],[30,'30'],[45,'45'],[60,'60'],[90,'90'],[120,'120']]],
 ['res','Độ phân giải canvas','str',[['auto','Tự động (theo mức hiệu ứng)'],['0.5','50%'],['0.75','75%'],['1','100%'],['1.5','150%'],['2','200%'],['3','300% (rất nặng)']]],
 ['autoq','Tự giảm chất lượng khi giật (chỉ khi độ phân giải = tự động)','bool'],
 ['bg','Nền game','str',[['anim','Động'],['static','Tĩnh'],['off','Tắt (màu trơn)']]],
@@ -34,7 +32,7 @@ var ROWS=[
 ['boom','Hạt nổ / va chạm','num',[[0,'Tắt'],[4,'Ít'],[8,'Chuẩn'],[16,'Nhiều'],[32,'Rất nhiều']]],
 ['showfps','Hiện bộ đếm FPS','bool']];
 var PRESETS=[
-{n:'Tiết kiệm pin',fx:'low',v:{fps:30,res:'0.75',anim:false,shadow:false,bg:'static',vig:false,shine:false,trail:false,dust:0,boom:4}},
+{n:'Tiết kiệm pin',fx:'low',v:{fps:0,res:'0.75',anim:false,shadow:false,bg:'static',vig:false,shine:false,trail:false,dust:0,boom:4}},
 {n:'Cân bằng',fx:'mid',v:{}},
 {n:'Chất lượng cao',fx:'high',v:{dust:32,boom:16,res:'2'}},
 {n:'Tối đa',fx:'high',v:{dust:64,boom:32,res:'3',autoq:false}}];
@@ -57,7 +55,7 @@ function build(){
  var rb=mk('button','dbtn','↺ Khôi phục mặc định');rb.type='button';rb.style.width='100%';
  rb.onclick=function(){Object.assign(G,DEF);setFx('mid');commit();build()};
  body.appendChild(rb);
- body.appendChild(mk('p','gfxh','Mức "Hiệu ứng" bên trên là cấu hình nền; các mục ở đây ghi đè lên nó. Máy yếu: chọn "Tiết kiệm pin". FPS cao hơn tần số quét màn hình sẽ không có tác dụng.'))}
+ body.appendChild(mk('p','gfxh','Mức "Hiệu ứng" bên trên là cấu hình nền; các mục ở đây ghi đè lên nó. Máy yếu: chọn "Tiết kiệm pin". FPS luôn không giới hạn.'))}
 build();
 window.__gfxBuild=build;document.getElementById('settings').addEventListener('transitionend',function(){});
 /* mở phần cài đặt thì dựng lại để khớp giá trị hiện tại */

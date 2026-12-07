@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 13054 */
-
+/* tách từ index.html, dòng 13208 */
 (function(){
 if(window.__SKTHEMEFIX)return;window.__SKTHEMEFIX=1;
 var K='skUiTheme';

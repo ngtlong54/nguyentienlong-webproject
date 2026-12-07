@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 5357 */
+/* tách từ index.html, dòng 5420 */
 (function(){
 var E=window.__CVE;if(!E||window.__CVA)return;
 var DN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];

@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 12726 */
+/* tách từ index.html, dòng 12879 */
 (function(){
 if(window.__SPCHAT)return;window.__SPCHAT=1;
 var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app';

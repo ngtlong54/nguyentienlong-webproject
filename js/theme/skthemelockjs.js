@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 12609 */
+/* tách từ index.html, dòng 12762 */
 (function(){
 if(window.__skLock)return;
 var K='skThemeLock',OK=['jump','sky','deep','caro','chess','xq','uno'],root=document.documentElement;

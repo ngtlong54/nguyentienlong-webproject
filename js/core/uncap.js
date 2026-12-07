@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 16 */
+/* tách từ index.html, dòng 54 */
 /* uncap.js (patch_fps_bg) - bỏ khoá theo tần số quét: vòng lặp vẽ chạy nhanh nhất có thể.
    (ver.52) Đã gỡ mọi tuỳ chọn tắt / đặt trần FPS: luôn không giới hạn. */
 (function(){

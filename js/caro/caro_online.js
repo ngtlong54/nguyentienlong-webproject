@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 3585 */
+/* tách từ index.html, dòng 3648 */
 (function(){
 if(window.__CARO_ONLINE)return;window.__CARO_ONLINE=1;
 var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',RP='caro_rooms';

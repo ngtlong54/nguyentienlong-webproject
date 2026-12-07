@@ -1,11 +1,10 @@
-/* tách từ index.html, dòng 13100 */
-
+/* tách từ index.html, dòng 13254 */
 (function(){
 if(window.__SKFXJS)return;window.__SKFXJS=1;
 var DESC={
  low:'Thấp: tắt hiệu ứng động, làm mờ, ánh sáng; hình vẽ nhẹ hơn, không giới hạn FPS. Dành cho máy yếu.',
  mid:'Chuẩn: cân bằng (mặc định).',
- high:'Cao: hình nét hơn, 60 FPS, nút mượt hơn. Dành cho máy mạnh (có thể nóng máy / hao pin).'
+ high:'Cao: hình nét hơn, nút mượt hơn. Dành cho máy mạnh (có thể nóng máy / hao pin).'
 };
 function get(){var v='';try{v=localStorage.getItem('skFx')||''}catch(e){}return /^(low|mid|high)$/.test(v)?v:'mid'}
 function paint(){

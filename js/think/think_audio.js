@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 4352 */
+/* tách từ index.html, dòng 4415 */
 (function(){
 if(window.__THINK_AUDIO)return;window.__THINK_AUDIO=1;
 var FILES={};

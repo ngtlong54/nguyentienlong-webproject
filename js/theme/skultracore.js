@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 383 */
-
+/* tách từ index.html, dòng 451 */
 (function(){
 var K='skUltra',R=document.documentElement,bak=null;
 /* giá trị tối thiểu ép lên __GFX (chỉ trong bộ nhớ, KHÔNG ghi đè cấu hình đã lưu) */

@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 5421 */
+/* tách từ index.html, dòng 5484 */
 (function(){
 if(window.__XQE)return;
 var W=9,H=10,N=90;

@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 13010 */
+/* tách từ index.html, dòng 13163 */
 (function(){
 if(window.__ADMDOCK)return;window.__ADMDOCK=1;
 var adm=document.getElementById('admin'),menu=document.getElementById('menu');

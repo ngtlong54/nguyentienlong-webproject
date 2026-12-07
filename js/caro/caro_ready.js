@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 3989 */
+/* tách từ index.html, dòng 4052 */
 (function(){
 if(window.__CARO_READY)return;window.__CARO_READY=1;
 var $=function(id){return document.getElementById(id)};

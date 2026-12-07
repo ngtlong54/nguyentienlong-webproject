@@ -1,4 +1,8 @@
 /* tách từ index.html, dòng 3184 */
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
-navigator.serviceWorker.register('sw.js').catch(function(){});
-}
+addEventListener('keydown',function(e){
+if(e.code!=='KeyF'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+try{
+if(document.fullscreenElement)document.exitFullscreen();
+else document.documentElement.requestFullscreen();
+}catch(x){}
+});

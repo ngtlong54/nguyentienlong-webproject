@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 13201 */
-
+/* tách từ index.html, dòng 13354 */
 (function(){
 var g=document.getElementById('ultraGrid'),d=document.getElementById('ultraDesc'),U=window.__skUltra;
 if(!g||!U)return;

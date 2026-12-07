@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 9841 */
+/* tách từ index.html, dòng 9869 */
 (function(){
 if(window.__gbgLive)return;
 /*PFB_STATIC_V2*/

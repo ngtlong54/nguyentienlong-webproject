@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 9374 */
+/* tách từ index.html, dòng 9508 */
 (function(){
 var $=function(id){return document.getElementById(id)};
 var st=$('spSt');if(!st)return;

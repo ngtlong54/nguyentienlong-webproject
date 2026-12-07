@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 543 */
+/* tách từ index.html, dòng 611 */
 (()=>{
 let W=400,H=640;const GOAL=1000;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
@@ -1350,20 +1350,20 @@ rg.addColorStop(0,'rgba(255,248,200,.95)');rg.addColorStop(1,'rgba(255,248,200,0
 if(!window.__ULTRA){ctx.fillStyle=rg;ctx.fillRect(sx-180,sy-180,360,360)}
 ctx.fillStyle='rgba(255,246,190,.16)';
 for(let i=0;i<10;i++){
-if(window.__ULTRA)continue;ctx.save();ctx.translate(sx,sy);ctx.rotate(t*.06+i*Math.PI/5);
+if(window.__BGS())continue;ctx.save();ctx.translate(sx,sy);ctx.rotate(t*.06+i*Math.PI/5);
 ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-22,-520);ctx.lineTo(22,-520);ctx.closePath();ctx.fill();ctx.restore();
 }
 TX('sun',W*.82-60,20,120,120);
 ctx.fillStyle='rgba(255,255,255,.85)';
 const reps=Math.max(1,Math.round(W/450));
-for(let rp=0;rp<reps;rp++)for(const c of (window.__ULTRA?[]:clouds)){
+for(let rp=0;rp<reps;rp++)for(const c of (window.__BGS()?[]:clouds)){
 const x=((c.x+rp*W/reps+t*7*c.s)%(W+120)+W+120)%(W+120)-60,y=(c.y*H/640)%H;
 if(TX('cloud',x-45*c.s,y-22*c.s,100*c.s,40*c.s))continue;ctx.beginPath();ctx.ellipse(x,y,40*c.s,14*c.s,0,0,7);ctx.ellipse(x+22*c.s,y-8*c.s,24*c.s,13*c.s,0,0,7);ctx.fill();
 }
 ctx.fillStyle='#ffd23f';
 for(let i=0;i<26;i++){
 const x=(i*61+17)%W,y=(i*97+31)%(H-60);
-if(!window.__ULTRA){ctx.globalAlpha=.25+.5*Math.abs(Math.sin(t*1.6+i));ctx.fillRect(x,y,2.5,2.5)}
+if(!window.__BGS()){ctx.globalAlpha=.25+.5*Math.abs(Math.sin(t*1.6+i));ctx.fillRect(x,y,2.5,2.5)}
 }
 ctx.globalAlpha=1;
 const gy=H-30;const _gt=TX('ground',0,gy-8,W,H-gy+8);if(_gt)ctx.globalAlpha=0;

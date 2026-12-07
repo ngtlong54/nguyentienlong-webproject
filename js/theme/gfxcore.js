@@ -1,9 +1,10 @@
-/* tách từ index.html, dòng 326 */
+/* tách từ index.html, dòng 396 */
 (function(){
 if(window.__GFX&&window.__GFX.__v)return;
 var K='skGfx',D={fps:0,res:'auto',autoq:true,anim:true,shadow:true,bg:'anim',vig:true,shine:true,trail:true,dust:16,boom:8,showfps:false};
 var G=window.__GFX=Object.assign({__v:1},D);
 try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&typeof o==='object')for(var k in D)if(k in o&&typeof o[k]===typeof D[k])G[k]=o[k]}catch(e){}
+G.fps=0;/* ver.52: không giới hạn FPS */
 var R=document.documentElement;
 function preset(){var v='';try{v=localStorage.getItem('skFx')||''}catch(e){}return /^(low|mid|high)$/.test(v)?v:'mid'}
 function overlay(){
@@ -25,8 +26,6 @@ window.__gfxApply=function(){
 var raf0=window.requestAnimationFrame,lastRun=-1e9,lastT=-1,fr=0,frT=-1;
 window.requestAnimationFrame=function(cb){
  var f=function(t){
-  var c=0;/*PFB_NOFPS*/
-  if(c>0&&t!==lastT){if(t-lastRun<1000/c-2){raf0(f);return}lastRun=t}
   lastT=t;if(t!==frT){frT=t;fr++}
   cb(t)};
  return raf0(f)};

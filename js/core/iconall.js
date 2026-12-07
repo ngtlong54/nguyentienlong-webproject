@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 12453 */
+/* tách từ index.html, dòng 12606 */
 /* iconFixAllV1: emoji nào chưa có SVG riêng -> ảnh Twemoji; placeholder/title/option/alert -> bỏ emoji */
 (function(){
 'use strict';

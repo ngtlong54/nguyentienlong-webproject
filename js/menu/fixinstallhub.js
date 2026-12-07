@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 13035 */
-
+/* tách từ index.html, dòng 13190 */
 (function(){
 function sync(){
 var hub=document.getElementById('hub');if(!hub)return;
