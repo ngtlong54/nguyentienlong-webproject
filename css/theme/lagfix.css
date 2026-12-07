@@ -1,0 +1,28 @@
+/* lagfix.css - chỉ tối ưu, không bỏ hiệu ứng */
+html,body{-webkit-tap-highlight-color:transparent}
+/* Hết nháy xám khi chạm: bỏ highlight, bỏ chọn text, bỏ viền focus, bỏ delay chạm */
+canvas,#cvCv,#ogCv,#spCv,#crCv,#c,
+.olov button,.olov .btn,#cvUI button,#cvPick button,#unoUI button,[id^="uno"] button{
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;
+  touch-action:manipulation;
+  outline:none;
+}
+canvas:focus,canvas:focus-visible,canvas:active{outline:none!important}
+/* Bàn cờ lên layer GPU riêng, cô lập repaint khỏi phần còn lại */
+#cvCv,#ogCv,#spCv,#crCv{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  contain:layout paint;
+}
+canvas{image-rendering:auto}
+/* Overlay/hộp bàn cờ: chặn reflow lan ra ngoài */
+#cvUI .olbox,#olUI .olbox,#olSpec .olbox{contain:layout style}
+/* Chạm vào nút không bị đổi nền xám tức thời, giữ hiệu ứng nhưng nhanh */
+.olov button:active,.olov .btn:active{-webkit-tap-highlight-color:transparent}
+/* Chỉ báo cho trình duyệt biết thuộc tính sẽ đổi để tạo layer sẵn */
+.olov{will-change:opacity}
+@media (prefers-reduced-motion:no-preference){
+  .olov button{transition-property:transform,opacity,box-shadow,background-color}
+}

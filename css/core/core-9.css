@@ -1,0 +1,16 @@
+/* tách từ index.html, dòng 3968 */
+#menu.tt .ibtn[data-b="lb"]{display:none}
+#caroHelp{position:absolute;inset:0;z-index:32;display:none;background:var(--bg);color:var(--ink);overflow:auto;touch-action:pan-y;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#caroHelp.on{display:block}
+#caroHelp .chb{max-width:460px;margin:0 auto}
+#caroHelp h2{text-align:center;margin:4px 0 10px}
+#caroHelp .chseg{display:flex;gap:6px;margin:6px 0 10px}
+#caroHelp .chseg button{flex:1;padding:10px 4px;border:2px solid transparent;border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#caroHelp .chseg button.on{border-color:var(--acc);background:var(--me)}
+#caroHelp .chsec{display:none}
+#caroHelp .chsec.on{display:block}
+#caroHelp .chc{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:var(--soft);text-align:left}
+#caroHelp .chc b{display:block;margin-bottom:4px;font-size:14px}
+#caroHelp .chc p{margin:3px 0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+#caroHelp .chc ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}
+#caroHelp .chc li{margin:2px 0}

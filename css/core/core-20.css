@@ -1,0 +1,28 @@
+/* tách từ index.html, dòng 3551 */
+.olov{position:absolute;inset:0;display:none;background:var(--bg);color:var(--ink);overflow:auto;touch-action:pan-y;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#olPick{z-index:32}
+#olUI{z-index:33}
+.olov.on{display:block}
+.olbox{max-width:440px;margin:0 auto;text-align:center}
+.olbox h2{margin:4px 0 10px}
+.olov small{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+.olov .opstep{display:none}
+.olov .opstep.on{display:block}
+.olsec{margin:14px 0 0;padding:12px;border-radius:16px;background:var(--soft);text-align:left}
+.olsec b{display:block;margin-bottom:6px;font-size:13px}
+.olsec .in{margin:0 0 6px}
+.olhead{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;font-weight:800;font-size:14px}
+.olhead button{padding:6px 12px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
+.olroom{display:flex!important;justify-content:space-between;gap:8px;text-align:left;font-size:14px!important}
+.olroom span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.olroom .bd{flex:none;font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px}
+.olroom svg{width:14px;height:14px}
+#opList .hintx{font-size:13px;color:var(--mut);margin:10px 0;text-align:center}
+#ogPl{font-size:13px;font-weight:700;color:var(--mut)}
+#ogSt{margin:8px 0 2px;font-weight:800;font-size:17px;min-height:24px}
+#ogCv{display:block;margin:6px auto;border-radius:12px;box-shadow:0 8px 24px rgba(10,30,60,.25);touch-action:none;cursor:pointer}
+.olacts{display:flex;gap:8px;margin-top:8px}
+.olacts button{flex:1;padding:12px 6px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.olacts button.alt{background:var(--soft);color:var(--ink)}
+.olacts button:disabled{opacity:.45}
+#ogSc{margin:8px 0 0;font-size:13px;color:var(--mut);font-weight:700}

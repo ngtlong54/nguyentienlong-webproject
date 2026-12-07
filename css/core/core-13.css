@@ -1,0 +1,4 @@
+/* tách từ index.html, dòng 9580 */
+#unTbl .uno-many{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%}
+#unTbl .uno-many .uno-seat{width:31%;max-width:150px;grid-area:auto;overflow:hidden}
+#unTbl.many .uno-many .up-av{width:24px;height:24px}

@@ -1,0 +1,47 @@
+/* tách từ index.html, dòng 4367 */
+html:root:not([data-theme="x"]){--bg:#0b0f17;--ink:#ece7da;--panel:#121826;--soft:#1a2233;--line:#2b3447;--acc:#c9a54e;--acc-ink:#15110a;--acc2:#7fb69e;--good-ink:#0a1a13;--mut:#97a0b3;--me:#262417;color-scheme:dark}
+html h1,html h2,html .big,html .logo.bgtxt{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif}
+html #ui{background:rgba(6,9,15,.72);animation:fadeIn .2s ease both}
+html .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
+html .panel.on{animation:fadeIn .22s ease both}
+html .logo{animation:none;filter:none;font-size:32px;margin-bottom:4px}
+html h1{font-size:36px;font-weight:700;letter-spacing:.02em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);animation:none}
+html h1::after{content:'';display:block;width:34px;height:2px;margin:10px auto 0;background:var(--acc);border-radius:2px}
+html h2{font-weight:700;letter-spacing:.01em}
+html .big{color:var(--acc);font-weight:700}
+html .logo.bgtxt{font-size:26px;letter-spacing:.14em;text-transform:uppercase}
+html button.btn{border-radius:12px;font-size:15px;font-weight:600;letter-spacing:.02em;border:1px solid transparent;box-shadow:none;background-image:none;transition:transform .12s,border-color .15s,background .15s}
+html button.btn:not(.alt){background-image:none}
+html button.btn:hover{transform:none;filter:none}
+html button.btn:active{transform:scale(.985);box-shadow:none}
+html button.btn.alt{background:transparent;border-color:var(--line);color:var(--ink)}
+html button.btn.alt:hover{border-color:var(--acc)}
+html button.btn.good{background:var(--acc2);color:var(--good-ink)}
+html button.btn.big-btn{padding:15px;font-size:17px;border-radius:14px;box-shadow:0 6px 18px rgba(201,165,78,.18)}
+html button.btn.big-btn::after{display:none}
+html .ibtn,html .dbtn{background:var(--soft);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+html .ibtn:hover,html .dbtn:hover{background:var(--soft);border-color:var(--acc);transform:none}
+html .ibtn .ei{filter:saturate(.8)}
+html .dbtn.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+html .sm{border-radius:9px}
+html .mode{background:var(--soft);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+html .mode:hover,html .mode.cur{border-color:var(--acc);transform:none}
+html .mode.cur{background:var(--me)}
+html .gt button{border-width:1px;border-color:var(--line);border-radius:12px;font-weight:700}
+html .gt button.sel{border-color:var(--acc);background:var(--me)}
+html .cat{background:var(--soft);border:1px solid var(--line);border-radius:14px}
+html .cat button{border-radius:10px;font-weight:700;letter-spacing:.02em}
+html .cat button.on{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+html .mtg{border-width:1px;border-radius:14px}
+html .in{border-radius:10px}
+html .ver{border:1px solid var(--line);background:transparent}
+html #hud .b,html #hud .sp,html #pauseBtn,html #wrenchBtn,html #dvDown{background:rgba(11,15,23,.55);border:1px solid rgba(201,165,78,.28)}
+html #hud .b,html #hud .sp{box-shadow:none}
+html .cr-seg button,html .chseg button{border-width:1px;border-color:var(--line);border-radius:12px}
+html .cr-seg button.on,html .chseg button.on{border-color:var(--acc);background:var(--me)}
+html .cr-acts button,html .olacts button{box-shadow:none;border-radius:12px;border:1px solid transparent}
+html .cr-acts button.alt,html .olacts button.alt{background:transparent;border-color:var(--line);color:var(--ink)}
+html #crCv,html #ogCv,html #spCv{border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+html .olsec,html .spc,html #caroHelp .chc{background:var(--soft);border:1px solid var(--line)}
+html .spc.turn{border-color:var(--acc)}
+html #crStatus,html #ogSt,html #spSt{letter-spacing:.01em}

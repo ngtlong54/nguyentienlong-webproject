@@ -1,0 +1,29 @@
+/* tách từ index.html, dòng 12956 */
+/* lớp nền không còn chặn game khi mở Quản trị */
+html #ui:has(#admin.on){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  pointer-events:none!important;animation:none!important}
+/* cửa sổ nổi */
+html #ui #admin.on{position:fixed!important;z-index:2147482500;pointer-events:auto!important;animation:none!important;
+  display:flex!important;margin:0!important;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  left:var(--fw-x,8px);top:var(--fw-y,56px);
+  width:var(--fw-w,min(460px,calc(100vw - 16px)))!important;height:var(--fw-h,min(72vh,600px))!important;
+  max-width:calc(100vw - 8px)!important;max-height:calc(100dvh - 8px)!important;min-width:260px;min-height:120px;
+  resize:both;opacity:var(--fw-o,1);
+  box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px var(--line,rgba(255,255,255,.15))!important}
+html #ui #admin.on.fw-max{left:4px!important;top:4px!important;width:calc(100vw - 8px)!important;height:calc(100dvh - 8px)!important;
+  max-width:none!important;resize:none}
+html #ui #admin.on.fw-min{height:auto!important;min-height:0;width:min(300px,calc(100vw - 16px))!important;resize:none;overflow:hidden}
+html #ui #admin.fw-min>:not(.fwBar){display:none!important}
+/* thanh tiêu đề */
+#admin>.fwBar{order:-5;flex:0 0 100%;position:sticky;top:-12px;z-index:9;box-sizing:border-box;
+  display:flex;align-items:center;gap:6px;margin:-12px -14px 8px;padding:6px 8px 6px 12px;width:calc(100% + 28px);
+  background:var(--soft);border-bottom:1px solid var(--line);color:var(--ink);cursor:move;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+#admin.fw-max>.fwBar{cursor:default}
+#admin>.fwBar .t{flex:1;min-width:0;font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#admin>.fwBar button{flex:none;width:30px;height:28px;padding:0;margin:0;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;box-shadow:none;
+  display:flex;align-items:center;justify-content:center}
+#admin>.fwBar button:hover{background:var(--acc);color:var(--acc-ink)}
+/* thanh dính của bảng cũ nằm ngay dưới thanh tiêu đề */
+html #admin #admBody .ad-top{top:20px!important}

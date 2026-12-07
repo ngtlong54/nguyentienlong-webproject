@@ -1,0 +1,19 @@
+/* tách từ index.html, dòng 318 */
+html[data-ui="light"]:root:root:root{--bg:#eef3fa;--panel:#ffffff;--soft:#eef2f8;--line:#d3dce8;--ink:#16233a;--mut:#5d6f87;--acc:#2563eb;--acc-ink:#ffffff;--acc2:#16a34a;--good-ink:#ffffff;--me:#dbe8ff;color-scheme:light}
+html[data-ui="light"]:root:root:root #ui,html[data-ui="light"]:root:root:root #caroUI,html[data-ui="light"]:root:root:root #olPick,html[data-ui="light"]:root:root:root #olUI,html[data-ui="light"]:root:root:root #olSpec,html[data-ui="light"]:root:root:root #cvPick,html[data-ui="light"]:root:root:root #cvUI,html[data-ui="light"]:root:root:root #unPick,html[data-ui="light"]:root:root:root #unUI,html[data-ui="light"]:root:root:root #caroHelp,html[data-ui="light"]:root:root:root #bgPick,html[data-ui="light"]:root:root:root #olHist,html[data-ui="light"]:root:root:root #wrap #ui #help{--bg:#eef3fa;--panel:#ffffff;--soft:#eef2f8;--line:#d3dce8;--ink:#16233a;--mut:#5d6f87;--acc:#2563eb;--acc-ink:#ffffff;--acc2:#16a34a;--good-ink:#ffffff;--me:#dbe8ff;color:var(--ink)}
+html[data-ui="dark"]:root:root:root{--bg:#0d1117;--panel:#141a24;--soft:#1b2330;--line:#27313f;--ink:#e9ecf1;--mut:#8f9bb0;--acc:#d4b25c;--acc-ink:#16120a;--acc2:#6fbf9d;--good-ink:#08170f;--me:#222a38;color-scheme:dark}
+html[data-ui="dark"]:root:root:root #ui,html[data-ui="dark"]:root:root:root #caroUI,html[data-ui="dark"]:root:root:root #olPick,html[data-ui="dark"]:root:root:root #olUI,html[data-ui="dark"]:root:root:root #olSpec,html[data-ui="dark"]:root:root:root #cvPick,html[data-ui="dark"]:root:root:root #cvUI,html[data-ui="dark"]:root:root:root #unPick,html[data-ui="dark"]:root:root:root #unUI,html[data-ui="dark"]:root:root:root #caroHelp,html[data-ui="dark"]:root:root:root #bgPick,html[data-ui="dark"]:root:root:root #olHist,html[data-ui="dark"]:root:root:root #wrap #ui #help{--bg:#0d1117;--panel:#141a24;--soft:#1b2330;--line:#27313f;--ink:#e9ecf1;--mut:#8f9bb0;--acc:#d4b25c;--acc-ink:#16120a;--acc2:#6fbf9d;--good-ink:#08170f;--me:#222a38;color:var(--ink)}
+
+html[data-ui="light"] body{background:radial-gradient(1100px 600px at 50% -10%,#ffffff 0%,#e9f2fb 62%)}
+html[data-ui="dark"] body{background:radial-gradient(1100px 600px at 50% -10%,#1a2333 0%,#0d1117 62%)}
+/* chữ cứng màu trắng trong màn cờ -> theo màu giao diện khi sáng */
+html[data-ui="light"] #cvSt,html[data-ui="light"] .pbar{color:var(--ink)}
+html[data-ui="light"] #cvPl,html[data-ui="light"] #cvSc,html[data-ui="light"] .pbar .pt{color:var(--mut)}
+html[data-ui="light"] .pbar .px{background:var(--soft);color:var(--ink)}
+/* Quản trị: thanh tiêu đề đủ rộng, không còn khoảng trống thừa */
+html #ui #admin>.fwBar{flex:0 0 calc(100% + 28px);width:calc(100% + 28px);box-sizing:border-box}
+html #ui #admin.on{align-content:flex-start!important;align-items:flex-start!important}
+html #ui #admin.fw-closeok>h2,html #ui #admin.fw-closeok>button[data-b="back"]{display:none!important}
+html #admin>.fwBar .fwX{background:#8d2b2b;color:#fff;border-color:transparent}
+/* hàng nút cờ online: 2x2 trên màn hình hẹp */
+@media (max-width:420px){html #cvOnA:not([style*="none"]){display:grid!important;grid-template-columns:1fr 1fr}}

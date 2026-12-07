@@ -1,0 +1,22 @@
+/* tách từ index.html, dòng 6500 */
+#cvPick,#cvUI{background:#302e2b;color:#e8e6e3}
+#cvUI .olbox{max-width:560px}
+#cvCv{border:0;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#cvSt{font-size:16px;padding:8px 10px;border-radius:6px;background:#262421;color:#fff}
+#cvPl{color:#bababa}
+#cvSc{color:#9a9a96}
+#cvUI .olacts button,#cvPick .btn{border-radius:6px}
+#cvUI .olacts button:not(.alt){background:#81b64c;color:#fff;box-shadow:0 3px 0 #45753c}
+#cvUI .olacts button.alt{background:#454441;color:#fff;border:0}
+#cvPick .btn.big-btn{background:#81b64c;color:#fff;box-shadow:0 4px 0 #45753c}
+#cvPick .btn.alt{background:#454441;color:#fff;border:0;box-shadow:none}
+.cvpromo button{background:#f1f1ef;border:2px solid #81b64c;border-radius:8px}
+#cvAdm{background:#262421;border-color:#81b64c}
+.axgrp{margin:4px 0}
+.axlb{display:block;font-weight:800;font-size:12px;margin:6px 0 2px}
+.axpal button{padding:0;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid transparent}
+.axpal button img{width:38px;height:38px;display:block;pointer-events:none}
+.axpal.w button{background:#b8b8b0}
+.axpal.bk button{background:#e4e4dc}
+.axpal button.on{border-color:#81b64c;outline:0;box-shadow:0 0 0 2px #81b64c}
+.axpal button.ers.wide{width:auto;padding:0 16px;font-size:14px;font-weight:700;height:40px;background:#454441;color:#fff}
