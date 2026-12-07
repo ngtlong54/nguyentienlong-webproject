@@ -1,9 +1,0 @@
-/* tách từ index.html, dòng 9529 */
-#rbBoard{display:none;box-sizing:border-box;text-align:left;font:13px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;overflow:auto;touch-action:pan-y}
-#rbBoard.on{display:block}
-#rbBoard.side{position:fixed;z-index:25;width:300px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-#rbBoard.under{margin-top:12px;max-height:none}
-#rbBoard h3{margin:0 0 6px;font-size:15px}
-#rbBoard .r{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}
-#rbBoard .r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rbBoard button{border:0;border-radius:9px;padding:7px 10px;background:var(--soft);color:var(--ink);font-weight:800;cursor:pointer}
