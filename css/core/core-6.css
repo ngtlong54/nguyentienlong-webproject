@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 3461 */
+/* tách từ index.html, dòng 3524 */
 .cat{display:flex;gap:6px;padding:4px;margin:0 0 14px;border-radius:16px;background:var(--soft)}
 .cat button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border:0;border-radius:12px;background:transparent;color:var(--mut);font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:background .15s,color .15s,transform .12s}
 .cat button svg{width:18px;height:18px;flex:none}

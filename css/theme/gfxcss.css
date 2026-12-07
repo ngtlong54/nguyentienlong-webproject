@@ -1,7 +1,7 @@
-/* tách từ index.html, dòng 310 */
-
+/* tách từ index.html, dòng 380 */
 html[data-gfx-anim="off"] *,html[data-gfx-anim="off"] *::before,html[data-gfx-anim="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-gfx-shadow="off"] *,html[data-gfx-shadow="off"] *::before,html[data-gfx-shadow="off"] *::after{box-shadow:none!important;text-shadow:none!important}
+html[data-gfx-bg="static"] #gbgLive *,html[data-gfx-bg="static"] #myBgLayer *,html[data-gfx-bg="off"] #gbgLive *,html[data-gfx-bg="off"] #myBgLayer *{animation:none!important}
 html[data-gfx-bg="off"] #gbgLive img{display:none!important}
 html[data-gfx-bg="off"] #gbgLive{background:linear-gradient(#3f9bff,#eaf8ff)!important}
 html[data-gfx-bg="off"] #myBgLayer,html[data-gfx-bg="static"] #myBgLayer video{display:none!important}

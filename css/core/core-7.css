@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 3516 */
+/* tách từ index.html, dòng 3579 */
 .olov{position:absolute;inset:0;display:none;background:var(--bg);color:var(--ink);overflow:auto;touch-action:pan-y;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
 #olPick{z-index:32}
 #olUI{z-index:33}

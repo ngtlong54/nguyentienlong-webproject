@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 201 */
+/* tách từ index.html, dòng 278 */
 @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes titleShift{0%,100%{background-position:0 0}50%{background-position:100% 0}}

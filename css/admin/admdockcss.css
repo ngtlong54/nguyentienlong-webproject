@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 13000 */
+/* tách từ index.html, dòng 13153 */
 /* nền mờ + chặn bấm xuyên như hộp thoại thường khi cố định */
 html #ui:has(#admin.on.fw-dock){background:rgba(7,10,16,.55)!important;
   -webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important;pointer-events:auto!important}

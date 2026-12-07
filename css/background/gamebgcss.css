@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 9452 */
+/* tách từ index.html, dòng 9585 */
 .tabs{flex-wrap:wrap}
 #ui:has(#menu.on){background:radial-gradient(circle at 50% 30%,rgba(40,80,150,.06),rgba(6,16,32,.26))!important}
 #caroUI .cr-box,#olPick .olbox,#olUI .olbox,#olSpec .olbox,#unPick .olbox,#unUI .olbox{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:20px;padding:12px 10px}

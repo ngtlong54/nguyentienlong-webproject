@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 10304 */
+/* tách từ index.html, dòng 10468 */
 /* hướng dẫn game kĩ năng: cùng bố cục với hướng dẫn game tư duy */
 html #wrap #ui #help{position:absolute;inset:0;width:auto;max-width:none;max-height:none;margin:0;border:0!important;border-radius:0;box-shadow:none;overflow:auto;touch-action:pan-y;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
 html #help>*{max-width:460px;width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto}

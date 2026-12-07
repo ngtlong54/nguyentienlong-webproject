@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 3905 */
+/* tách từ index.html, dòng 3968 */
 #menu.tt .ibtn[data-b="lb"]{display:none}
 #caroHelp{position:absolute;inset:0;z-index:32;display:none;background:var(--bg);color:var(--ink);overflow:auto;touch-action:pan-y;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
 #caroHelp.on{display:block}

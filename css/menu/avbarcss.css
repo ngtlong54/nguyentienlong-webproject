@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 7033 */
+/* tách từ index.html, dòng 7096 */
 .pbar{display:flex;align-items:center;gap:10px;box-sizing:border-box;margin:5px auto;padding:5px 8px;border-radius:6px;background:#262421;color:#fff;text-align:left;min-width:220px}
 .pbar img{width:40px;height:40px;border-radius:5px;object-fit:cover;flex:none;background:#444;display:block}
 .pbar.me img{cursor:pointer;outline:2px dashed rgba(255,255,255,.35);outline-offset:1px}

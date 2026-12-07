@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 12238 */
+/* tách từ index.html, dòng 12391 */
 #fbChip{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9990;
   display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;
   border:1px solid rgba(255,255,255,.18);background:rgba(13,17,23,.74);color:#e9ecf1;

@@ -1,5 +1,4 @@
-/* tách từ index.html, dòng 10321 */
-
+/* tách từ index.html, dòng 10485 */
 html .olov .olbox>*,html #caroUI .cr-box>*{min-width:0;max-width:100%}
 #myBgLayer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #myBgLayer.full{position:fixed;z-index:-1}

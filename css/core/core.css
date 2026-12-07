@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 46 */
+/* tách từ index.html, dòng 129 */
 :root{--bg:#e9f2fb;--ink:#13263a;--panel:#ffffff;--soft:#f0f5fa;--line:#dbe5ee;--acc:#2563eb;--acc-ink:#ffffff;--acc2:#16a34a;--good-ink:#ffffff;--mut:#64798c;--me:#e3eeff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1420;--ink:#e8f1f8;--panel:#142131;--soft:#1c2c3f;--line:#2a3d52;--acc:#4f8df7;--acc-ink:#06101d;--acc2:#34d399;--good-ink:#04241a;--mut:#94a9bc;--me:#1f3a5f}}

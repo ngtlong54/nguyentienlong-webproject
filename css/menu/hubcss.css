@@ -1,4 +1,4 @@
-/* tách từ index.html, dòng 9478 */
+/* tách từ index.html, dòng 9612 */
 #menu>:not(#hub){display:none!important}
 #ui:has(#menu.on)~#wrenchBtn,#wrap:has(#menu.on) #wrenchBtn,#wrap:has(#menu.on) #hud{display:none!important}
 html #menu.panel{max-width:400px;background:transparent;border:0;box-shadow:none;padding:8px}
