@@ -11,7 +11,7 @@ var C={on:false,snd:true,auto:false,ey:40,es:24,img:'',v:0,pub:0,sd:'',sv:0,spub
 try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in C)if(k in o)C[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}}
 function isAdm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
-function uid(){try{return localStorage.getItem('skyhop_uid')||''}catch(e){return ''}}
+function uid(){var u='';try{u=localStorage.getItem('skyhop_uid')||''}catch(e){}if(!u){u='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('skyhop_uid',u)}catch(e){}}return u}
 var st=document.createElement('style');st.id='leviCss';
 st.textContent='#leviAv{position:absolute;z-index:75;width:'+AVS+'px;height:'+AVS+'px;border-radius:14px;overflow:hidden;display:none;border:2px solid #fff;background:#222;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}'+
 '#leviAv.on{display:block}#leviAv.adm{pointer-events:auto;cursor:pointer;border-color:#7cf;box-shadow:0 0 12px #6af,0 4px 14px rgba(0,0,0,.5)}'+
@@ -319,10 +319,10 @@ function publishAv(){
 if(C.pub===C.v&&C.pub)return Promise.resolve();
 if(!C.v){C.v=Date.now();save()}
 var ver=C.v;
-return _f.call(window,DB+'/chess_levi_av/'+encodeURIComponent(uid())+'.json',{method:'PUT',cache:'no-store',body:JSON.stringify({img:C.img||'',ey:C.ey,es:C.es,v:ver})})
+return _f.call(window,DB+'/chess_levi_av/'+encodeURIComponent(uid())+'.json',{method:'PUT',cache:'no-store',body:JSON.stringify({img:(C.img&&C.img.length<=130000&&/^(data:image\/|https:\/\/)/.test(C.img))?C.img:'',ey:C.ey,es:C.es,v:ver})})
 .then(function(r){if(r.ok){C.pub=ver;save()}}).catch(function(){})}
 function publishSnd(){
-if(!C.sd||!C.sv||C.spub===C.sv)return Promise.resolve();
+if(!C.sd||!C.sv||C.spub===C.sv||C.sd.length>450000||!/^data:audio\//.test(C.sd))return Promise.resolve();
 var ver=C.sv;
 return _f.call(window,DB+'/chess_levi_snd/'+encodeURIComponent(uid())+'.json',{method:'PUT',cache:'no-store',body:JSON.stringify({d:C.sd,v:ver})})
 .then(function(r){if(r.ok){C.spub=ver;save()}}).catch(function(){})}

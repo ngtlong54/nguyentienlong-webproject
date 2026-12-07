@@ -5,7 +5,7 @@ var $=function(id){return document.getElementById(id)};
 var DB='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app';
 var cv=$('cvCv');if(!cv||!$('cvUI'))return;
 var LAST=null,pubK='';
-function uid(){try{return localStorage.getItem('skyhop_uid')||''}catch(e){return ''}}
+function uid(){var u='';try{u=localStorage.getItem('skyhop_uid')||''}catch(e){}if(!u){u='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('skyhop_uid',u)}catch(e){}}return u}
 function uname(){try{return localStorage.getItem('skyhop_name')||''}catch(e){return ''}}
 function isAdm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
 function lev(){try{return JSON.parse(localStorage.getItem('skynohope_levi')||'{}')||{}}catch(e){return {}}}
@@ -33,7 +33,7 @@ return c.img;
 }
 function publish(st){
 if(st.M!=='on'||!st.R)return;
-var adm=isAdm(),img=myAv();if(!img)return;
+var adm=isAdm(),img=myAv();if(!img||img.length>130000||!/^(data:image\/|https:\/\/)/.test(img))return;
 var L=lev(),k=st.R.id+'|'+adm+'|'+img.length+'|'+img.slice(-24);
 if(k===pubK)return;pubK=k;
 fetch(DB+'/chess_levi_av/'+encodeURIComponent(uid())+'.json',{method:'PUT',cache:'no-store',

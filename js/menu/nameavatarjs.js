@@ -48,7 +48,7 @@ err.textContent='';fi.click();
 };
 $('naDel').onclick=function(){
 try{localStorage.removeItem(P)}catch(e){}
-fetch('https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app/chess_levi_av/'+encodeURIComponent(ls('skyhop_uid'))+'.json',{method:'DELETE',cache:'no-store'}).catch(function(){});
+ls('skyhop_uid')&&fetch('https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app/chess_levi_av/'+encodeURIComponent(ls('skyhop_uid'))+'.json',{method:'DELETE',cache:'no-store'}).catch(function(){});
 sync();
 };
 fi.onchange=function(){
