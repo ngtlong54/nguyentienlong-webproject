@@ -999,29 +999,46 @@ if(me<0||S.win>=0||(S.pn|0)>0||S.dw)return null;
 var v=card.charAt(1);if(card.charAt(0)==='k'||!/^[0-9sr]$/.test(v))return null;
 var g=S.h[me].filter(function(c){return c.charAt(0)!=='k'&&c.charAt(1)===v});
 if(g.length<2||!g.some(function(c){return can(S,c)}))return null;
-return {v:v,g:g,pc:0}}
+return {v:v,g:g,pc:0,c:card,sel:null}}
+/*UNO_MULTI_SEL_V1*/
 function MULTI(S,V,myTurn){
 var el=$('unMulti');if(!el)return;
 function off(){pendM=null;el.className='';el.textContent=''}
 if(!pendM||!myTurn||S.win>=0||(S.pn|0)>0||S.dw||V.me<0){off();return}
 var g=S.h[V.me].filter(function(c){return c.charAt(0)!=='k'&&c.charAt(1)===pendM.v});
 if(g.length<2){off();return}
-pendM.g=g;
-var cols=[];g.forEach(function(c){if(cols.indexOf(c.charAt(0))<0)cols.push(c.charAt(0))});
+if(!pendM.sel){var k0=g.indexOf(pendM.c);pendM.sel=k0>=0?[k0]:[]}
+pendM.g=g;pendM.sel=pendM.sel.filter(function(i){return i<g.length});
+var sel=pendM.sel,cs=sel.map(function(i){return g[i]});
+var isNum=!isNaN(pendM.v),SYM={s:'⊘',r:'⇄'};
+function redo(){MULTI(S,V,myTurn)}
+function cancel(){var b=h('button','alt','Hủy');b.type='button';b.onclick=function(){pendM=null;render()};return b}
+var cols=[];cs.forEach(function(c){if(cols.indexOf(c.charAt(0))<0)cols.push(c.charAt(0))});
 el.textContent='';el.className='on';
-el.appendChild(h('div','um-t','Có '+g.length+' lá cùng '+(isNaN(pendM.v)?'ký hiệu':'số')+' — chọn cách đánh'));
-var seen={};
-g.forEach(function(c){if(seen[c]||!can(S,c))return;seen[c]=1;
-var b=h('button','','Đánh 1 lá '+CN[c.charAt(0)]);b.type='button';b.onclick=function(){pendM=null;act('play',c)};el.appendChild(b)});
-if(pendM.pc&&cols.length>1){
-el.appendChild(h('div','um-t','Chọn màu cho lá trên cùng:'));
+if(pendM.pc&&cols.length>1&&cs.length>1){
+el.appendChild(h('div','um-t','Chọn màu cho lá trên cùng (người kế tiếp phải đánh màu này):'));
 cols.forEach(function(k){var b=h('button','cc');b.type='button';b.style.background=HEX[k];b.title=CN[k];
-b.onclick=function(){var gg=pendM.g;pendM=null;act('play',gg[0],k,gg)};el.appendChild(b)})}
-else{
-var all=h('button','','Đánh hết '+g.length+' lá');all.type='button';
-all.onclick=function(){if(cols.length>1){pendM.pc=1;render()}else{var gg=pendM.g;pendM=null;act('play',gg[0],cols[0],gg)}};
-el.appendChild(all)}
-var x=h('button','alt','Hủy');x.type='button';x.onclick=function(){pendM=null;render()};el.appendChild(x)}
+b.onclick=function(){var gg=cs.slice();pendM=null;act('play',gg[0],k,gg)};el.appendChild(b)});
+var bk=h('button','alt','← Chọn lại');bk.type='button';bk.onclick=function(){pendM.pc=0;redo()};el.appendChild(bk);
+el.appendChild(cancel());return}
+pendM.pc=0;
+el.appendChild(h('div','um-t','Chọn các lá cùng '+(isNum?'số':'ký hiệu')+' muốn đánh cùng lúc ('+cs.length+'/'+g.length+')'));
+g.forEach(function(c,i){var on=sel.indexOf(i)>=0;
+var b=h('button','pk'+(on?' on':''),(on?'✓ ':'')+(isNum?pendM.v:(SYM[pendM.v]||pendM.v)));
+b.type='button';b.style.background=HEX[c.charAt(0)];b.title=CN[c.charAt(0)];
+b.onclick=function(){var k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);redo()};el.appendChild(b)});
+el.appendChild(h('br'));
+var all=h('button','alt','Chọn tất cả');all.type='button';
+all.onclick=function(){pendM.sel=g.map(function(c,i){return i});redo()};el.appendChild(all);
+var ok=cs.length>0&&cs.some(function(c){return can(S,c)});
+var go=h('button','',cs.length?'Đánh '+cs.length+' lá':'Chọn lá để đánh');go.type='button';
+if(!ok){go.disabled=true;go.style.opacity='.5'}
+go.onclick=function(){
+if(!ok)return;
+if(cs.length===1){var c1=cs[0];pendM=null;act('play',c1);return}
+if(cols.length>1){pendM.pc=1;redo()}else{var gg=cs.slice();pendM=null;act('play',gg[0],cols[0],gg)}};
+el.appendChild(go);
+el.appendChild(cancel())}
 
 (function(){
 var st=document.createElement('style');
@@ -1030,6 +1047,7 @@ st.textContent='#unMulti{display:none;margin:6px 0;padding:8px;border-radius:12p
 '#unMulti button{margin:3px;padding:8px 12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:var(--acc);color:var(--acc-ink)}'+
 '#unMulti button.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}'+
 '#unMulti button.cc{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #fff}'+
+'#unMulti button.pk{min-width:52px;height:60px;border-radius:12px;border:3px solid transparent;color:#fff;font-size:22px;text-shadow:0 0 3px #000,0 0 3px #000;opacity:.65}#unMulti button.pk.on{border-color:#fff;opacity:1;transform:translateY(-4px);box-shadow:0 4px 10px rgba(0,0,0,.4)}'+
 '#upSneak,#upDeck{display:none;position:fixed;inset:0;z-index:77;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:12px}'+
 '#upSneak.on,#upDeck.on{display:flex}'+
 '.usc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.usw{text-align:center;font-size:11px}.usc .uc{cursor:pointer}'+
