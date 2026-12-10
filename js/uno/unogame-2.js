@@ -131,7 +131,7 @@ var n=R.n||2,h=[],i;
 for(i=0;i<n;i++)h.push(s2a(R['h'+i]));
 return {n:n,dk:s2a(R.dk),ds:s2a(R.ds),h:h,top:R.top||'r0',col:R.col||'r',t:R.t|0,dr:R.dr===-1?-1:1,dw:R.dw||'',win:(R.win==null?-1:R.win),rk:String(R.rk||''),lg:R.lg||'',mc:R.mc|0,uw:(R.uw==null?-1:R.uw|0),uk:R.uk|0,tl:(R.tl==null?30:R.tl|0),zp:R.zp||'',pn:R.pn|0,cd:(R.cd==null?5:R.cd|0),ut:(R.ut==null?5:R.ut|0),fw:(R.fw==null?-1:R.fw|0)}}
 function toPatch(S,R){
-var p={dk:a2s(S.dk),ds:a2s(S.ds),top:S.top,col:S.col,t:S.t,dr:S.dr,dw:S.dw,win:S.win,rk:S.rk||'',lg:S.lg,mc:S.mc,uw:(S.win<0&&S.uw>=0&&S.h[S.uw]&&S.h[S.uw].length===1)?S.uw:-1,uk:S.uk|0,zp:S.zp||'',pn:S.pn|0,fw:(S.win<0&&S.fw>=0)?S.fw:-1},i;
+var p={dk:a2s(S.dk),ds:a2s(S.ds),top:S.top,col:S.col,t:S.t,dr:S.dr,dw:S.dw,win:S.win,rk:S.rk||'',lg:S.lg,mc:S.mc,uw:(S.win<0&&S.uw>=0&&S.h[S.uw]&&S.h[S.uw].length===1)?S.uw:-1,uk:S.uk|0,zp:S.zp||'',pn:(S.pn|0)>0?(S.pn|0):null,fw:(S.win<0&&S.fw>=0)?S.fw:null},i;
 for(i=0;i<S.n;i++)p['h'+i]=a2s(S.h[i]);
 if(S.win>=0){
 var sc=String((R&&R.sc)||'0,0,0,0').split(',').map(Number);
@@ -1318,7 +1318,7 @@ function closeGame(){if(G)clearTimeout(G.tm);G=null;M='';pend=null;hideUI()}
 /* ---------- online ---------- */
 function write(p){
 wbusy=1;for(var k in p)R[k]=p[k];
-return api('PATCH',RP+'/'+rid,p).catch(function(e){msg('Lỗi ghi dữ liệu: '+e.message)}).then(function(){wbusy=0})}
+return api('PATCH',RP+'/'+rid,p).catch(function(e){msg('Lỗi ghi dữ liệu: '+e.message+(/40[13]/.test(String(e.message))?' — Rules Firebase chưa cho ghi, hãy dán lại database.json vào Rules rồi Publish':''))}).then(function(){wbusy=0})}
 function fresh(r){var m=r.ts||0;for(var i=0;i<10;i++)m=Math.max(m,r['hb'+i]||0);return Date.now()-m}
 async function createRoom(){
 var pw=$('unPw').value.trim(),id=null;
