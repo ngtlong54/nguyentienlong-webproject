@@ -68,6 +68,26 @@ case 'bot':closePick();offStart('ai');break;case 'pvp':closePick();offStart('pvp
 case 'create':createRoom();break;case 'join':joinRoom($('cvId').value);break;case 'refresh':loadList();break;
 }
 });
+/*CVVAR-v1*/
+/* chọn bàn cờ vua / cờ tướng ngay trong hộp chọn chế độ */
+(function(){
+var pk=$('cvPick'),h2=pk&&pk.querySelector('h2');
+if(!h2||$('cvVar'))return;
+var seg=document.createElement('div');seg.className='cr-seg';seg.id='cvVar';seg.style.margin='2px 0 10px';
+seg.innerHTML='<button type="button" data-var="cv">\u265E C\u1EDD vua<small>B\u00E0n 8\u00D78</small></button>'+
+'<button type="button" data-var="xq">\u5C07 C\u1EDD t\u01B0\u1EDBng<small>B\u00E0n 9\u00D710</small></button>';
+h2.insertAdjacentElement('afterend',seg);
+function sync(){var bs=seg.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',(bs[i].getAttribute('data-var')==='xq')===!!XV)}
+seg.addEventListener('click',function(e){
+var b=e.target.closest&&e.target.closest('button');if(!b)return;
+e.stopPropagation();sfx('click');
+setVar(b.getAttribute('data-var')==='xq');sync();
+if($('cvOn').classList.contains('on'))loadList();
+if($('cvOff').classList.contains('on'))segs();
+});
+try{new MutationObserver(sync).observe(pk,{attributes:true,attributeFilter:['class']})}catch(e){}
+sync();
+})();
 ['cvPw','cvId','cvCi'].forEach(function(id){['keydown','keyup','keypress'].forEach(function(ev){$(id).addEventListener(ev,function(e){e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&id==='cvCi'){e.preventDefault();sendChat()}})})});
 var M='',G=null,R=null,role='',rid='',ptok=0,pt=0,hbt=0,wbusy=0,sel=-1,promo=null,size=320,cv=$('cvCv'),cx=cv.getContext('2d');
 function myCol(){return R?(R.wh===role?'w':'b'):''}

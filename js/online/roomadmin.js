@@ -89,6 +89,7 @@ async function doKick(c,u,name,seat,pre){
  tick()}
 async function doUnoSeat(c,sp,seat){
  try{var R=await api('GET',c.g.RP+'/'+c.id);if(!R){say('Phòng không còn tồn tại.');return}
+  if(!isAdm()&&!(R.host&&R.host.u===uid())){say('Chỉ chủ phòng hoặc admin mới được đổi người.');tick();return}/*HOSTFIX-v1*/
   if(!R.sp||!R.sp[sp.u]){say('Người này đã rời phòng.');return}
   if(isPlayer(R,sp.u)&&!(R.host.u===sp.u&&!seated(R,sp.u))){say('Người này đang là người chơi.');return}
   var old=R['p'+seat],who={u:sp.u,n:sp.n},p={};
@@ -120,6 +121,7 @@ async function doSwap(c,sp,seat){
  try{
   var R=await api('GET',c.g.RP+'/'+c.id);
   if(!R){say('Phòng không còn tồn tại.');return}
+  if(!isAdm()&&!(R.host&&R.host.u===uid())){say('Chỉ chủ phòng hoặc admin mới được đổi người.');tick();return}/*HOSTFIX-v1*/
   var s=R.sp&&R.sp[sp.u];
   if(!s||Date.now()-(s.ts||0)>FRESH){say('Người xem này đã rời phòng.');return}
   if((R.host&&R.host.u===sp.u)||(R.guest&&R.guest.u===sp.u)){say('Người này đang là người chơi.');return}
@@ -194,6 +196,13 @@ function watch(c){
  if(!c){seenKey='';return}var R=c.R,me=uid();
  if(R.kk&&R.kk[me]&&c.key!=='uno'){api('DELETE',c.g.RP+'/'+c.id+'/kk/'+me).catch(function(){});lock();if(c.mode==='spec')c.g.closeSpec();else c.g.hidePlay();alert('Bạn đã bị mời ra khỏi phòng.');return}
  if(seenKey!==c.key+c.id){seenKey=c.key+c.id;seen={}}
+/*HOSTFIX-v1: báo khi chủ phòng bị đổi*/
+var __hk=c.key+c.id,__hu=(R.host&&R.host.u)||'',__hn=(R.host&&R.host.n)||'?',__hm=window.__raHostMemo;
+if(__hm&&__hm.k===__hk&&__hm.u&&__hu&&__hm.u!==__hu){
+ try{console.warn('[phòng] chủ phòng đổi',{phong:c.id,game:c.key,tu:__hm.n+' ('+__hm.u+')',sang:__hn+' ('+__hu+')',toi:me,khach:R.guest&&R.guest.u,luc:new Date().toISOString()})}catch(e){}
+ toast('👑 Chủ phòng đổi: '+__hm.n+' → '+__hn+(__hu===me?' (bạn)':''));
+}
+window.__raHostMemo={k:__hk,u:__hu,n:__hn};
  var host=R.host&&R.host.u===me;if(!host&&!isAdm())return;
  var now={},fresh=[];spList(R).forEach(function(s){now[s.u]=1;if(s.u!==me&&!seen[s.u])fresh.push(s.n)});seen=now;
  if(fresh.length)toast('👁 '+fresh.join(', ')+' vừa vào xem phòng #'+c.id)}
