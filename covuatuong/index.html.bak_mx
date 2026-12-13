@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cờ Tướng vs Cờ Vua</title>
+<style>
+body{margin:0;padding:10px;background:#0b0f17;color:#eee;font:14px system-ui,sans-serif;text-align:center}
+a{color:#7dd3fc}select,button{padding:7px;margin:3px;border-radius:8px}
+#wrap{overflow:auto;max-height:76vh;max-width:100%}
+#b{display:grid;width:max-content;margin:auto}
+.s{width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;background:#eee;cursor:pointer;position:relative;font-size:calc(var(--c)*.8);line-height:1}
+.s.d{background:#3f8f6b}.s.sel{background:#facc15}.s.last{box-shadow:inset 0 0 0 2px #f59e0b}
+.s.go::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#2563ebaa}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.k{color:#111}
+.x{width:84%;height:84%;border-radius:50%;background:#f6ead0;border:1px solid #7c2d12;color:#b91c1c;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--c)*.52)}
+</style></head><body>
+<a href="../">← Về menu</a><h3>Cờ Tướng vs Cờ Vua</h3>
+<div>Bàn <select id="size"><option>8</option><option>16</option><option>32</option></select>
+<select id="mode"><option value="pvp">2 người</option><option value="x">Máy cầm Tướng</option><option value="c">Máy cầm Vua</option></select>
+<button id="new">Ván mới</button><button id="undo">Đi lại</button></div>
+<p id="st"></p><small>Phiên bản 2026.12.12-ver.60</small><div id="wrap"><div id="b"></div></div>
+<script>
+const DEFAULT_SIZE=16, MAX_STEP=8;
+const $=id=>document.getElementById(id);
+const O=[[1,0],[-1,0],[0,1],[0,-1]],D=[[1,1],[1,-1],[-1,1],[-1,-1]],A=O.concat(D);
+const N=[[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]];
+const CH={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'}, XQ={g:'帥',a:'仕',e:'相',h:'傌',r:'俥',c:'炮',p:'兵'};
+const VAL={K:0,Q:9,R:5,B:3,N:3,P:1,g:0,a:2,e:2,h:4,r:9,c:4.5,p:1.5};
+let n,bd,turn,sel,moves,hist,over,last,timer;
+const isX=t=>t===t.toLowerCase();           // chữ thường = quân cờ tướng
+const inb=(r,c)=>r>=0&&c>=0&&r<n&&c<n;
+function setup(){
+  clearTimeout(timer);
+  n=+$('size').value; bd=Array.from({length:n},()=>Array(n).fill(null));
+  const o=(n-8)/2;
+  [...'RNBQKBNR'].forEach((t,i)=>{bd[n-1][o+i]={t};bd[n-2][o+i]={t:'P'}});
+  [...'rheageh r'.replace(' ','')].forEach((t,i)=>bd[0][o+i]={t});
+  [...'cppapppc'].forEach((t,i)=>bd[1][o+i]={t});
+  turn='c';sel=null;moves=[];hist=[];over='';last=null;draw();bot();
+}
+const side=p=>isX(p.t)?'x':'c';
+function pseudo(r,c){
+  const p=bd[r][c],me=side(p),out=[];
+  const add=(y,x)=>{if(inb(y,x)&&(!bd[y][x]||side(bd[y][x])!==me))out.push([y,x])};
+  const slide=dirs=>dirs.forEach(([dy,dx])=>{for(let i=1;i<=MAX_STEP;i++){const y=r+dy*i,x=c+dx*i;if(!inb(y,x))break;add(y,x);if(bd[y][x])break}});
+  switch(p.t){
+    case'K':case'Q':p.t==='K'?A.forEach(([y,x])=>add(r+y,c+x)):slide(A);break;
+    case'R':case'r':slide(O);break;
+    case'B':slide(D);break;
+    case'N':N.forEach(([y,x])=>add(r+y,c+x));break;
+    case'P':{if(inb(r-1,c)&&!bd[r-1][c]){out.push([r-1,c]);if(r===n-2&&!bd[r-2][c])out.push([r-2,c])}
+      [-1,1].forEach(x=>{if(inb(r-1,c+x)&&bd[r-1][c+x]&&side(bd[r-1][c+x])!==me)out.push([r-1,c+x])});break}
+    case'g':O.forEach(([y,x])=>add(r+y,c+x));break;
+    case'a':D.forEach(([y,x])=>add(r+y,c+x));break;
+    case'e':D.forEach(([y,x])=>{if(inb(r+y,c+x)&&!bd[r+y][c+x])add(r+2*y,c+2*x)});break;
+    case'h':N.forEach(([y,x])=>{const ly=r+(y/2|0),lx=c+(x/2|0);if(inb(ly,lx)&&!bd[ly][lx])add(r+y,c+x)});break;
+    case'p':add(r+1,c);if(r>=n/2){add(r,c-1);add(r,c+1)}break;
+    case'c':O.forEach(([dy,dx])=>{let jumped=false;
+      for(let i=1;i<=MAX_STEP;i++){const y=r+dy*i,x=c+dx*i;if(!inb(y,x))break;
+        if(!jumped){if(bd[y][x])jumped=true;else out.push([y,x])}
+        else if(bd[y][x]){add(y,x);break}}});break;
+  }
+  return out;
+}
+function each(s,f){for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(bd[r][c]&&side(bd[r][c])===s)f(r,c)}
+const other=s=>s==='c'?'x':'c';
+function attacked(y,x,by){let hit=false;each(by,(r,c)=>{if(!hit&&pseudo(r,c).some(m=>m[0]===y&&m[1]===x))hit=true});return hit}
+function inCheck(s){let k;each(s,(r,c)=>{if(bd[r][c].t===(s==='c'?'K':'g'))k=[r,c]});return !k||attacked(k[0],k[1],other(s))}
+function apply([r,c,y,x]){const p=bd[r][c],u=[r,c,y,x,p,bd[y][x]];bd[y][x]=p.t==='P'&&y===0?{t:'Q'}:p;bd[r][c]=null;return u}
+function revert([r,c,y,x,p,q]){bd[r][c]=p;bd[y][x]=q}
+function legal(r,c){const s=side(bd[r][c]);return pseudo(r,c).filter(([y,x])=>{const u=apply([r,c,y,x]),ok=!inCheck(s);revert(u);return ok})}
+function all(s){const a=[];each(s,(r,c)=>legal(r,c).forEach(([y,x])=>a.push([r,c,y,x])));return a}
+function play(m){
+  hist.push({u:apply(m),turn,last});last=m;turn=other(turn);sel=null;moves=[];
+  if(!all(turn).length)over=(turn==='c'?'Cờ Tướng':'Cờ Vua')+' thắng! '+(inCheck(turn)?'(chiếu bí)':'(đối phương hết nước)');
+  draw();bot();
+}
+function bot(){
+  clearTimeout(timer);
+  if(over||$('mode').value!==turn)return;
+  timer=setTimeout(()=>{
+    const foe=other(turn);let best,bs=-1e9,kg;
+    each(foe,(r,c)=>{if(bd[r][c].t===(foe==='c'?'K':'g'))kg=[r,c]});
+    all(turn).forEach(m=>{
+      const p=bd[m[0]][m[1]],q=bd[m[2]][m[3]],dist=(y,x)=>Math.abs(y-kg[0])+Math.abs(x-kg[1]);
+      let s=(q?VAL[q.t]*10:0)+(dist(m[0],m[1])-dist(m[2],m[3]))*.3+Math.random();
+      const u=apply(m);
+      if(attacked(m[2],m[3],foe))s-=(VAL[p.t]||0)*9;
+      if(inCheck(foe))s+=3;
+      revert(u);
+      if(s>bs){bs=s;best=m}
+    });
+    play(best);
+  },250);
+}
+function click(r,c){
+  if(over||$('mode').value===turn)return;
+  if(sel&&moves.some(m=>m[0]===r&&m[1]===c))return play([sel[0],sel[1],r,c]);
+  if(bd[r][c]&&side(bd[r][c])===turn){sel=[r,c];moves=legal(r,c)}else{sel=null;moves=[]}
+  draw();
+}
+function draw(){
+  const b=$('b');b.innerHTML='';
+  const size=Math.max(22,Math.min(48,Math.floor((Math.min(innerWidth,900)-24)/n)));
+  b.style.setProperty('--c',size+'px');b.style.gridTemplateColumns=`repeat(${n},var(--c))`;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    const e=document.createElement('div'),p=bd[r][c];
+    e.className='s'+((r+c)%2?' d':'');
+    if(sel&&sel[0]===r&&sel[1]===c)e.classList.add('sel');
+    if(last&&last[2]===r&&last[3]===c)e.classList.add('last');
+    if(moves.some(m=>m[0]===r&&m[1]===c))e.classList.add('go');
+    if(p)e.innerHTML=isX(p.t)?`<span class="x">${XQ[p.t]}</span>`:`<span class="w">${CH[p.t]}\uFE0E</span>`;
+    e.onclick=()=>click(r,c);b.appendChild(e);
+  }
+  $('st').textContent=over||('Lượt: '+(turn==='c'?'Cờ Vua':'Cờ Tướng')+(inCheck(turn)?' — đang bị chiếu!':''));
+}
+function undo(){
+  clearTimeout(timer);
+  do{const h=hist.pop();if(!h)break;revert(h.u);turn=h.turn;last=h.last}while($('mode').value===turn);
+  over='';sel=null;moves=[];draw();bot();
+}
+const q=+new URLSearchParams(location.search).get('size');
+$('size').value=[8,16,32].includes(q)?q:DEFAULT_SIZE;
+$('size').onchange=$('mode').onchange=$('new').onclick=setup;$('undo').onclick=undo;
+addEventListener('resize',draw);setup();
+</script></body></html>
