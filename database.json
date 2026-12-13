@@ -551,6 +551,21 @@
             ".validate": "$s.matches(/^[0-9]$/) && newData.hasChildren(['m','t'])"
           }
         },
+        "pn": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
+        },
+        "fw": {
+          ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 9"
+        },
+        "cd": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 30"
+        },
+        "ut": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 30"
+        },
+        "xb": {
+          ".validate": "newData.val() == 0 || newData.val() == 1"
+        },
         "$other": {
           ".validate": false
         }
