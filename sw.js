@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v60-20261212';
+const VERSION = 'v61-20261213';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -136,6 +136,9 @@ const CORE = [
   './gomoku/',
   './covua/',
   './cotuong/',
+  './covuatuong/',
+  './js/chess/mxengine.js?v=1',
+  './js/chess/chessui.js?v=mx1',
   './uno/',
   /*SPLIT:files*/
   './css/core/core.css?v=34',
