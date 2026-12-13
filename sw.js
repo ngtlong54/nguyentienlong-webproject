@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v65-20261213-mxboard';
+const VERSION = 'v65-20261213-mxboard-autobot-tidy';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -138,6 +138,7 @@ const CORE = [
   './cotuong/',
   './covuatuong/',
   './js/chess/mxengine.js?v=65',
+  './js/chess/cvtidy.js?v=1',
   './js/chess/chessui.js?v=65',
   './uno/',
   /*SPLIT:files*/
@@ -257,6 +258,8 @@ const CORE = [
   './index.html',
   './manifest.json',
   './icon-192.png',
+  './icon-mx-192.png',
+  './icon-mx-512.png',
   './icon-512.png',
   './thumbnail.png'
 ];
