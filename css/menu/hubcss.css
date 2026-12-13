@@ -27,6 +27,7 @@ html #hub .htile:hover{border-color:#ffb52e}
 #hub i.c-caro,#hub i.c-grid{background:linear-gradient(145deg,#37c9b0,#13806f)}
 #hub i.c-chess{background:linear-gradient(145deg,#b98555,#6e4526)}
 #hub i.c-xq{background:linear-gradient(145deg,#ee5546,#a81b14)}
+#hub i.c-mx{background:linear-gradient(145deg,#f3c46b,#b8281e)}
 .hbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:16px;font-weight:800;font-size:15px;cursor:pointer}
 .hbtn svg{width:20px;height:20px;flex:none}
 /* nút chọn cách chơi: màu theo nền từng game */
