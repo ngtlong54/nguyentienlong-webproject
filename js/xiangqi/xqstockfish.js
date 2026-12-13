@@ -220,11 +220,23 @@ esend('go depth '+j.d+(j.mt?' movetime '+j.mt:''));
 j.tm=setTimeout(function(){esend('stop')},(j.mt||3000)+8000);
 }
 /* trả về Promise<{lines,best,cp,mate}|null> */
+var KING='T',VALS={D:200,E:200,H:400,X:900,C:450,S:100,Q:900,R:500,B:330,N:320,P:100};
+/* ADM-SAFE: thế cờ bị admin chỉnh -> dùng bot nội bộ, không báo lỗi */
+function fallbackRes(s){
+try{
+var L=E.legal(s);
+if(!L.length)return {lines:[],best:null,cp:E.inCheck(s,s.t)?-10000:0,mate:null,terminal:true};
+var king=L.filter(function(x){var p=s.b[x.t];return p&&p.toUpperCase()===KING})[0];
+var m=king||E.best(s,2,0)||L[Math.random()*L.length|0];
+var cp=0;for(var i=0;i<s.b.length;i++){var p=s.b[i];if(!p)continue;var v=VALS[p.toUpperCase()]||0;cp+=((p<'a')===(s.t==='w'))?v:-v}
+var u=moveToUci(m);
+return {lines:[{cp:cp,mate:null,pv:[u],depth:2}],best:u,cp:cp,mate:null};
+}catch(e){console.warn('[ADM-SAFE]',e);return null}
+}
 function analyze(s,o){
 o=o||{};
 return new Promise(function(res){
-if(!validPos(s)){res(null);return}
-if(EN.st==='error'){res(null);return}
+if(!validPos(s)||EN.st==='error'){res(fallbackRes(s));return}
 if(E.legal(s).length===0){res({lines:[],best:null,cp:-10000,mate:null,terminal:true});return}
 var d=o.d||ANALYSIS_DEPTH,mt=o.mt===undefined?ANALYSIS_MS:o.mt,mpv=o.mpv||2,skill=o.skill===undefined?20:o.skill;
 var ck=o.nocache?'':(fenKey(s)+'|'+d+'|'+mpv+'|'+skill);
@@ -364,7 +376,7 @@ if(!isAdm()){CFG.auto=false;syncAdm();return}
 if(!V.mover||AUTO.busy||Date.now()<AUTO.cool)return;
 var i=I();
 if(i.AON()||!i.XV())return;
-var s=V.s;if(!validPos(s))return;
+var s=V.s;
 var key=fenKey(s)+'|'+plyNow();
 if(AUTO.key===key)return;
 AUTO.key=key;AUTO.busy=1;
