@@ -452,11 +452,21 @@ b4.disabled=!(AR.list.length||PM.f>=0||PM.sel>=0||AR.pend>=0);
 var coarse=false;try{coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)}catch(e){}
 h.textContent=(coarse?'Mũi tên: bật nút \u201CMũi tên\u201D rồi kéo hoặc chạm ô đầu \u2192 ô cuối (chạm 2 lần cùng ô = khoanh tròn). ':'Mũi tên: bấm chuột phải rồi kéo từ ô này sang ô kia (Shift/Ctrl/Alt đổi màu). ')+(can?'Premove: khi đối thủ đang nghĩ, bấm quân của bạn rồi bấm ô đích; tới lượt sẽ tự đi.':'');
 cv.style.touchAction=AR.mode?'none':'';
+try{autoSync()}catch(e){}
 }
 $('cvPmBtn').onclick=function(){sfx('click');PM.on=!PM.on;if(!PM.on)pmCancel();try{localStorage.setItem('skynohope_pm',PM.on?'1':'0')}catch(e){}pmSync();draw()};
 $('cvArBtn').onclick=function(){sfx('click');AR.mode=!AR.mode;AR.pend=-1;AR.drag=false;sel=-1;pmSync();draw()};
 $('cvArCo').onclick=function(){sfx('click');AR.ci=(AR.ci+1)%ARCOL.length;pmSync();draw()};
 $('cvArClr').onclick=function(){sfx('click');AR.list=[];AR.pend=-1;pmCancel();pmSync();draw()};
+/* AUTOBOT-v66: nút bật/tắt bot tự đánh cho Cờ Tướng × Cờ Vua (offline) */
+var abtn=document.createElement('button');abtn.type='button';abtn.id='cvAutoBtn';abtn.style.display='none';
+$('cvTools').appendChild(abtn);
+function autoSync(){if(!abtn)return;var on=!!(MX&&M==='off'&&G);abtn.style.display=on?'':'none';if(!on)return;
+var a=!!G.auto;abtn.textContent='Bot tự đánh: '+(a?'Bật':'Tắt');abtn.classList.toggle('on',a);abtn.setAttribute('aria-pressed',a?'true':'false')}
+abtn.onclick=function(){if(!G||M!=='off'||!MX)return;sfx('click');G.auto=!G.auto;
+if(G.auto){G.autoUsed=true;sel=-1;hidePromo();pmCancel();if(!G.busy&&aiTurn())sched()}
+render()};
+
 function showPromo(L,co){
 promo=L;var p=$('cvPromo');p.innerHTML='';
 ['q','r','b','n'].forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<img alt=\"\" style=\"width:44px;height:44px\" src=\"'+PURI(co==='w'?k.toUpperCase():k)+'\">';b.title='Phong cấp';
@@ -472,13 +482,13 @@ G={s:newState(mxCfg()),stack:[],opp:opp,diff:CFG.diff,side:side,over:'',win:'',l
 G.keys[E.key(G.s)]=1;M='off';sel=-1;hidePromo();showUI();
 if(aiTurn())sched();
 }
-function aiTurn(){return G.opp==='ai'&&!G.over&&G.s.t!==G.side}
+function aiTurn(){return !G.over&&((MX&&G.auto)||(G.opp==='ai'&&G.s.t!==G.side))}
 function offMove(m){
 G.stack.push({s:G.s,last:G.last,keys:JSON.stringify(G.keys)});
 G.s=AA(G.s,m);G.last=[m.f,m.t];var k=E.key(G.s);G.keys[k]=(G.keys[k]||0)+1;
 var st=E.status(G.s);if(!st&&G.keys[k]>=3)st='rep';
 if(st){G.over=st;G.win=st==='mate'?(G.s.t==='w'?'b':'w'):'d';
-if(G.opp==='ai'){var r=G.win==='d'?'draw':(G.win===G.side?'win':'lose');SC.ai[r]++;sfx(r==='draw'?'draw':r,.22)}
+if(G.autoUsed){sfx(G.win==='d'?'draw':'win',.22)}else if(G.opp==='ai'){var r=G.win==='d'?'draw':(G.win===G.side?'win':'lose');SC.ai[r]++;sfx(r==='draw'?'draw':r,.22)}
 else{SC.pvp[G.win]++;sfx(G.win==='d'?'draw':'win',.22)}
 saveCfg()}
 render();if(aiTurn())sched();
@@ -496,7 +506,7 @@ if(m){sfx(G.s.b[m.t]||m.e?'placeX':'placeO');offMove(m)}else render()});
 return}
 var m=E.best(G.s,G.diff!=='easy'?3:1,G.diff!=='easy'?6:160);
 if(m){sfx(G.s.b[m.t]||m.e?'placeX':'placeO');offMove(m)}else render();
-},350);
+},G.auto?650:350);
 }
 function undo(){
 if(G.busy||!G.stack.length)return;
