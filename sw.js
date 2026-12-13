@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v61-20261213-sf';
+const VERSION = 'v62-20261213-roomfix';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
