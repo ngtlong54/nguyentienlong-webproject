@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v63-20261213-roomfix2';
+const VERSION = 'v65-20261213-mxboard';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -137,8 +137,8 @@ const CORE = [
   './covua/',
   './cotuong/',
   './covuatuong/',
-  './js/chess/mxengine.js?v=1',
-  './js/chess/chessui.js?v=mx1',
+  './js/chess/mxengine.js?v=65',
+  './js/chess/chessui.js?v=65',
   './uno/',
   /*SPLIT:files*/
   './css/core/core.css?v=34',
@@ -222,7 +222,7 @@ const CORE = [
   './css/background/mbgcss.css?v=34',
   './js/background/mybg.js?v=34',
   './js/chess/stockfish.js?v=61',
-  './js/xiangqi/xqstockfish.js?v=61',
+  './js/xiangqi/xqstockfish.js?v=65',
   './css/chess/sflevelscss.css?v=34',
   './js/chess/sflevels.js?v=34',
   './css/admin/admuxcss.css?v=34',
