@@ -24,7 +24,7 @@ function draw(){
  var kids=[el('h3','🏠 Các phòng')],n=0;
  ['caro','chess','uno'].forEach(function(g){var v=data[g]||{};Object.keys(v).forEach(function(k){
   var r=v[k];if(!r||!r.id||!alive(r))return;n++;
-  var name=g==='caro'?'Caro '+(r.n===15?'15×15':'3×3'):g==='chess'?(r.gm==='xq'?'Cờ tướng':'Cờ vua'):'UNO';
+  var name=g==='caro'?'Caro '+(r.n===15?'15×15':'3×3'):g==='chess'?(r.gm==='mx'?'Cờ Tướng × Cờ Vua':r.gm==='xq'?'Cờ tướng':'Cờ vua'):'UNO';
   var row=el('div');row.className='r';
   row.appendChild(el('span',name+' #'+r.id+' · '+players(g,r).join(', ')+(r.pwh?' 🔒':'')));
   if(canJoin(g,r)){var j=el('button','Vào');j.type='button';j.onclick=function(){go(g,r,false)};row.appendChild(j)}
