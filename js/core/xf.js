@@ -330,7 +330,7 @@ return pubOf(V);
 }
 function tick(V){
 if(!V||!V.s)return;
-var i=I();if(!i||!i.XV())return;
+var i=I();if(!i||!i.XV()||(window.__cvDim&&window.__cvDim.mxs))return;
 var id=gameId();
 if(id!==GAME.id)resetGame(id);
 var k=fenKey(V.s);
@@ -410,6 +410,7 @@ var prevPaint=window.__sfPaint;
 window.__sfPaint=function(x,V,size){
 try{
 var i=I();
+if(window.__cvDim&&window.__cvDim.mxs)return;
 if(i&&i.XV()){xqPaint(x,V,size);return}
 }catch(e){}
 if(prevPaint)return prevPaint(x,V,size);
@@ -428,7 +429,7 @@ return CFG.rate?'Chờ nước đi đầu tiên…':'Đã tắt chấm điểm';
 }
 function xqOn(){
 var cvui=$('cvUI'),i=I();
-return !!(cvui&&cvui.classList.contains('on')&&i&&i.XV());
+return !!(cvui&&cvui.classList.contains('on')&&i&&i.XV()&&!(window.__cvDim&&window.__cvDim.mxs));
 }
 function ui(){
 if(!BOX)return;
