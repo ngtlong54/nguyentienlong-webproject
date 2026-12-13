@@ -93,13 +93,13 @@
         ".write": "$id.matches(/^[0-9]{6}$/) && (!newData.exists() || root.child('config/onlineOff').val() != true)",
         ".validate": "newData.hasChildren(['fen','status','host'])",
         "fen": {
-          ".validate": "newData.isString() && newData.val().length <= 120"
+          ".validate": "newData.isString() && newData.val().length <= 400"
         },
         "status": {
           ".validate": "newData.val() == 'wait' || newData.val() == 'lobby' || newData.val() == 'play' || newData.val() == 'done'"
         },
         "gm": {
-          ".validate": "newData.val() == '' || newData.val() == 'xq' || newData.val() == 'mx'"
+          ".validate": "newData.val() == '' || newData.val() == 'xq' || newData.val() == 'mx' || newData.val() == 'mx8' || newData.val() == 'mx16'"
         },
         "tl": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"

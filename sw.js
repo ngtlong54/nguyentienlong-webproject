@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v61-20261213';
+const VERSION = 'v61-20261213-sf';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -221,8 +221,8 @@ const CORE = [
   './css/theme/helpsamecss.css?v=34',
   './css/background/mbgcss.css?v=34',
   './js/background/mybg.js?v=34',
-  './js/chess/stockfish.js?v=34',
-  './js/xiangqi/xqstockfish.js?v=34',
+  './js/chess/stockfish.js?v=61',
+  './js/xiangqi/xqstockfish.js?v=61',
   './css/chess/sflevelscss.css?v=34',
   './js/chess/sflevels.js?v=34',
   './css/admin/admuxcss.css?v=34',
