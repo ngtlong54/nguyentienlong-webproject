@@ -314,7 +314,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <div class="opstep" id="cvOff">
 <div class="cr-seg" id="cvDiff"><button type="button" data-d="easy">Bot: Dễ</button><button type="button" data-d="hard">Bot: Khó</button></div>
 <div class="sfdl" id="sfDiffLbl">🐟 Độ khó Stockfish</div>
-<div class="cr-seg" id="cvDiff2"><button type="button" data-d="sf1"><i class="sfi" style="color:#6fcf7f"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7.5 9 5 4.5 5 4.5 9.5 7.5 12 12 12zM12 14c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></i>Dễ<small>Stockfish cấp thấp</small></button><button type="button" data-d="sf2"><i class="sfi" style="color:#f0b84a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l11 11M19 5L8 16M3.5 20.5l3-3M20.5 20.5l-3-3M5 5h4M5 5v4M19 5h-4M19 5v4"/></svg></i>Trung bình<small>Stockfish vừa sức</small></button><button type="button" data-d="sf3"><i class="sfi" style="color:#ff6a4d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.2 1.8 1 2.8 2 3C11 9 10.8 6 12 3z"/></svg></i>Khó<small>Stockfish tối đa</small></button></div>
+<div class="cr-seg" id="cvDiff2"><button type="button" data-d="sf1"><i class="sfi" style="color:#6fcf7f"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 7.5 9 5 4.5 5 4.5 9.5 7.5 12 12 12zM12 14c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></i>Dễ<small>Stockfish Lite cấp thấp</small></button><button type="button" data-d="sf2"><i class="sfi" style="color:#f0b84a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l11 11M19 5L8 16M3.5 20.5l3-3M20.5 20.5l-3-3M5 5h4M5 5v4M19 5h-4M19 5v4"/></svg></i>Trung bình<small>Stockfish Lite vừa sức</small></button><button type="button" data-d="sf3"><i class="sfi" style="color:#ff6a4d"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2.2-4.2.2 1.8 1 2.8 2 3C11 9 10.8 6 12 3z"/></svg></i>Khó<small>Stockfish Lite tối đa</small></button><button type="button" data-d="sf4"><i class="sfi" style="color:#c77dff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>MAX<small>Stockfish full power</small></button></div>
 <div class="sfdh" id="sfDiffHint"></div>
 <div class="cr-seg" id="cvSide"><button type="button" data-s="w">Cầm Trắng</button><button type="button" data-s="b">Cầm Đen</button><button type="button" data-s="r">Ngẫu nhiên</button></div>
 <button type="button" class="btn big-btn" data-op="bot">Chơi với Bot</button>
@@ -358,7 +358,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <script src="js/chess/chessadminengine.js?v=32" id="chessAdminEngine"></script>
 <script src="js/xiangqi/xqengine.js?v=32" id="xqEngine"></script>
 <script src="js/chess/mxengine.js?v=65" id="mxEngine"></script>
-<script src="js/chess/chessui.js?v=65" id="chessUI"></script>
+<script src="js/chess/chessui.js?v=max1" id="chessUI"></script>
 <script src="js/chess/cvtidy.js?v=1"></script>
 <link rel="stylesheet" href="css/chess/chesscomcss.css?v=32" id="chesscomCss">
 <script src="js/levi/levimode.js?v=32" id="leviMode"></script>
@@ -400,11 +400,12 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <link rel="stylesheet" href="css/theme/helpsamecss.css?v=32" id="helpSameCss">
 <link rel="stylesheet" href="css/background/mbgcss.css?v=32" id="mbgCss">
 <script src="js/background/mybg.js?v=32"></script>
-<script src="js/chess/stockfish.js?v=61"></script>
+<script src="js/chess/stockfish.js?v=max1"></script>
 <script src="js/xiangqi/xqstockfish.js?v=65"></script>
 
 <link rel="stylesheet" href="css/chess/sflevelscss.css?v=32" id="sfLevelsCss">
-<script src="js/chess/sflevels.js?v=32"></script>
+<script src="js/chess/sfmax.js?v=1"></script>
+<script src="js/chess/sflevels.js?v=max1"></script>
 <link rel="stylesheet" href="css/admin/admuxcss.css?v=32" id="admUxCss">
 <script src="js/admin/admuxjs.js?v=32" id="admUxJs"></script>
 <!--MODACC-CHIP-START-->

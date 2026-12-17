@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v65-20261213-mxboard-autobot-tidy';
+const VERSION = 'v65-20261213-mxboard-autobot-tidy-sfmax';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -16,6 +16,7 @@ function coiWrap(res) {
   } catch (err) { return res; }
 }
 const CORE = [
+  './js/chess/sfmax.js?v=1',
   './js/core/bgs.js?v=34',
   './js/core/uncap.js?v=34',
   './css/core/core-14.css?v=34',
@@ -286,6 +287,7 @@ self.addEventListener('fetch', (ev) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (req.headers.has('range')) return;
+  if (req.url.split('?')[0].endsWith('/stockfish-19-single.wasm')) return; // sfmax.js tự lưu
 
   const url = new URL(req.url);
   // Chỉ xử lý file cùng domain. Firebase (bảng xếp hạng, config, đăng nhập admin, EventSource)
