@@ -7,9 +7,10 @@ var $=function(id){return document.getElementById(id)};
 /* ========== 1) ĐỘ KHÓ STOCKFISH ========== */
 /* skill: Skill Level của engine (0-20) · d: giới hạn độ sâu · mt: thời gian nghĩ tối đa (ms) */
 var LV={
- sf1:{n:'Dễ',skill:3, d:3, mt:200},
- sf2:{n:'Trung bình',skill:10,d:8, mt:500},
- sf3:{n:'Khó',skill:20,d:20,mt:2000}
+ sf1:{n:'Lite Dễ',skill:3, d:3, mt:200},
+ sf2:{n:'Lite Trung bình',skill:10,d:8, mt:500},
+ sf3:{n:'Lite Khó',skill:20,d:20,mt:2000},
+ sf4:{n:'MAX',max:1,skill:20,d:20,mt:3000}
 };
 function isXq(){try{var i=window.__SFI;return !!(i&&i.XV())}catch(e){return false}}
 window.__dfLbl=function(d){return LV[d]?('Stockfish '+LV[d].n):(d==='hard'?'Khó':'Dễ')};
@@ -18,6 +19,10 @@ window.__dfLbl=function(d){return LV[d]?('Stockfish '+LV[d].n):(d==='hard'?'Khó
 window.__SFBOT=function(s,diff,xq){
  return new Promise(function(res){
   var L=LV[diff];if(!L){res(null);return}
+  if(L.max&&!xq&&window.__SFMAX){
+   window.__SFMAX.best(s,L.mt).then(function(u){var m=null;try{if(u)m=window.__SF._t.uciToMove(s,u)}catch(e){}res(m||null)});
+   return;
+  }
   var api=xq?window.__XF:window.__SF,done=false;
   if(!api||!api.analyze||!api._t||!api._t.uciToMove){res(null);return}
   var tm=setTimeout(function(){if(!done){done=true;res(null)}},35000);
@@ -48,7 +53,7 @@ if(pick){
  pick.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('button');if(!b)return;
   var d=b.getAttribute('data-d');
-  if(d&&LV[d])warm(isXq());
+  if(d&&LV[d]){if(LV[d].max&&!isXq()&&window.__SFMAX)window.__SFMAX.load();else warm(isXq())}
   else if(b.getAttribute('data-op')==='bot'&&LV[savedDiff()])warm(isXq());
  },true);
 }
@@ -58,11 +63,12 @@ if(st&&st.parentNode&&!$('sfBotNote')){
 }
 function syncPick(){
  var xq=isXq(),l=$('sfDiffLbl'),h=$('sfDiffHint');
+ var mx=document.querySelector('#cvDiff2 [data-d="sf4"]');if(mx)mx.style.display=xq?'none':'';
  if(l){var t=xq?'🐉 Độ khó Fairy-Stockfish (cờ tướng)':'🐟 Độ khó Stockfish';if(l.textContent!==t)l.textContent=t}
  if(h){
   var t2=(xq&&!window.crossOriginIsolated)
    ?'⚠ Cờ tướng cần trình duyệt bật cross-origin isolation (tải lại trang 1–2 lần). Nếu engine không chạy, Bot sẽ tự dùng mức Khó.'
-   :'Engine chạy ngay trên máy bạn và được tải ở lần đầu (vài giây). Nếu lỗi engine, Bot sẽ tự dùng mức Khó.';
+   :'Engine chạy ngay trên máy bạn và được tải ở lần đầu (bản MAX nặng ~99 MB, nên dùng Wi-Fi). Nếu lỗi engine, Bot sẽ tự dùng mức Khó.';
   if(h.textContent!==t2)h.textContent=t2;
  }
  if(ui&&!ui.classList.contains('on')){var n=$('sfBotNote');if(n&&n.style.display!=='none')n.style.display='none'}

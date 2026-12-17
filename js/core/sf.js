@@ -165,7 +165,7 @@ return {cls:cls,loss:loss,acc:acc,cb:cb,ca:ca,uci:uci,best:A0.best};
 /* ================= STOCKFISH (Web Worker) ================= */
 var CFG={rate:true,hint:false,auto:false,lvl:'max',mt:1000};
 try{var o=JSON.parse(localStorage.getItem('sf_cfg')||'{}');
-if(o.rate===false)CFG.rate=false;if(o.hint)CFG.hint=true;if(LEVELS[o.lvl])CFG.lvl=o.lvl;if(+o.mt>=100&&+o.mt<=10000)CFG.mt=+o.mt}catch(e){}
+if(o.rate===false)CFG.rate=false;if(o.hint)CFG.hint=true;if(LEVELS[o.lvl])CFG.lvl=o.lvl;if(+o.mt>=100&&+o.mt<=30000)CFG.mt=+o.mt}catch(e){}
 function saveCfg(){try{localStorage.setItem('sf_cfg',JSON.stringify({rate:CFG.rate,hint:CFG.hint,lvl:CFG.lvl,mt:CFG.mt}))}catch(e){}}
 
 var EN={st:'idle',w:null,err:'',q:[],cur:null,opt:{},cache:{},pend:{},seq:0,hb:0};
@@ -447,8 +447,8 @@ var s=V.s;if(!validPos(s))return;
 var key=fenKey(s)+'|'+plyNow();
 if(AUTO.key===key)return;
 AUTO.key=key;AUTO.busy=1;
-var L=LEVELS[CFG.lvl]||LEVELS.max;
-analyze(s,{d:L.d,mt:CFG.mt,skill:L.skill,mpv:1,prio:2,nocache:true}).then(function(res){
+(window.__SFMAX?window.__SFMAX.best(s,CFG.mt):Promise.resolve(null)).then(function(mv){
+var res=mv?{best:mv}:null;
 AUTO.busy=0;
 if(!res||!res.best){AUTO.cool=Date.now()+2500;AUTO.key='';syncAdm();return}
 setTimeout(function(){
@@ -496,7 +496,7 @@ function accOf(col){var a=LOG.filter(function(x){return x.color===col});if(!a.le
 function engStatus(){
 if(EN.st==='loading')return '⏳ Đang tải engine…';
 if(EN.st==='error')return '⚠ Không tải được Stockfish ('+EN.err+'). Đặt 2 file '+JS_FILE+' + '+WASM_FILE+' cùng thư mục với index.html.';
-if(EN.st==='ready')return (EN.cur||EN.q.length)?'🔍 Đang phân tích…':'✅ Stockfish sẵn sàng';
+if(EN.st==='ready')return (EN.cur||EN.q.length)?'🔍 Đang phân tích…':'✅ Stockfish Lite sẵn sàng';
 return CFG.rate?'Chờ nước đi đầu tiên…':'Đã tắt chấm điểm';
 }
 function ui(){
@@ -554,14 +554,14 @@ lg+='</table>';$('sfLgBody').innerHTML=lg;$('sfLg').style.display='';
 }
 function syncAdm(){
 var a=$('sfAuto');if(!a)return;
-a.checked=!!CFG.auto;$('sfLvl').value=CFG.lvl;if(document.activeElement!==$('sfMt'))$('sfMt').value=String(CFG.mt);$('sfHint').checked=!!CFG.hint;
+a.checked=!!CFG.auto;if(document.activeElement!==$('sfMt'))$('sfMt').value=String(CFG.mt);$('sfHint').checked=!!CFG.hint;
 var i=I(),st='';
 if(CFG.auto){
 if(i&&i.AON())st='⚠ Đang bật "luật admin cho quân của tôi" nên Stockfish tạm dừng (chỉ đánh được luật cờ vua chuẩn).';
-else if(EN.st==='error')st='⚠ Engine lỗi — xem khung Stockfish dưới bàn cờ.';
-else if(AUTO.busy)st='🤔 Stockfish đang nghĩ…';
-else st='🤖 Tự đánh đang BẬT: tới lượt phe của bạn, Stockfish sẽ đi thay.';
-}else st='Bật để Stockfish tự đi nước cho phe của bạn (offline & online).';
+else if(window.__SFMAX&&window.__SFMAX.status())st=window.__SFMAX.status();
+else if(AUTO.busy)st='🤔 Stockfish MAX đang nghĩ…';
+else st='🤖 Tự đánh đang BẬT: tới lượt phe của bạn, Stockfish MAX sẽ đi thay.';
+}else st='Bật để Stockfish MAX tự đi nước cho phe của bạn (offline & online).';
 $('sfAdmSt').textContent=st;
 }
 function initUI(){
@@ -585,7 +585,7 @@ css.textContent='#sfBox{margin:8px auto;max-width:440px;padding:8px 10px;border-
 '.sflg{width:100%;border-collapse:collapse;margin-top:4px;font-size:12px}.sflg td{padding:2px 4px}.sflg td:first-child,.sflg td:last-child{width:34px;text-align:center;font-weight:800}';
 document.head.appendChild(css);
 BOX=el('div','',
-'<div class="sfh"><span>🐟 Stockfish chấm nước đi</span><label><input type="checkbox" id="sfTog"> Bật</label></div>'+
+'<div class="sfh"><span>🐟 Stockfish Lite chấm nước đi</span><label><input type="checkbox" id="sfTog"> Bật</label></div>'+
 '<div id="sfSt"></div><div id="sfBar"><div id="sfBarW"></div><span id="sfEv"></span></div>'+
 '<div id="sfLast"></div><div id="sfMoves"></div><div id="sfAcc"></div>'+
 '<details id="sfLg" style="display:none"><summary>Thống kê đánh giá (Trắng | Đen)</summary><div id="sfLgBody"></div></details>');
@@ -599,10 +599,9 @@ ui();
 /* khu vực admin */
 var adm=$('cvAdm');
 if(adm){
-var sec=el('div','','<b>🐟 Stockfish</b>'+
-'<label><input type="checkbox" id="sfAuto"> Tự động đánh bằng Stockfish (phe của tôi)</label>'+
-'<div class="axrow">Mức: <select id="sfLvl"><option value="max">Tối đa</option><option value="strong">Mạnh</option><option value="mid">Trung bình</option><option value="weak">Yếu</option></select>'+
-' Nghĩ tối đa: <input type="number" id="sfMt" min="100" max="10000" step="100" value="1000" inputmode="numeric"> ms</div>'+
+var sec=el('div','','<b>🔥 Stockfish MAX</b>'+
+'<label><input type="checkbox" id="sfAuto"> Tự động đánh bằng Stockfish MAX (phe của tôi)</label>'+
+'<div class="axrow">Thời gian nghĩ mỗi nước: <input type="number" id="sfMt" min="100" max="30000" step="100" value="1000" inputmode="numeric"> ms</div>'+
 '<label><input type="checkbox" id="sfHint"> Hiện mũi tên gợi ý nước tốt nhất (chỉ admin thấy)</label>'+
 '<div id="sfAdmSt" style="margin:4px 0 0;font-size:12px;opacity:.8"></div>');
 adm.appendChild(sec);
@@ -612,8 +611,7 @@ if(this.checked&&!isAdm()){this.checked=false;return}
 CFG.auto=this.checked;AUTO.key='';AUTO.cool=0;syncAdm();
 try{window.__cvRedraw&&window.__cvRedraw()}catch(e){}
 });
-$('sfLvl').addEventListener('change',function(){CFG.lvl=this.value;saveCfg();syncAdm()});
-$('sfMt').addEventListener('change',function(){var v=parseInt(this.value,10);CFG.mt=isNaN(v)?1000:Math.max(100,Math.min(10000,v));saveCfg();syncAdm()});
+$('sfMt').addEventListener('change',function(){var v=parseInt(this.value,10);CFG.mt=isNaN(v)?1000:Math.max(100,Math.min(30000,v));saveCfg();syncAdm()});
 $('sfHint').addEventListener('change',function(){CFG.hint=this.checked;saveCfg();try{window.__cvRedraw&&window.__cvRedraw()}catch(e){}});
 syncAdm();
 }

@@ -63,7 +63,7 @@ var yb=document.createElement('button');yb.type='button';yb.className='btn big-b
 yb.innerHTML='Cờ Tướng × Cờ Vua<small>Quân cờ vua đấu quân cờ tướng</small>';tb.appendChild(yb);
 yb.addEventListener('click',function(e){e.stopPropagation();setVar('mx');openPick()})}
 var CFG={diff:'hard',side:'w'},SC={ai:{win:0,lose:0,draw:0},pvp:{w:0,b:0,d:0}};
-try{var o=JSON.parse(localStorage.getItem('skynohope_chess')||'{}');if(o.diff==='easy'||/^sf[1-3]$/.test(o.diff))CFG.diff=o.diff;if(/^[wbr]$/.test(o.side))CFG.side=o.side}catch(e){}
+try{var o=JSON.parse(localStorage.getItem('skynohope_chess')||'{}');if(o.diff==='easy'||/^sf[1-4]$/.test(o.diff))CFG.diff=o.diff;if(/^[wbr]$/.test(o.side))CFG.side=o.side}catch(e){}
 try{var o2=JSON.parse(localStorage.getItem('skynohope_chess_score')||'null');if(o2&&o2.ai&&o2.pvp)SC=o2}catch(e){}
 function saveCfg(){try{localStorage.setItem('skynohope_chess',JSON.stringify(CFG));localStorage.setItem(scKey(),JSON.stringify(SC))}catch(e){}}
 function segs(){
@@ -497,7 +497,7 @@ function sched(){
 G.busy=1;render();
 G.tm=setTimeout(function(){
 G.busy=0;if(M!=='off'||!aiTurn()){render();return}
-if(!MX&&/^sf[1-3]$/.test(G.diff)&&window.__SFBOT){var g0=G,s0=G.s;G.busy=1;render();
+if(!MX&&/^sf[1-4]$/.test(G.diff)&&window.__SFBOT){var g0=G,s0=G.s;G.busy=1;render();
 window.__SFBOT(s0,G.diff,XV).then(function(m){
 if(G!==g0)return;G.busy=0;
 if(G.s!==s0||M!=='off'||G.over||!aiTurn()){render();return}
