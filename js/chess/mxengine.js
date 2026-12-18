@@ -8,7 +8,7 @@ var cl=window.__XQE.cl;
 var D4=[[-1,0],[1,0],[0,-1],[0,1]],DG=[[-1,-1],[-1,1],[1,-1],[1,1]],D8=D4.concat(DG);
 var KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
 var V={T:0,D:200,E:200,H:400,X:900,C:450,S:100,K:0,Q:900,R:500,B:330,N:320,P:100};
-var CAP=8; /* nerf: Xe (cả 2 cờ), Hậu và Tượng cờ vua đi tối đa 8 ô */
+var CAP=8; /* nerf: MỌI quân (Xe, Pháo, Hậu, Tượng...) đi/ăn tối đa 8 ô */
 var COLS=[9,11,13,15],RMIN=8,RMAX=16,DEF={w:9,h:9};
 function dimOk(w,h){return COLS.indexOf(w)>=0&&h===Math.floor(h)&&h>=RMIN&&h<=RMAX}
 function geo(s){
@@ -43,9 +43,9 @@ for(n=1;n<=(rg||(r===hm?2:1));n++){rr=r+pf*n;if(!ok(rr,c)||b[rr*W+c])break;add(r
 for(k=-1;k<=1;k+=2){rr=r+pf;cc=c+k;if(ok(rr,cc)&&b[rr*W+cc])add(rr,cc)}}
 else if(ty==='A'){slide(D4,rg||CAP);horse()}
 else if(ty==='H')horse();
-else if(ty==='C'){ /* Pháo giữ nguyên: không giới hạn tầm */
+else if(ty==='C'){ /* Pháo: đi/ăn tối đa CAP (8) ô */
 for(i=0;i<4;i++){d=D4[i];seen=false;
-for(n=1;n<=(rg||far);n++){rr=r+d[0]*n;cc=c+d[1]*n;if(!ok(rr,cc))break;t=rr*W+cc;
+for(n=1;n<=(rg||CAP);n++){rr=r+d[0]*n;cc=c+d[1]*n;if(!ok(rr,cc))break;t=rr*W+cc;
 if(o.jump){add(rr,cc);continue}
 if(!seen){if(!b[t])add(rr,cc);else seen=true}
 else if(b[t]){add(rr,cc);break}}}}
