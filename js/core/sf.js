@@ -48,7 +48,130 @@ var ep=(s.ep>=0&&s.ep<64)?sqName(s.ep):'-';
 return rows.join('/')+' '+s.t+' '+(cs||'-')+' '+ep+' '+(s.h||0)+' 1';
 }
 function fenKey(s){return toFen(s).split(' ').slice(0,4).join(' ')}
-function validPos(s){
+/*CUSTOMBOARD-v1*/
+/* ================= BÀN CỜ CUSTOM: LUẬT NHẬN THẾ CỜ CỦA STOCKFISH 19 =================
+   Trả về '' nếu Stockfish nhận thế cờ, ngược lại là lý do. Stockfish gặp thế cờ sai sẽ tự thoát
+   (cả engine chết), nên thế cờ sai không bao giờ được gửi đi. */
+function sfWhy(s){
+var nm={w:'Trắng',b:'Đen'},n={w:{K:0,Q:0,R:0,B:0,N:0,P:0},b:{K:0,Q:0,R:0,B:0,N:0,P:0}},i,p,u,c,x,ex,cc;
+if(!s||!s.b||s.b.length!==64)return 'Bàn cờ không đủ 64 ô';
+for(i=0;i<64;i++){p=s.b[i];if(!p)continue;
+if('PNBRQKpnbrqk'.indexOf(p)<0)return 'Có quân lạ ('+p+') mà Stockfish không biết';
+c=p<'a'?'w':'b';u=p.toUpperCase();n[c][u]++;
+if(u==='P'&&(i<8||i>55))return 'Có tốt nằm ở hàng 1 hoặc hàng 8'}
+if(n.w.K!==1||n.b.K!==1)return 'Mỗi bên phải có đúng 1 vua (hiện Trắng '+n.w.K+', Đen '+n.b.K+')';
+for(cc in nm){x=n[cc];ex=Math.max(0,x.Q-1)+Math.max(0,x.R-2)+Math.max(0,x.B-2)+Math.max(0,x.N-2);
+if(x.P>8)return nm[cc]+' có '+x.P+' tốt (tối đa 8)';
+if(x.P+ex>8)return nm[cc]+': '+x.P+' tốt + '+ex+' quân thừa so với bộ gốc (1 hậu, 2 xe, 2 tượng, 2 mã) = '+(x.P+ex)+' > 8. Stockfish coi quân thừa là do tốt phong cấp mà ra, hãy bỏ bớt '+(x.P+ex-8)+' quân'}
+var mv=s.t==='b'?'b':'w',ot=mv==='w'?'b':'w';
+if(E.inCheck(s,ot))return 'Vua '+nm[ot]+' đang bị chiếu (hoặc hai vua đứng sát nhau) mà lại tới lượt '+nm[mv]+' đi';
+try{if(E.pseudo(s).length>250)return 'Quá nhiều nước đi (>250), Stockfish có thể lỗi'}catch(e){}
+return '';
+}
+function validPos(s){return !sfWhy(s)}
+/* engine sập giữa chừng -> tự khởi động lại (tối đa 5 lần liên tiếp), không hỏng cả phiên */
+function sfRevive(){EN.rc=(EN.rc||0)+1;if(EN.rc>5)return;setTimeout(function(){if(EN.st==='error'){EN.st='idle';EN.err='';EN.mode=-1;ui()}},1200)}
+/* tự đánh: MAX trước, lỗi / chưa tải xong thì lùi về Lite */
+function sfBest(s,mt){
+var mx=window.__SFMAX?window.__SFMAX.best(s,mt):Promise.resolve(null);
+return mx.then(function(u){
+if(u)return u;
+return analyze(s,{d:20,mt:mt,skill:20,mpv:1,prio:3,nocache:true}).then(function(r){return (r&&r.best&&!r.fb)?r.best:null},function(){return null});
+},function(){return null});
+}
+
+/* ================= BÀN CỜ CUSTOM: THẾ MẪU · NẠP / LẤY FEN · BÁO STOCKFISH CÓ NHẬN KHÔNG ================= */
+var CB_PRE=[
+['5 Hậu vs 5 Mã (không tốt)','n1nnkn1n/8/8/8/8/8/8/Q1QQKQ1Q w - - 0 1'],
+['5 Hậu + 4 tốt vs 5 Mã + 4 tốt','n1nnkn1n/1pp2pp1/8/8/8/8/1PP2PP1/Q1QQKQ1Q w - - 0 1'],
+['Hậu vs Vua (tập chiếu hết)','4k3/8/8/8/8/8/8/3QK3 w - - 0 1'],
+['Thế cờ chuẩn','rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1']
+];
+var cbHold=0;
+function cbParse(txt){
+txt=String(txt||'').trim().replace(/\s+/g,' ');
+if(!txt)return {err:'Chưa nhập FEN'};
+var f=txt.split(' '),rows=f[0].split('/'),b=[],r,c,ch,n,cnt;
+if(rows.length!==8)return {err:'FEN phải có đúng 8 hàng, cách nhau bằng dấu /'};
+for(r=0;r<8;r++){cnt=0;
+for(c=0;c<rows[r].length;c++){ch=rows[r].charAt(c);
+if(/[1-8]/.test(ch)){for(n=0;n<+ch;n++)b.push('');cnt+=+ch}
+else if('PNBRQKpnbrqk'.indexOf(ch)>=0){b.push(ch);cnt++}
+else return {err:'Ký tự lạ "'+ch+'" ở hàng '+(r+1)+' (chỉ dùng PNBRQK, pnbrqk và số 1-8)'}}
+if(cnt!==8)return {err:'Hàng '+(r+1)+' của FEN không đủ 8 ô'}}
+var t=(f[1]||'w').toLowerCase()==='b'?'b':'w',cs=f[2]||'-',e=f[3],s={b:b,t:t,c:'',ep:-1,h:parseInt(f[4],10)||0},q;
+['K','Q','k','q'].forEach(function(x){if(cs.indexOf(x)>=0)s.c+=x});
+if(!(b[60]==='K'&&b[63]==='R'))s.c=s.c.replace('K','');
+if(!(b[60]==='K'&&b[56]==='R'))s.c=s.c.replace('Q','');
+if(!(b[4]==='k'&&b[7]==='r'))s.c=s.c.replace('k','');
+if(!(b[4]==='k'&&b[0]==='r'))s.c=s.c.replace('q','');
+if(e&&/^[a-h][36]$/.test(e)){q=sqIdx(e);
+if(t==='w'&&e.charAt(1)==='6'&&b[q+8]==='p'&&!b[q]&&!b[q-8])s.ep=q;
+if(t==='b'&&e.charAt(1)==='3'&&b[q-8]==='P'&&!b[q]&&!b[q+8])s.ep=q}
+return {s:s};
+}
+function cbMsg(t,bad){var st=$('cbSt');if(!st)return;st.className=bad?'bad':'ok';st.textContent=t;cbHold=Date.now()+5000}
+function cbLoad(txt){
+var i=I(),o=cbParse(txt),xq=false;
+if(o.err){cbMsg('⚠ '+o.err,1);return}
+try{xq=i.XV()}catch(e){}
+if(xq){cbMsg('⚠ Chỉ dùng được với cờ vua chuẩn (không phải cờ tướng / cờ lai).',1);return}
+if(!i.admSet){cbMsg('⚠ Thiếu hàm nạp thế cờ: hãy áp đủ patch (chessui.js).',1);return}
+var s=o.s,note='',oth=s.t==='w'?'b':'w',tries=0;
+if(E.inCheck(s,oth)&&!E.inCheck(s,s.t)){s.t=oth;note=' Đã tự đổi lượt vì vua '+(oth==='w'?'Trắng':'Đen')+' đang bị chiếu.'}
+(function go(){
+var ok=false;
+try{ok=i.admSet(function(ns){ns.b=s.b.slice();ns.t=s.t;ns.c=s.c;ns.ep=s.ep;ns.h=s.h})}catch(e){}
+if(ok){
+try{window.__SF.reset()}catch(e){}
+var w=sfWhy(s);
+cbMsg((w?'⚠ Đã nạp nhưng Stockfish không nhận: '+w:'✅ Đã nạp. Stockfish nhận thế cờ này.')+note,!!w);
+try{window.__cvRedraw&&window.__cvRedraw()}catch(e){}
+return}
+if(tries++<40)setTimeout(go,60);
+else cbMsg('⚠ Không nạp được: cần đăng nhập admin, đang trong ván và bot không đang nghĩ.',1);
+})();
+}
+function cbSync(){
+var st=$('cbSt');if(!st||Date.now()<cbHold)return;
+var i=I(),V=null,xq=false,fx=$('cbFix'),why,msg,fix=false,o2;
+try{xq=i.XV();V=i.view()}catch(e){}
+if(xq){st.className='';st.textContent='Chỉ dùng được với cờ vua chuẩn.';if(fx)fx.style.display='none';return}
+if(!V||!V.s){st.className='';st.textContent='';if(fx)fx.style.display='none';return}
+why=sfWhy(V.s);
+if(why){
+msg='⚠ Stockfish KHÔNG nhận thế cờ hiện tại: '+why+'. Bot, chấm nước đi và tự đánh sẽ dùng bot nội bộ tới khi sửa xong.';
+o2=V.s.t==='w'?'b':'w';
+if(E.inCheck(V.s,o2)&&!E.inCheck(V.s,V.s.t)&&!sfWhy({b:V.s.b,t:o2,c:V.s.c,ep:-1,h:V.s.h}))fix=true;
+}else if(EN.st==='error')msg='⚠ Thế cờ hợp lệ nhưng engine Stockfish Lite đang lỗi: '+EN.err+((EN.rc||0)<=5?' (đang tự khởi động lại)':'');
+else msg='✅ Stockfish nhận thế cờ này: chấm nước đi, bot và tự đánh đều chạy được.';
+st.className=(why||EN.st==='error')?'bad':'ok';st.textContent=msg;if(fx)fx.style.display=fix?'':'none';
+}
+function cbInit(adm){
+var css=document.createElement('style');
+css.textContent='#cbBox input[type=text]{flex:1 1 200px;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:12px/1.3 ui-monospace,Consolas,monospace}#cbBox select{max-width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13px}#cbSt{margin:6px 0 0;font-size:12px;line-height:1.4}#cbSt.ok{color:#5fb878}#cbSt.bad{color:#e0883a}';
+document.head.appendChild(css);
+var box=el('div','','<b>♟ Bàn cờ custom (Stockfish)</b>'+
+'<div class="axrow"><select id="cbPre">'+CB_PRE.map(function(p,k){return '<option value="'+k+'">'+p[0]+'</option>'}).join('')+'</select></div>'+
+'<div class="axacts"><button type="button" id="cbPreGo">Nạp thế mẫu</button></div>'+
+'<div class="axrow"><input type="text" id="cbFen" placeholder="Dán FEN vào đây rồi bấm Nạp FEN" spellcheck="false" autocomplete="off"></div>'+
+'<div class="axacts"><button type="button" id="cbLoad">Nạp FEN</button><button type="button" id="cbGet">Lấy FEN hiện tại</button><button type="button" id="cbFix" style="display:none">🔧 Đổi lượt cho hợp lệ</button></div>'+
+'<div id="cbSt"></div>');
+box.id='cbBox';adm.appendChild(box);
+['keydown','keyup','keypress'].forEach(function(ev){$('cbFen').addEventListener(ev,function(e){e.stopPropagation()})});
+box.addEventListener('click',function(e){
+var b=e.target.closest&&e.target.closest('button');if(!b)return;
+var V=null,p;
+try{V=I().view()}catch(x){}
+if(b.id==='cbPreGo'){p=CB_PRE[+$('cbPre').value];if(p){$('cbFen').value=p[1];cbLoad(p[1])}}
+else if(b.id==='cbLoad')cbLoad($('cbFen').value);
+else if(b.id==='cbGet'){if(V&&V.s)$('cbFen').value=toFen(V.s)}
+else if(b.id==='cbFix'){if(V&&V.s&&I().admEdit)I().admEdit(function(ns){ns.t=ns.t==='w'?'b':'w'});cbHold=0}
+});
+cbSync();
+}
+
+function validPosLegacy(s){
 if(!s||!s.b||s.b.length!==64)return false;
 var K=0,k=0,i,p;
 for(i=0;i<64;i++){p=s.b[i];if(!p)continue;
@@ -237,13 +360,14 @@ w=new Worker(mode==='hash'?ju+'#'+encodeURIComponent(wurl):ju);
 EN.w=w;
 var seen=0;
 w.onmessage=function(e){if(EN.w!==w)return;var d=e.data,s=typeof d==='string'?d:String((d&&d.data)||d||'');if(seen++<6)console.log('[SF:'+mode+']',s);onLine(s)};
-w.onerror=function(e){if(EN.w!==w)return;if(e&&e.preventDefault)e.preventDefault();if(EN.st==='loading')nextMode(mode+': '+(e&&e.message?e.message:'Worker lỗi'));else eflag(0,'Worker lỗi '+(e&&e.message?e.message:''))};
+w.onerror=function(e){if(EN.w!==w)return;if(e&&e.preventDefault)e.preventDefault();if(EN.st==='loading')nextMode(mode+': '+(e&&e.message?e.message:'Worker lỗi'));else{eflag(0,'Worker lỗi '+(e&&e.message?e.message:''));sfRevive()}};
 EN.hb=setTimeout(function(){if(EN.st==='loading'&&EN.w===w)nextMode(mode+': hết thời gian chờ')},20000);
 esend('uci');
 EN.ri=setInterval(function(){if(EN.st!=='loading'||EN.w!==w||EN.gotUci){clearInterval(EN.ri);return}esend('uci')},2500);
 }
 function onLine(l){
 l=l.trim();if(!l)return;
+if(l.indexOf('CRITICAL ERROR')>=0){console.warn('[SF]',l);EN.why=l.replace(/^.*Reason:\s*/,'');return}
 if(l==='uciok'){if(EN.st!=='loading'||EN.gotUci)return;EN.gotUci=1;esend('setoption name Hash value 16');esend('isready');return}
 if(l==='readyok'){if(EN.st==='loading'){EN.st='ready';clearTimeout(EN.hb);ui()}pump();return}
 var j=EN.cur;if(!j)return;
@@ -258,7 +382,7 @@ else if(t[i]==='pv'){ln.pv=t.slice(i+1);break}
 if(ln.cp!=null||ln.mate!=null)j.lines[mp-1]=ln;
 return;
 }
-if(l.indexOf('bestmove')===0){
+if(l.indexOf('bestmove')===0){EN.rc=0;
 clearTimeout(j.tm);EN.cur=null;
 var bm=l.split(/\s+/)[1];if(bm==='(none)'||bm==='0000')bm=null;
 var lines=j.lines.filter(Boolean);
@@ -447,7 +571,7 @@ var s=V.s;if(!validPos(s))return;
 var key=fenKey(s)+'|'+plyNow();
 if(AUTO.key===key)return;
 AUTO.key=key;AUTO.busy=1;
-(window.__SFMAX?window.__SFMAX.best(s,CFG.mt):Promise.resolve(null)).then(function(mv){
+sfBest(s,CFG.mt).then(function(mv){
 var res=mv?{best:mv}:null;
 AUTO.busy=0;
 if(!res||!res.best){AUTO.cool=Date.now()+2500;AUTO.key='';syncAdm();return}
@@ -605,6 +729,7 @@ var sec=el('div','','<b>🔥 Stockfish MAX</b>'+
 '<label><input type="checkbox" id="sfHint"> Hiện mũi tên gợi ý nước tốt nhất (chỉ admin thấy)</label>'+
 '<div id="sfAdmSt" style="margin:4px 0 0;font-size:12px;opacity:.8"></div>');
 adm.appendChild(sec);
+cbInit(adm);
 ['keydown','keyup','keypress'].forEach(function(ev){$('sfMt').addEventListener(ev,function(e){e.stopPropagation()})});
 $('sfAuto').addEventListener('change',function(){
 if(this.checked&&!isAdm()){this.checked=false;return}
@@ -615,11 +740,11 @@ $('sfMt').addEventListener('change',function(){var v=parseInt(this.value,10);CFG
 $('sfHint').addEventListener('change',function(){CFG.hint=this.checked;saveCfg();try{window.__cvRedraw&&window.__cvRedraw()}catch(e){}});
 syncAdm();
 }
-setInterval(function(){ui();syncAdm()},1000);
+setInterval(function(){ui();syncAdm();cbSync()},1000);
 return true;
 }
 
-window.__SF={cfg:CFG,analyze:analyze,ui:ui,setTexture:function(c,u){if(CLS[c]){TEX_URL[c]=u;delete IMG[c]}},
-_t:{toFen:toFen,fenKey:fenKey,validPos:validPos,uciToMove:uciToMove,moveToUci:moveToUci,san:san,wp:wp,classify:classify,isBook:isBook,sacrifice:sacrifice,badgeUri:badgeUri,CLS:CLS}};
+window.__SF={reset:function(){resetGame(GAME.id)},cfg:CFG,analyze:analyze,ui:ui,setTexture:function(c,u){if(CLS[c]){TEX_URL[c]=u;delete IMG[c]}},
+_t:{sfWhy:sfWhy,toFen:toFen,fenKey:fenKey,validPos:validPos,uciToMove:uciToMove,moveToUci:moveToUci,san:san,wp:wp,classify:classify,isBook:isBook,sacrifice:sacrifice,badgeUri:badgeUri,CLS:CLS}};
 if(typeof document!=='undefined'&&document.getElementById)initUI();
 })();
