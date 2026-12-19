@@ -266,7 +266,7 @@ if(MX&&mxDim(V.s))fit();
 if(sel>=0&&V.mover)tg=LG(V).filter(function(m){return m.f===sel}).map(function(m){return m.t});
 cx.clearRect(0,0,size,size*ROWS/COLS);ghRec(V.s);ghPeek();paintBoard(cx,size,ghMix(V.s),V.last,V.flip,V.mover?sel:-1,tg);try{pmPaint(V)}catch(e){}try{pmTick(V)}catch(e){}try{window.__sfPaint&&window.__sfPaint(cx,V,size)}catch(e){}
 }
-window.__cvRedraw=function(){try{draw()}catch(e){}};window.__SFI={view:function(){return view()},doMove:function(m){return doMove(m)},LG:function(V){return LG(V)},AON:function(){return AON()},XV:function(){return XV},M:function(){return M},R:function(){return R},G:function(){return G},rid:function(){return rid}};
+window.__cvRedraw=function(){try{draw()}catch(e){}};window.__SFI={admEdit:function(fn){return admEdit(fn)},admSet:function(fn){return admSetPos(fn)},view:function(){return view()},doMove:function(m){return doMove(m)},LG:function(V){return LG(V)},AON:function(){return AON()},XV:function(){return XV},M:function(){return M},R:function(){return R},G:function(){return G},rid:function(){return rid}};
 function ghS(){return window.__cvGHS||(window.__cvGHS={h:[],g:{},n:0,k:''})}
 function ghRec(s){var S=ghS(),k=s.b.join(',');if(k===S.k)return;
 if(S.h.length)S.h[S.h.length-1].e=Date.now();
@@ -815,6 +815,16 @@ ns={b:s.b.slice(),t:s.t,c:s.c,ep:-1,h:s.h,d:s.d};fn(ns);
 var p={fen:E.ser(ns)};loc(R,p);sel=-1;render();write(p);return true;
 }
 return false;
+}
+/*CUSTOMBOARD-v1: nạp thế cờ mới = ván mới từ thế đó (xóa lịch sử / undo). Online hoặc xem: dùng đường sửa bàn cờ của admin.*/
+function admSetPos(fn){
+if(!(isAdm()&&(M==='off'||M==='on'||M==='spec')))return false;
+if(M!=='off')return admEdit(fn);
+if(G.busy)return false;
+clearTimeout(G.tm);
+var s=G.s,ns={b:s.b.slice(),t:s.t,c:s.c,ep:-1,h:s.h,d:s.d};fn(ns);
+G.stack=[];G.keys={};G.keys[E.key(ns)]=1;G.s=ns;G.over='';G.win='';G.last=null;
+sel=-1;hidePromo();render();if(aiTurn())sched();return true;
 }
 var admPD={};
 function admBoard(){try{if(M==='off')return G.s.b;if(M==='on'&&R)return E.parse(R.fen).b}catch(e){}return null}

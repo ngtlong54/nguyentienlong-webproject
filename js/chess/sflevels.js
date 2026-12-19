@@ -1,3 +1,4 @@
+/*CUSTOMBOARD-v1*/
 /* tách từ index.html, dòng 11667 */
 (function(){
 'use strict';
@@ -30,7 +31,7 @@ window.__SFBOT=function(s,diff,xq){
   p.then(function(r){
    if(done)return;done=true;clearTimeout(tm);
    var m=null;
-   if(r&&r.best){try{m=api._t.uciToMove(s,r.best)}catch(e){m=null}}
+   if(r&&r.best&&!r.fb){try{m=api._t.uciToMove(s,r.best)}catch(e){m=null}}
    res(m||null);
   },function(){if(done)return;done=true;clearTimeout(tm);res(null)});
  });
@@ -154,7 +155,7 @@ window.__ADMBOT=function(s,xq){
     var p;try{p=api.analyze(s,{d:L.d,mt:L.mt,skill:L.skill,mpv:1,prio:3,nocache:true})}catch(e){clearTimeout(tm);ok(null);return}
     p.then(function(r){
      if(done)return;done=true;clearTimeout(tm);
-     var m=null;if(r&&r.best){try{m=api._t.uciToMove(s,r.best)}catch(e){m=null}}
+     var m=null;if(r&&r.best&&!r.fb){try{m=api._t.uciToMove(s,r.best)}catch(e){m=null}}
      ok(m||null);
     },function(){if(done)return;done=true;clearTimeout(tm);ok(null)});
    });
