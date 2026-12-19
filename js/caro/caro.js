@@ -12,7 +12,7 @@ var cv=$('crCv'),cx=cv.getContext('2d'),size=300,dpr=1;
 var DIRS=[[0,1],[1,0],[1,1],[1,-1]];
 var CX='#ece7da',CO='#c9a54e';
 function W(){return S.n===3?3:5}
-function isAI(){return S.opp==='ai'&&G.turn!==S.side}
+function isAI(){return (S.opp==='ai'&&G.turn!==S.side)||!!(G.auto&&window.__MODAUTO&&window.__MODAUTO.role())}/*MODAUTO-v1*/
 function inb(r,c){return r>=0&&c>=0&&r<S.n&&c<S.n}
 function newGame(){
 clearTimeout(G.tm);
@@ -49,7 +49,7 @@ G.busy=true;status();
 G.tm=setTimeout(function(){
 G.busy=false;
 if(G.over||!isAI()){status();return}
-place(S.n===3?mv3():mvG());
+place(autoPick());
 },380);
 }
 function w3(b){
@@ -212,4 +212,20 @@ btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 btn.onclick=open;
 if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(btn,anchor.nextSibling);
 $('wrap').appendChild($('caroUI'));
+
+/*MODAUTO-v1*/
+function autoPick(){
+var M=window.__MODAUTO,p=(G.auto&&M&&M.role())?M.rnd(M.get().lv):0;
+if(p>0&&Math.random()<p){
+var n=S.n,em=[],i;for(i=0;i<n*n;i++)if(!G.b[i])em.push(i);
+if(n>3&&G.hist.length){var near=em.filter(function(q){var r=(q/n)|0,c=q%n;return G.hist.some(function(h){return Math.abs(((h/n)|0)-r)<=2&&Math.abs(h%n-c)<=2})});if(near.length)em=near}
+if(em.length)return em[Math.floor(Math.random()*em.length)];
+}
+return S.n===3?mv3():mvG();
+}
+try{window.__MODAUTO&&window.__MODAUTO.mount({id:'crAutoBox',
+host:function(){return $('caroUI')},
+show:function(){var u=$('caroUI');return !!u&&u.offsetParent!==null},
+isOn:function(){return !!G.auto},
+toggle:function(on){G.auto=!!on;if(on&&!G.over&&!G.busy&&isAI())sched();else paint()}})}catch(e){}
 })();

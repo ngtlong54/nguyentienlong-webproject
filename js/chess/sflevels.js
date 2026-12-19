@@ -119,4 +119,57 @@ if(cv&&cv.parentNode&&ui&&!$('cvBw')){
  setInterval(upd,300);upd();
  try{window.dispatchEvent(new Event('resize'))}catch(e){}
 }
+
+/* ========== 3) ADMAUTO-v1: TỰ ĐÁNH CHỈ ADMIN · 8 BẬC · LITE / MAX ========== */
+/* skill: Skill Level 0-20 · d: độ sâu · mt: ms nghĩ · mx: [độ sâu, nhiễu] cho bot Cờ lai */
+var AL=[
+ {n:'Bậc 1 · Tập sự',  skill:0, d:1, mt:60,  mx:[1,220]},
+ {n:'Bậc 2 · Dễ',      skill:3, d:2, mt:120, mx:[1,120]},
+ {n:'Bậc 3 · Nhẹ',     skill:6, d:4, mt:250, mx:[2,70]},
+ {n:'Bậc 4 · Vừa',     skill:9, d:7, mt:450, mx:[2,30]},
+ {n:'Bậc 5 · Khá',     skill:12,d:10,mt:800, mx:[3,14]},
+ {n:'Bậc 6 · Khó',     skill:15,d:13,mt:1300,mx:[3,6]},
+ {n:'Bậc 7 · Rất khó', skill:18,d:17,mt:2200,mx:[3,0]},
+ {n:'Bậc 8 · Tối đa',  skill:20,d:22,mt:4000,mx:[4,0]}
+];
+var AKEY='skynohope_adm_auto';
+function admOK(){/*MODAUTO-v1: Admin hoặc Mod*/try{return !!(window.__MODAUTO&&window.__MODAUTO.role())}catch(e){return false}}
+function aGet(){var o={};try{o=JSON.parse(localStorage.getItem(AKEY)||'{}')||{}}catch(e){}
+ var lv=(o.lv|0)||8;if(lv<1)lv=1;if(lv>8)lv=8;
+ return {eng:o.eng==='max'?'max':'lite',lv:lv}}
+function aSet(c){try{localStorage.setItem(AKEY,JSON.stringify({eng:c.eng==='max'?'max':'lite',lv:c.lv|0}))}catch(e){}}
+window.__ADMLV=AL;
+window.__ADMAUTO=window.__MODAUTO||{get:aGet,set:aSet,LV:AL};
+
+/* Promise<move|null> — chỉ cho cờ vua chuẩn và cờ tướng. Cờ lai do chessui gọi E.best(). */
+window.__ADMBOT=function(s,xq){
+ return new Promise(function(res){
+  if(!admOK()){res(null);return}
+  var MA=window.__MODAUTO,C=MA?MA.get():aGet(),L=MA?MA.params(C.lv):AL[C.lv-1];
+  function lite(){
+   return new Promise(function(ok){
+    var api=xq?window.__XF:window.__SF,done=false;
+    if(!api||!api.analyze||!api._t||!api._t.uciToMove){ok(null);return}
+    var tm=setTimeout(function(){if(!done){done=true;ok(null)}},L.mt+35000);
+    var p;try{p=api.analyze(s,{d:L.d,mt:L.mt,skill:L.skill,mpv:1,prio:3,nocache:true})}catch(e){clearTimeout(tm);ok(null);return}
+    p.then(function(r){
+     if(done)return;done=true;clearTimeout(tm);
+     var m=null;if(r&&r.best){try{m=api._t.uciToMove(s,r.best)}catch(e){m=null}}
+     ok(m||null);
+    },function(){if(done)return;done=true;clearTimeout(tm);ok(null)});
+   });
+  }
+  if(!xq&&C.eng==='max'&&window.__SFMAX){
+   window.__SFMAX.best(s,L.mt,{skill:L.skill,d:L.d}).then(function(u){
+    var m=null;try{if(u)m=window.__SF._t.uciToMove(s,u)}catch(e){}
+    if(m)res(m);else lite().then(res);   /* MAX lỗi/chưa tải được -> tự lùi về Lite */
+   });
+   return;
+  }
+  lite().then(res);
+ });
+};
+/* tải sẵn MAX khi admin chọn engine MAX */
+window.__ADMWARM=function(){try{var c=window.__MODAUTO?window.__MODAUTO.get():aGet();if(c.eng==='max'&&window.__SFMAX)window.__SFMAX.load()}catch(e){}};
+
 })();

@@ -57,7 +57,7 @@ function load(){
  return ready;
 }
 /* trả về Promise<chuỗi UCI như "e2e4" | null> */
-function best(s,mt){
+function best(s,mt,o){/*ADMAUTO-v1*/
  var job=chain.then(async function(){
   var T=window.__SF&&window.__SF._t;
   if(!T||!T.validPos(s)||s.b.filter(Boolean).length>32)return null;
@@ -65,7 +65,7 @@ function best(s,mt){
   set('thinking');
   try{
    var mv=await waitFor(function(l){if(l.indexOf('bestmove')===0)return l.split(/\s+/)[1]||''},mt+20000,
-    ['position fen '+T.toFen(s),'go movetime '+mt]);
+    (o&&o.skill!=null?['setoption name Skill Level value '+(o.skill|0)]:[]).concat(['position fen '+T.toFen(s),'go '+(o&&o.d?'depth '+(o.d|0)+' ':'')+'movetime '+mt]));
    set('ready');
    return (mv&&mv!=='(none)'&&mv!=='0000')?mv:null;
   }catch(e){err=e.message;failAt=Date.now();kill();set('error');throw e}

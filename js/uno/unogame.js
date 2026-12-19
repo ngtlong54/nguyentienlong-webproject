@@ -101,6 +101,7 @@ if(S.win>=0||s!==S.t||!S.dw)return 'Không thể bỏ lượt lúc này';
 S.dw='';S.t=adv(S,s);S.lg=s+'|x';S.mc++;return ''}
 function botMove(S,s){
 var pl=playable(S,s);if(!pl.length)return null;
+var rr0=window.__unoRnd&&window.__unoRnd(s,pl);if(rr0)return rr0;/*MODAUTO-v1*/
 var cnt={r:0,y:0,g:0,b:0},i,bc='',bm=0,nextN=S.h[adv(S,s)].length;
 S.h[s].forEach(function(c){if(c.charAt(0)!=='k')cnt[c.charAt(0)]++});
 for(i=0;i<4;i++){var k=COLS.charAt(i);if(cnt[k]>bm){bm=cnt[k];bc=k}}
@@ -1306,8 +1307,19 @@ clearTimeout(G&&G.tm);
 var names=['Bạn'],i;for(i=1;i<=nb;i++)names.push('Bot '+i);
 G={S:NG(nb+1),names:names,tm:0,done:0,gid:Date.now()+Math.random()};M='off';pend=null;UNOF=false;
 closePick();showUI();render();offBot()}
+/*MODAUTO-v1*/
+function uAuto(){return !!(G&&M==='off'&&G.auto&&window.__MODAUTO&&window.__MODAUTO.role())}
+window.__unoRnd=function(s,pl){
+if(s!==0||!uAuto())return null;
+var A=window.__MODAUTO;if(Math.random()>=A.rnd(A.get().lv))return null;
+return {c:pl[Math.floor(Math.random()*pl.length)],col:'rygb'.charAt(Math.floor(Math.random()*4))}};
+try{window.__MODAUTO&&window.__MODAUTO.mount({id:'unAutoBox',
+host:function(){return $('unUI')},
+show:function(){var u=$('unUI');return M==='off'&&!!G&&!!u&&u.classList.contains('on')},
+isOn:function(){return !!(G&&G.auto)},
+toggle:function(on){if(!G)return;G.auto=!!on;if(on)offBot()}})}catch(e){}
 function offBot(){
-if(!G)return;clearTimeout(G.tm);var S=G.S;if(S.win>=0||S.t===0||S.fw>=0)return;
+if(!G)return;clearTimeout(G.tm);var S=G.S;if(S.win>=0||(S.t===0&&!uAuto())||S.fw>=0)return;
 G.tm=setTimeout(function tk(){if(!G||M!=='off')return;if(DEAL&&!DEAL.done){G.tm=setTimeout(tk,300);return}botStep(G.S,G.S.t);offAfter()},500)}
 function offAfter(){
 render();var S=G.S;offUno();

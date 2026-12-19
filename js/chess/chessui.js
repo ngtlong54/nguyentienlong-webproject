@@ -458,14 +458,46 @@ $('cvPmBtn').onclick=function(){sfx('click');PM.on=!PM.on;if(!PM.on)pmCancel();t
 $('cvArBtn').onclick=function(){sfx('click');AR.mode=!AR.mode;AR.pend=-1;AR.drag=false;sel=-1;pmSync();draw()};
 $('cvArCo').onclick=function(){sfx('click');AR.ci=(AR.ci+1)%ARCOL.length;pmSync();draw()};
 $('cvArClr').onclick=function(){sfx('click');AR.list=[];AR.pend=-1;pmCancel();pmSync();draw()};
-/* AUTOBOT-v66: nút bật/tắt bot tự đánh cho Cờ Tướng × Cờ Vua (offline) */
-var abtn=document.createElement('button');abtn.type='button';abtn.id='cvAutoBtn';abtn.style.display='none';
-$('cvTools').appendChild(abtn);
-function autoSync(){if(!abtn)return;var on=!!(MX&&M==='off'&&G);abtn.style.display=on?'':'none';if(!on)return;
-var a=!!G.auto;abtn.textContent='Bot tự đánh: '+(a?'Bật':'Tắt');abtn.classList.toggle('on',a);abtn.setAttribute('aria-pressed',a?'true':'false')}
-abtn.onclick=function(){if(!G||M!=='off'||!MX)return;sfx('click');G.auto=!G.auto;
-if(G.auto){G.autoUsed=true;sel=-1;hidePromo();pmCancel();if(!G.busy&&aiTurn())sched()}
+/* ADMAUTO-v1: bot tự đánh CHỈ ADMIN (cờ vua / cờ tướng / cờ lai · offline) */
+function admOK(){/*MODAUTO-v1: Admin hoặc Mod*/try{return !!(window.__MODAUTO&&window.__MODAUTO.role())}catch(e){return false}}
+var abox=document.createElement('div');abox.id='cvAutoBox';
+abox.style.cssText='display:none;margin-top:8px;padding:8px;border-radius:12px;border:1px solid rgba(128,128,128,.3)';
+var abtn=document.createElement('button');abtn.type='button';abtn.id='cvAutoBtn';
+var arow=document.createElement('div');arow.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;font-weight:700;font-size:13px';
+var aeng=document.createElement('select'),alv=document.createElement('select'),anote=document.createElement('div');
+var SELCSS='padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:800;font-size:13px';
+aeng.style.cssText=alv.style.cssText=SELCSS;aeng.setAttribute('aria-label','Engine tự đánh');alv.setAttribute('aria-label','Bậc Stockfish');
+aeng.innerHTML='<option value="lite">Stockfish Lite</option><option value="max">Stockfish MAX</option>';
+anote.style.cssText='font-size:12px;opacity:.8;margin-top:6px';
+arow.appendChild(aeng);arow.appendChild(alv);abox.appendChild(abtn);abox.appendChild(arow);abox.appendChild(anote);
+$('cvTools').appendChild(abox);
+var aRole='';function aFill(){var M0=window.__MODAUTO,r=M0?M0.role():'';if(r===aRole&&alv.options.length)return;aRole=r;alv.innerHTML='';
+(M0?M0.levels(r):[]).forEach(function(L){var o=document.createElement('option');o.value=L.v;o.textContent=L.n;alv.appendChild(o)})}
+function autoSync(){
+if(!abox)return;
+var adm=admOK();
+if(!adm&&G&&G.auto)G.auto=false;           /* mất quyền admin -> tắt tự đánh */
+var on=!!(adm&&M==='off'&&G);abox.style.display=on?'':'none';if(!on)return;
+aFill();
+var C=window.__ADMAUTO?window.__ADMAUTO.get():{eng:'lite',lv:8};
+var forceLite=!!(MX||XV||aRole!=='admin');                  /* Stockfish MAX chỉ có cho cờ vua chuẩn */
+if(forceLite)C.eng='lite';
+if(aeng.value!==C.eng)aeng.value=C.eng;if(alv.value!==String(C.lv))alv.value=C.lv;
+aeng.disabled=forceLite;
+var mo=aeng.querySelector('option[value="max"]');if(mo)mo.disabled=forceLite;
+anote.textContent=MX?'Cờ lai: Stockfish không hiểu luật cờ lai nên dùng bot nội bộ; 8 bậc = độ sâu + độ nhiễu.'
+:XV?'Cờ tướng: dùng Fairy-Stockfish (không có bản MAX).'
+:(C.eng==='max'?'MAX nặng ~99 MB, tải ở lần đầu. Nếu lỗi sẽ tự dùng Lite.':'Lite: nhẹ, chạy ngay.');
+var a=!!G.auto;abtn.textContent='Bot tự đánh: '+(a?'Bật':'Tắt')+(aRole==='admin'?' (Admin)':' (Mod)');abtn.classList.toggle('on',a);abtn.setAttribute('aria-pressed',a?'true':'false')}
+function aSave(){if(!window.__ADMAUTO)return;var c0={lv:+alv.value||8};if(aRole==='admin'&&!MX&&!XV)c0.eng=aeng.value;window.__ADMAUTO.set(c0);
+try{window.__ADMWARM&&window.__ADMWARM()}catch(e){}}
+aeng.onchange=function(){if(!admOK())return;sfx('click');aSave();autoSync()};
+alv.onchange=function(){if(!admOK())return;sfx('click');aSave();autoSync()};
+abtn.onclick=function(){if(!G||M!=='off'||!admOK())return;sfx('click');G.auto=!G.auto;
+if(G.auto){G.autoUsed=true;sel=-1;hidePromo();pmCancel();try{window.__ADMWARM&&window.__ADMWARM()}catch(e){}if(!G.busy&&aiTurn())sched()}
 render()};
+['keydown','keyup','keypress'].forEach(function(ev){abox.addEventListener(ev,function(e){if(e.key!=='Escape')e.stopPropagation()})});
+setInterval(function(){try{autoSync()}catch(e){}},800);
 
 function showPromo(L,co){
 promo=L;var p=$('cvPromo');p.innerHTML='';
@@ -482,7 +514,7 @@ G={s:newState(mxCfg()),stack:[],opp:opp,diff:CFG.diff,side:side,over:'',win:'',l
 G.keys[E.key(G.s)]=1;M='off';sel=-1;hidePromo();showUI();
 if(aiTurn())sched();
 }
-function aiTurn(){return !G.over&&((MX&&G.auto)||(G.opp==='ai'&&G.s.t!==G.side))}
+function aiTurn(){return !G.over&&((G.auto&&admOK())||(G.opp==='ai'&&G.s.t!==G.side))}
 function offMove(m){
 G.stack.push({s:G.s,last:G.last,keys:JSON.stringify(G.keys)});
 G.s=AA(G.s,m);G.last=[m.f,m.t];var k=E.key(G.s);G.keys[k]=(G.keys[k]||0)+1;
@@ -497,6 +529,18 @@ function sched(){
 G.busy=1;render();
 G.tm=setTimeout(function(){
 G.busy=0;if(M!=='off'||!aiTurn()){render();return}
+/*ADMAUTO-v1*/
+if(G.auto&&admOK()){
+var AC=window.__ADMAUTO?window.__ADMAUTO.get():{lv:3.5},AL=window.__MODAUTO?window.__MODAUTO.params(AC.lv):null;
+if(MX||!window.__ADMBOT||!AL){var m0=E.best(G.s,AL?AL.mx[0]:3,AL?AL.mx[1]:6);
+if(m0){sfx(G.s.b[m0.t]||m0.e?'placeX':'placeO');offMove(m0)}else render();return}
+var g1=G,s1=G.s;G.busy=1;render();
+window.__ADMBOT(s1,XV).then(function(m){
+if(G!==g1)return;G.busy=0;
+if(G.s!==s1||M!=='off'||G.over||!aiTurn()){render();return}
+if(m){window.__sfBotWarn&&window.__sfBotWarn(false)}else{m=E.best(G.s,3,6);window.__sfBotWarn&&window.__sfBotWarn(true)}
+if(m){sfx(G.s.b[m.t]||m.e?'placeX':'placeO');offMove(m)}else render()});
+return}
 if(!MX&&/^sf[1-4]$/.test(G.diff)&&window.__SFBOT){var g0=G,s0=G.s;G.busy=1;render();
 window.__SFBOT(s0,G.diff,XV).then(function(m){
 if(G!==g0)return;G.busy=0;
