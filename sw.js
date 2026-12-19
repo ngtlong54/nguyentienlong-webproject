@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v82-20261219-mod-autobot';
+const VERSION = 'v82-20261219-mod-autobot-customboard';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
