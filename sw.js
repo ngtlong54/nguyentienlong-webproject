@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v80-20261219-mxboard-autobot-tidy-sfmax-range8';
+const VERSION = 'v82-20261219-mod-autobot';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -16,6 +16,7 @@ function coiWrap(res) {
   } catch (err) { return res; }
 }
 const CORE = [
+  './js/core/modauto.js?v=ma1',
   './js/chess/sfmax.js?v=1',
   './js/core/bgs.js?v=34',
   './js/core/uncap.js?v=34',
