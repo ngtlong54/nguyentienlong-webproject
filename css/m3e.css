@@ -1,0 +1,53 @@
+/* Material 3 Expressive layer. Delete this file and js/m3e.js to revert. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{--h:210;--spring:cubic-bezier(.34,1.56,.64,1);--font:'Plus Jakarta Sans',system-ui,sans-serif;
+--s0:hsl(var(--h) 25% 8%);--s1:hsl(var(--h) 23% 14%);--s2:hsl(var(--h) 23% 19%);--on:hsl(var(--h) 30% 93%);--on2:hsl(var(--h) 18% 70%);
+--pri:hsl(var(--h) 80% 76%);--onpri:hsl(var(--h) 70% 12%);--tone:hsl(var(--h) 35% 24%);--glass:hsl(var(--h) 23% 14%/.72);--edge:rgba(255,255,255,.08)}
+:root[data-m3="light"]{--s0:hsl(var(--h) 80% 98%);--s1:hsl(var(--h) 60% 94%);--s2:hsl(var(--h) 50% 89%);--on:hsl(var(--h) 35% 12%);--on2:hsl(var(--h) 18% 36%);
+--pri:hsl(var(--h) 60% 36%);--onpri:#fff;--tone:hsl(var(--h) 75% 86%);--glass:hsl(var(--h) 60% 96%/.74);--edge:rgba(20,40,70,.08)}
+html:root,html:root #ui,html:root #caroUI,html:root #olPick,html:root #olUI,html:root #olSpec,html:root #cvPick,html:root #cvUI{
+--bg:var(--s0)!important;--panel:var(--s1)!important;--soft:var(--s2)!important;--line:var(--edge)!important;--ink:var(--on)!important;--mut:var(--on2)!important;--acc:var(--pri)!important;--acc-ink:var(--onpri)!important;--me:var(--tone)!important}
+body{background-color:var(--s0)}
+body,button,input,select,textarea{font-family:var(--font)!important}
+#ui{color:var(--on)}
+#ui h1,#ui h2,#hub h1{font-weight:800!important;letter-spacing:-.03em!important}
+#ui:has(#menu.on){background:color-mix(in srgb,var(--s0) 78%,transparent)!important}
+/* glass: modals, dropdowns, dock */
+html #ui .panel:not(#menu),#m3dock,#m3pick,.m3glass{background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--edge)!important;box-shadow:0 12px 40px rgba(0,0,0,.24)!important}
+html #ui .panel:not(#menu){border-radius:28px!important}
+.panel.on:not(#menu){animation:m3in .45s var(--spring)}
+@keyframes m3in{from{opacity:0;scale:.9;translate:0 18px}}
+select{border-radius:16px!important;background:var(--s2)!important;color:var(--on)!important;border:1px solid var(--edge)!important}
+input:not([type=range],[type=checkbox],[type=radio],[type=color],[type=file]){border-radius:16px!important}
+/* pill buttons and shape morphing */
+html #ui .btn,html #ui .ibtn,html #ui .mtg,html #hub .hbtn,html #ui #gtype button{border-radius:9999px!important;border:1px solid var(--edge)!important;box-shadow:none!important;transition:scale .35s var(--spring),border-radius .35s var(--spring),background-color .2s!important}
+html #ui .btn:not(.alt){background:var(--pri)!important;color:var(--onpri)!important}
+html #ui .btn.alt,html #ui .ibtn,html #ui .mtg,html #ui #gtype button{background:var(--tone)!important;color:var(--on)!important}
+html #ui #gtype button.sel{background:var(--pri)!important;color:var(--onpri)!important}
+html #ui .btn:active,html #ui .ibtn:active,html #ui .mtg:active,html #hub .hbtn:active,html #hub .htile:active,html #ui #gtype button:active,html #ui .mode:active,#m3dock button:active,#m3pick button:active{scale:.96;border-radius:16px!important}
+:is(button,select,input):focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+/* bento menu */
+html #ui #menu.panel{max-width:440px;padding:76px 16px 104px}
+#hub h1{color:var(--on)!important;-webkit-text-fill-color:var(--on)!important;text-shadow:none!important;text-align:left;font-size:clamp(30px,9vw,42px)!important}
+html #hub .hgrid,html #ui #modeList{gap:12px}
+html #hub .htile,html #ui #modeList .mode,html #ui .opstep[id$="Mode"] .big-btn,html #ui #opOff .big-btn{background:var(--s1)!important;color:var(--on)!important;border:1px solid var(--edge)!important;border-radius:28px!important;box-shadow:none!important;transition:scale .4s var(--spring),translate .4s var(--spring),border-radius .35s var(--spring),background-color .2s!important}
+html #hub .htile{aspect-ratio:auto;min-height:150px;align-items:flex-start!important;justify-content:space-between;text-align:left!important;padding:18px!important;font-weight:700;transform:none!important}
+html #hub .htile:hover{translate:0 -3px;background:var(--s2)!important}
+html #hub .hgrid>.htile:first-child:nth-last-child(odd){grid-column:1/-1;background:var(--tone)!important}
+#hub .htile i{width:64px;height:64px;border-radius:24px;background:var(--pri)!important;color:var(--onpri)!important}
+#hub .htile svg{width:38px;height:38px}
+#hub .hbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+html #hub .hbtn{margin:0;min-height:56px;background:var(--s1)!important;color:var(--on)!important}
+#hub #updNowBtn,#hub .hbar>:last-child:nth-child(odd){grid-column:1/-1}
+/* floating dock and colour picker (menu only) */
+#m3dock{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:408px;margin:auto;display:flex;gap:4px;padding:6px;border-radius:9999px}
+#m3dock button{flex:1;min-height:48px;border:0;border-radius:9999px;background:transparent;color:var(--on);font-weight:700;font-size:13px;cursor:pointer;transition:scale .35s var(--spring),border-radius .35s var(--spring)}
+#m3dock button[aria-current="true"]{background:var(--tone)}
+#m3fab,#m3pick{position:fixed;z-index:61;right:16px}
+#m3fab{top:calc(16px + env(safe-area-inset-top,0px));width:48px;height:48px;border-radius:9999px;border:6px solid var(--s2);background:var(--pri);cursor:pointer}
+#m3pick{top:calc(72px + env(safe-area-inset-top,0px));padding:14px;border-radius:28px;display:grid;grid-template-columns:repeat(3,44px);gap:12px;transform-origin:top right;animation:m3in .45s var(--spring)}
+#m3pick button{height:44px;border-radius:9999px;border:2px solid var(--edge);cursor:pointer;background:hsl(var(--c) 75% 65%);color:var(--on);transition:scale .35s var(--spring),border-radius .35s var(--spring)}
+#m3pick button[aria-pressed="true"]{border:4px solid var(--on);border-radius:16px}
+#m3pick .mode2{grid-column:1/-1;background:var(--tone);font-weight:700}
+#m3dock[hidden],#m3fab[hidden],#m3pick[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v83-freeboard';
+const VERSION = 'v85-vpro';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -16,6 +16,8 @@ function coiWrap(res) {
   } catch (err) { return res; }
 }
 const CORE = [
+  './css/m3e.css?v=1',
+  './js/m3e.js?v=1',
   './js/core/modauto.js?v=ma1',
   './js/chess/sfmax.js?v=1',
   './js/core/bgs.js?v=34',
