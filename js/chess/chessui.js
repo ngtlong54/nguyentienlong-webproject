@@ -266,7 +266,7 @@ if(MX&&mxDim(V.s))fit();
 if(sel>=0&&V.mover)tg=LG(V).filter(function(m){return m.f===sel}).map(function(m){return m.t});
 cx.clearRect(0,0,size,size*ROWS/COLS);ghRec(V.s);ghPeek();paintBoard(cx,size,ghMix(V.s),V.last,V.flip,V.mover?sel:-1,tg);try{pmPaint(V)}catch(e){}try{pmTick(V)}catch(e){}try{window.__sfPaint&&window.__sfPaint(cx,V,size)}catch(e){}
 }
-window.__cvRedraw=function(){try{draw()}catch(e){}};window.__SFI={admEdit:function(fn){return admEdit(fn)},admSet:function(fn){return admSetPos(fn)},view:function(){return view()},doMove:function(m){return doMove(m)},LG:function(V){return LG(V)},AON:function(){return AON()},XV:function(){return XV},M:function(){return M},R:function(){return R},G:function(){return G},rid:function(){return rid}};
+window.__cvRedraw=function(){try{draw()}catch(e){}};window.__SFI={vk:function(){return vk()},freeSet:function(fn){return freeSet(fn)},freeEdit:function(v){freeEdit(v)},admEdit:function(fn){return admEdit(fn)},admSet:function(fn){return admSetPos(fn)},view:function(){return view()},doMove:function(m){return doMove(m)},LG:function(V){return LG(V)},AON:function(){return AON()},XV:function(){return XV},M:function(){return M},R:function(){return R},G:function(){return G},rid:function(){return rid}};
 function ghS(){return window.__cvGHS||(window.__cvGHS={h:[],g:{},n:0,k:''})}
 function ghRec(s){var S=ghS(),k=s.b.join(',');if(k===S.k)return;
 if(S.h.length)S.h[S.h.length-1].e=Date.now();
@@ -514,7 +514,7 @@ G={s:newState(mxCfg()),stack:[],opp:opp,diff:CFG.diff,side:side,over:'',win:'',l
 G.keys[E.key(G.s)]=1;M='off';sel=-1;hidePromo();showUI();
 if(aiTurn())sched();
 }
-function aiTurn(){return !G.over&&((G.auto&&admOK())||(G.opp==='ai'&&G.s.t!==G.side))}
+function aiTurn(){return !G.over&&!G.editing&&((G.auto&&admOK())||(G.opp==='ai'&&G.s.t!==G.side))}
 function offMove(m){
 G.stack.push({s:G.s,last:G.last,keys:JSON.stringify(G.keys)});
 G.s=AA(G.s,m);G.last=[m.f,m.t];var k=E.key(G.s);G.keys[k]=(G.keys[k]||0)+1;
@@ -545,7 +545,7 @@ if(!MX&&/^sf[1-4]$/.test(G.diff)&&window.__SFBOT){var g0=G,s0=G.s;G.busy=1;rende
 window.__SFBOT(s0,G.diff,XV).then(function(m){
 if(G!==g0)return;G.busy=0;
 if(G.s!==s0||M!=='off'||G.over||!aiTurn()){render();return}
-if(m){window.__sfBotWarn&&window.__sfBotWarn(false)}else{m=E.best(G.s,3,6);window.__sfBotWarn&&window.__sfBotWarn(true)}
+if(m){window.__sfBotWarn&&window.__sfBotWarn(false)}else{m=E.best(G.s,G.weak?1:3,G.weak?160:6);window.__sfBotWarn&&window.__sfBotWarn(true)}
 if(m){sfx(G.s.b[m.t]||m.e?'placeX':'placeO');offMove(m)}else render()});
 return}
 var m=E.best(G.s,G.diff!=='easy'?3:1,G.diff!=='easy'?6:160);
@@ -825,6 +825,23 @@ clearTimeout(G.tm);
 var s=G.s,ns={b:s.b.slice(),t:s.t,c:s.c,ep:-1,h:s.h,d:s.d};fn(ns);
 G.stack=[];G.keys={};G.keys[E.key(ns)]=1;G.s=ns;G.over='';G.win='';G.last=null;
 sel=-1;hidePromo();render();if(aiTurn())sched();return true;
+}
+/*FREEBOARD-v1*/
+function freeSet(fn){
+if(M!=='off')return isAdm()&&admEdit(fn);
+if(!G)return false;
+clearTimeout(G.tm);G.busy=0;
+var s=G.s,ns={b:s.b.slice(),t:s.t,c:s.c,ep:-1,h:0,d:s.d};fn(ns);
+G.stack=[];G.keys={};G.keys[E.key(ns)]=1;G.s=ns;G.over='';G.win='';G.last=null;
+G.autoUsed=1; /* thế cờ tự xếp: không tính tỉ số */
+if(!isAdm()){G.weak=1;G.diff='sf1'} /* người thường: bot chỉ Stockfish Lite mức Dễ */
+sel=-1;hidePromo();render();return true;
+}
+function freeEdit(v){
+if(M!=='off'||!G)return;
+clearTimeout(G.tm);G.busy=0;G.editing=v?1:0;sel=-1;pmReset();
+if(!v&&!G.over){var st=E.status(G.s);if(st){G.over=st;G.win=st==='mate'?(G.s.t==='w'?'b':'w'):'d'}}
+render();if(!v&&aiTurn())sched();
 }
 var admPD={};
 function admBoard(){try{if(M==='off')return G.s.b;if(M==='on'&&R)return E.parse(R.fen).b}catch(e){}return null}

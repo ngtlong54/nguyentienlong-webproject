@@ -55,6 +55,7 @@ if(over){add(r,c-1);add(r,c+1)}
 return out;
 }
 function att(b,sq,by){
+if(window.__FREE&&window.__FREE.attacks('xq',b,sq,by))return true;
 var L=gen({b:b},by),i;for(i=0;i<L.length;i++)if(L[i].t===sq)return true;
 var king=by==='w'?'T':'t';
 if((b[sq]||'').toUpperCase()==='T'){for(var d=-1;d<=1;d+=2)for(i=sq+d*W;i>=0&&i<N;i+=d*W)if(b[i]){if(b[i]===king)return true;break}}
@@ -63,7 +64,7 @@ return false;
 function inCheck(s,co){var k=s.b.indexOf(co==='w'?'T':'t');return k>=0&&att(s.b,k,co==='w'?'b':'w')}
 function apply(s,m){var b=s.b.slice(),p=b[m.f],cap=b[m.t];if(p==='P'&&m.t<W)p='Q';else if(p==='p'&&m.t>=N-W)p='q';b[m.t]=p;b[m.f]='';
 return {b:b,t:s.t==='w'?'b':'w',c:'',ep:-1,h:cap?0:(s.h||0)+1}}
-function pseudo(s){return gen(s,s.t)}
+function pseudo(s){var L=gen(s,s.t);if(window.__FREE)window.__FREE.addMoves('xq',s,L);return L}
 function legal(s){return pseudo(s).filter(function(m){return !inCheck(apply(s,m),s.t)})}
 function status(s){
 if(s.b.indexOf(s.t==='w'?'T':'t')<0)return 'mate';

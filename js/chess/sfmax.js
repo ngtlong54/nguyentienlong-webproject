@@ -58,6 +58,11 @@ function load(){
 }
 /* trả về Promise<chuỗi UCI như "e2e4" | null> */
 function best(s,mt,o){/*ADMAUTO-v1*/
+ var F=window.__FREE;
+ if(F&&window.__SF&&(F.active('cv')||!F.sf19ok(s))){
+  return window.__SF.analyze(s,{d:(o&&o.d)||20,mt:mt,skill:(o&&o.skill!=null)?o.skill:20,mpv:1,prio:3,nocache:true})
+   .then(function(r){return (r&&!r.fb&&r.best)||null},function(){return null});
+ }
  var job=chain.then(async function(){
   var T=window.__SF&&window.__SF._t;
   if(!T||!T.validPos(s)||s.b.filter(Boolean).length>32)return null;

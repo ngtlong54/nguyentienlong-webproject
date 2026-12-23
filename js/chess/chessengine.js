@@ -7,6 +7,7 @@ var V={P:100,N:320,B:330,R:500,Q:900,K:0};V.T=0;V.D=120;V.E=150;V.H=300;V.X=500;
 function cl(p){return !p?'':(p<'a'?'w':'b')}
 function ok(r,c){return r>=0&&r<8&&c>=0&&c<8}
 function att(b,sq,by){
+if(window.__FREE&&window.__FREE.attacks('cv',b,sq,by))return true;
 var r=sq>>3,c=sq&7,w=by==='w',i,d,rr,cc,p,pr=r+(w?1:-1);
 for(i=-1;i<=1;i+=2){cc=c+i;if(ok(pr,cc)&&b[pr*8+cc]===(w?'P':'p'))return true}
 for(i=0;i<8;i++){d=DN[i];rr=r+d[0];cc=c+d[1];if(ok(rr,cc)&&b[rr*8+cc]===(w?'N':'n'))return true}
@@ -73,6 +74,7 @@ for(j=0;j<D.length;j++){d=D[j];rr=r+d[0];cc=c+d[1];
 while(ok(rr,cc)){t=rr*8+cc;if(b[t]){if(cl(b[t])===op)out.push({f:sq,t:t});break}out.push({f:sq,t:t});rr+=d[0];cc+=d[1]}}
 }
 }
+if(window.__FREE)window.__FREE.addMoves('cv',s,out);
 return out;
 }
 function apply(s,m){

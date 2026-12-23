@@ -214,15 +214,25 @@ var bi=0,i;for(i=1;i<EN.q.length;i++)if(EN.q[i].prio>EN.q[bi].prio)bi=i;
 var j=EN.q.splice(bi,1)[0];
 EN.cur=j;j.lines=[];
 eopt('MultiPV',j.mpv);eopt('Skill Level',j.skill);
+eopt('UCI_Variant',j.variant||'xiangqi');
 esend('position fen '+j.fen);
 esend('go depth '+j.d+(j.mt?' movetime '+j.mt:''));
 j.tm=setTimeout(function(){esend('stop')},(j.mt||3000)+8000);
+}
+/*FREEBOARD-v1: Fairy-Stockfish chạy hộ thế cờ vua mà Stockfish 19 không nhận */
+function raw(fen,variant,o){
+return new Promise(function(res){
+if(EN.st==='error'){res(null);return}
+EN.q.push({id:++EN.seq,fen:fen,variant:variant,d:o.d||ANALYSIS_DEPTH,mt:o.mt||ANALYSIS_MS,mpv:o.mpv||2,skill:o.skill===undefined?20:o.skill,prio:o.prio||1,ck:'',res:res,lines:[],tm:0});
+if(EN.st==='idle')loadEngine();else pump();
+});
 }
 /* trả về Promise<{lines,best,cp,mate}|null> */
 function analyze(s,o){
 o=o||{};
 return new Promise(function(res){
-if(!validPos(s)){res(null);return}
+var F=window.__FREE;
+if((F&&F.active('xq'))||(!validPos(s)&&!(F&&F.fairyXq(s)))){res(null);return}
 if(EN.st==='error'){res(null);return}
 if(E.legal(s).length===0){res({lines:[],best:null,cp:-10000,mate:null,terminal:true});return}
 var d=o.d||ANALYSIS_DEPTH,mt=o.mt===undefined?ANALYSIS_MS:o.mt,mpv=o.mpv||2,skill=o.skill===undefined?20:o.skill;
@@ -555,7 +565,7 @@ try{if(xqOn()){var V=I().view();if(V&&V.s)tick(V)}}catch(e){}
 return true;
 }
 
-window.__XF={cfg:CFG,analyze:analyze,ui:ui,
+window.__XF={raw:raw,cfg:CFG,analyze:analyze,ui:ui,
 _t:{toFen:toFen,fenKey:fenKey,validPos:validPos,uciToMove:uciToMove,moveToUci:moveToUci,san:san,classify:classify,isBook:isBook,tick:tick,derive:derive,EN:EN,sqName:sqName,sqIdx:sqIdx}};
 if(typeof document!=='undefined'&&document.getElementById){
 if(!initUI()){var tries=0,iv=setInterval(function(){if(initUI()||++tries>20)clearInterval(iv)},500)}

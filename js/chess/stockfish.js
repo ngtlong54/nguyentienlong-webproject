@@ -420,6 +420,7 @@ return {lines:[{cp:cp,mate:null,pv:[u],depth:2}],best:u,cp:cp,mate:null};
 function analyze(s,o){
 o=o||{};
 return new Promise(function(res){
+if(window.__FREE&&window.__FREE.chess(s,o,res,fallbackRes||null))return;
 if(!validPos(s)||EN.st==='error'){var fbk=fallbackRes(s);if(fbk)fbk.fb=1;res(fbk);return}
 var term=E.legal(s).length===0;
 if(term){res({lines:[],best:null,cp:E.inCheck(s,s.t)?-10000:0,mate:null,terminal:true});return}

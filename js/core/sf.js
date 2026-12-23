@@ -406,6 +406,7 @@ j.tm=setTimeout(function(){esend('stop')},(j.mt||3000)+8000);
 function analyze(s,o){
 o=o||{};
 return new Promise(function(res){
+if(window.__FREE&&window.__FREE.chess(s,o,res,function(){return null}))return;
 if(!validPos(s)){res(null);return}
 if(EN.st==='error'){res(null);return}
 var term=E.legal(s).length===0;
