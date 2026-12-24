@@ -12,3 +12,5 @@ Facebook: https://www.facebook.com/ntlong5409/
 Created by NgtLong – with help from Claude and Gemini.
 Built using HTML, Firebase, and Java.
 Includes Stockfish for both Chinese chess (Xiangqi) and standard chess; the game even features a hybrid variant combining the two! =)))
+
+Currently, the game is only available in Vietnamese; no other languages are supported.
