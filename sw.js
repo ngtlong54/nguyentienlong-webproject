@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v92-theme';
+const VERSION = 'v93-icon';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
