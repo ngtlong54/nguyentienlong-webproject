@@ -34,7 +34,7 @@ function saveSet(){try{localStorage.setItem('skyhop_set',JSON.stringify({sens,dk
 let best=0;function loadBest(){best=0;if(window.__side)window.__side();try{best=+localStorage.getItem('skyhop_best_'+dk)||0}catch(e){}}loadBest();
 let st='menu',P,plats,rocks,warns,camY,score,speed,revived,won,inv,spawnT,nextY,last,lastPlat,lives,sp,shT,rk,rkGoal,hits,pid,lastBrk,mons,bul,fx,dir=0,keyL=0,keyR=0,touch=0,clouds=[];
 for(let i=0;i<7;i++)clouds.push({x:Math.random()*W,y:Math.random()*H,s:.5+Math.random()});
-function show(p){$('ui').style.display=p?'flex':'none';onShow(p);['menu','pause','over','win','settings','name','lb','admin','modes','help'].forEach(k=>$(k).classList.toggle('on',k===p))}
+function show(p){$('ui').style.display=p?'flex':'none';onShow(p);['menu','pause','over','win','settings','name','lb','admin','modes','help','themeBox'].forEach(k=>$(k).classList.toggle('on',k===p))}
 const LV=n=>n===Infinity?'∞':n;
 function hud(){const t=(TEST?'🧪TEST  ':'')+'❤ '+LV(lives)+(sp>0?'  ⏫'+Math.ceil(sp/60)+'s':'')+(shT>0?'  🛡'+Math.ceil(shT/60)+'s':'')+(rk>0?'  🚀':'')+(gunT>0?'  🔫'+Math.ceil(gunT/60)+'s':'')+(dvSlowT>0?'  ❄'+Math.ceil(dvSlowT/60)+'s':'')+(hits?'  💥'+hits+'/'+cfg.hitMax:'');const e=$('sp');if(e._t!==t){e._t=t;e.textContent=t}}
 function refresh(){[['sprTxt','springSec'],['shTxt','shieldSec'],['rkTxt','rocketSteps']].forEach(([i,k])=>{const e=$(i);if(e&&cfg)e.textContent=cfg[k]});const _g=$('goalTxt');if(_g&&cfg)_g.textContent=cfg.goal;const _e=$('hitTxt');if(_e&&cfg)_e.textContent=cfg.hitMax;$('sc').textContent=score|0;$('bs').textContent='Kỷ lục: '+best;hud();$('menuBest').textContent='Điểm cao nhất ('+cfg.name+(cfg.dv?' · Sky Deep':cfg.fs?' · Falling sky':' · Sky Jump')+'): '+best+(bestT(dk)?' · '+fmtS(bestT(dk)):'')}
@@ -245,6 +245,7 @@ b.onclick=()=>{if(setFrom==='pause')return;dk=k;cfg=DIFF[k];saveSet();loadBest()
 $('sens').addEventListener('input',e=>{sens=+e.target.value;saveSet();paintSet()});
 function openSet(){setFrom=st==='pause'?'pause':'menu';paintSet();show('settings')}
 function closeSet(){show(setFrom)}
+window.__openTheme=function(){setFrom='menu';if(window.__gfxBuild)window.__gfxBuild();show('themeBox')};
 const FB={db:'https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',key:'AIzaSyA7DnOWgebkuOn19Ps9KLO80CzWqBY14E0',get admin(){return (function(P,k){var s='';for(var i=0;i<P.length;i++)for(var j=0;j<P[i].length;j++)s+=String.fromCharCode(P[i][j]^k);return s})([[58,63,54,50],[53,27,40,48],[34,53],[52,51,52,43],[62,117],[55,52,56,58],[55]],91)}},FBOK=!!FB.db&&!/YOUR/.test(FB.db);
 const SKY=o=>D(Object.assign({fs:true,lives:3,hitMax:5,goal:1000},o));
 DIFF.fs_sd=SKY({name:'Siêu dễ',desc:'Không đá, quái, bom; vô hạn mạng. Chỉ việc nhặt vật phẩm.',obs:false,lives:Infinity,hitMax:10});

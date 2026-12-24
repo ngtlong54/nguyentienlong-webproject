@@ -153,12 +153,18 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <p id="diffDesc"></p>
 <p id="lockNote"></p>
 </div>
-<div class="row"><span>Giao diện</span></div>
-<div class="dgrid" id="uiThemeGrid" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="dbtn" data-ui="light">Sáng</button><button type="button" class="dbtn" data-ui="dark">Tối</button><button type="button" class="dbtn" data-ui="auto">AUTO</button></div>
-<p class="hint" id="uiThemeDesc" style="margin:6px 0 2px"></p>
 <div class="row"><span>Trạng thái Firebase</span></div>
 <div class="dgrid" id="fbShowGrid" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="dbtn" data-fbshow="1">Hiện</button><button type="button" class="dbtn" data-fbshow="0">Ẩn</button></div>
 <p class="hint" style="margin:6px 0 2px">Nút nhỏ ở góc dưới bên trái màn hình.</p>
+<button class="btn" data-a="back">✔ Xong</button>
+</div>
+<div class="panel" id="themeBox">
+<h2>🎨 Theme</h2>
+<div class="row"><span>Giao diện</span></div>
+<div class="dgrid" id="uiThemeGrid" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="dbtn" data-ui="light">Sáng</button><button type="button" class="dbtn" data-ui="dark">Tối</button><button type="button" class="dbtn" data-ui="auto">AUTO</button></div>
+<p class="hint" id="uiThemeDesc" style="margin:6px 0 2px"></p>
+<div class="row"><span>Màu sắc và nền</span></div>
+<div class="dgrid" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="dbtn" onclick="window.__m3pick&&window.__m3pick()">Màu giao diện</button><button type="button" class="dbtn" onclick="window.__bgOpen&&window.__bgOpen()">Chọn nền</button></div>
 <div class="row"><span>⚡ SIÊU MƯỢT</span></div>
 <div class="dgrid" id="ultraGrid" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="dbtn" data-ultra="1">Bật</button><button type="button" class="dbtn" data-ultra="0">Tắt</button></div>
 <p class="hint" id="ultraDesc" style="margin:6px 0 2px"></p>
@@ -178,7 +184,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 </div>
 </div>
 </div>
-<script src="js/core/dprcap.js?v=nb1"></script>
+<script src="js/core/dprcap.js?v=theme1"></script>
 <link rel="stylesheet" href="css/core/core-4.css?v=32">
 <script src="js/menu/iconfix.js?v=32"></script>
 <script src="js/core/script-l3116.js?v=32"></script>
@@ -464,7 +470,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <!--lagfix-css:start--><link rel="stylesheet" href="css/theme/lagfix.css?v=lf1"><!--lagfix-css:end-->
 <link rel="stylesheet" href="css/m3e.css?v=ux1">
 <script src="js/m3e.js?v=2"></script>
-<link rel="stylesheet" href="css/ux.css?v=3">
+<link rel="stylesheet" href="css/ux.css?v=theme1">
 <script src="js/ux.js?v=3"></script>
 </body>
 </html>
