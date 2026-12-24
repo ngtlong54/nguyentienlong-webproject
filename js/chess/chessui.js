@@ -255,7 +255,7 @@ else{x.arc(q[0]+cs/2,q[1]+cs/2,cs*.15,0,6.2832);x.fill()}});
 }
 function fit(){
 var w=$('cvUI').clientWidth||innerWidth;
-size=Math.floor(Math.max(220,Math.min(520,window.__fitW($('cvUI'),w),(innerHeight-(M==='off'?312:382))*COLS/ROWS)));var ht=Math.round(size*ROWS/COLS);
+size=Math.floor(Math.max(220,Math.min(520,window.__fitW($('cvUI'),w),(innerHeight-(M==='off'?312:382))*COLS/ROWS)));if(innerWidth>innerHeight&&innerHeight<=620)size=Math.floor(Math.min(520,innerWidth*.5,(innerHeight-24)*COLS/ROWS));var ht=Math.round(size*ROWS/COLS);
 var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=ht+'px';cv.width=Math.round(size*dpr);cv.height=Math.round(ht*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
 }

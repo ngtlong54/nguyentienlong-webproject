@@ -5,14 +5,15 @@ var K='skAdmFloat',adm=document.getElementById('admin');
 if(!adm)return;
 var S={x:null,y:null,w:null,h:null,max:0,min:0,o:1};
 try{var j=JSON.parse(localStorage.getItem(K)||'{}');for(var k in j)if(k in S)S[k]=j[k]}catch(e){}
+ S.x=S.y=null;
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function vw(){return window.innerWidth}function vh(){return window.innerHeight}
 function clamp(){
  var w=adm.offsetWidth||320,h=adm.offsetHeight||120;
- if(S.x==null)S.x=Math.max(8,vw()-w-8);
- if(S.y==null)S.y=56;
- S.x=Math.min(Math.max(-w+80,S.x),vw()-80);   /* luôn còn một phần thanh tiêu đề trong màn hình */
- S.y=Math.min(Math.max(0,S.y),vh()-40)}
+ if(S.x==null)S.x=(vw()-w)/2;
+ if(S.y==null)S.y=(vh()-h)/2;
+ S.x=Math.max(4,Math.min(S.x,vw()-w-4));   /* toàn bộ khung luôn nằm trong màn hình */
+ S.y=Math.max(4,Math.min(S.y,vh()-h-4))}
 function apply(){
  clamp();var st=adm.style;
  st.setProperty('--fw-x',S.x+'px');st.setProperty('--fw-y',S.y+'px');

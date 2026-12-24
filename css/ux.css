@@ -1,0 +1,89 @@
+/* Lớp bố cục + hiệu ứng. Nạp sau cùng nên thắng các lớp cũ. */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+
+/* ---- mọi hộp: nằm giữa, không tràn, cuộn bên trong khi thiếu chỗ ---- */
+html #ui{box-sizing:border-box;padding:calc(12px + var(--safe-t)) 12px calc(44px + var(--safe-b))!important}
+html #ui>.panel:not(#admin){margin:auto;max-height:100%!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;min-width:0}
+html :is(.olov,#caroUI).on{display:flex!important;flex-direction:column;box-sizing:border-box;overflow:auto;padding-bottom:calc(48px + var(--safe-b))!important}
+html :is(.olov>.olbox,#caroUI>.cr-box){margin:auto!important;width:100%;flex:none}
+html :is(#ui,.olov,#caroUI) :is(button,.btn,.sm){max-width:100%;overflow-wrap:break-word}
+html :is(.olacts,.cr-acts,.cr-seg,.chseg,.cvtools,.tabs){flex-wrap:wrap}
+
+/* nút cờ lê chỉ hiện khi đang chơi, không đè lên hộp thoại */
+html #wrap:has(#ui .panel.on) #wrenchBtn{display:none!important}
+
+/* nhãn trạng thái Firebase chỉ hiện ở menu, không che bàn cờ */
+html:not(:has(#menu.on)) #fbChip,html:not(:has(#menu.on)) #fbPop,html:has(.olov.on) #fbChip,html:has(#caroUI.on) #fbChip{display:none!important}
+
+/* ---- menu chính ---- */
+html #ui #menu.panel{width:100%;max-width:440px;padding:12px 8px!important}
+html #hub h1{text-align:center!important;margin:0 0 12px}
+html #hub .htile{min-height:clamp(96px,16vh,150px);padding:14px!important;gap:8px}
+html #hub .htile span{max-width:100%;overflow-wrap:break-word}
+html #hub .hbar{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px}
+html #hub .hbar>.hbtn{flex:1 1 calc(50% - 5px);min-width:0;width:auto;min-height:50px;padding:8px 10px;line-height:1.2}
+html #hub .hbar>#exitBtn{flex-basis:100%;background:#c62f35!important;color:#fff!important}
+
+/* màn hình ngang và thấp: ô game bên trái, chức năng bên phải */
+@media (orientation:landscape) and (max-height:620px){
+ html #ui #menu.panel{max-width:760px}
+ html #hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-content:center}
+ html #hub h1{grid-column:1/-1;margin:0;font-size:clamp(22px,7vh,34px)!important}
+ html #hub .hbar{margin:0;align-content:center;gap:8px}
+ html #hub .hgrid{align-content:center;gap:8px}
+ html #hub .htile{min-height:clamp(70px,24vh,130px);padding:10px!important}
+ html #hub .htile i{width:clamp(34px,11vh,56px);height:clamp(34px,11vh,56px);border-radius:16px}
+ html #hub .htile svg{width:68%;height:68%}
+ html #hub .hbar>.hbtn{min-height:40px;font-size:13px}
+}
+
+/* ---- bảng chọn màu ---- */
+#m3pick{position:fixed;inset:0;z-index:2147482600;display:flex;padding:16px;overflow:auto;background:rgba(5,10,18,.6)}
+#m3pick[hidden]{display:none}
+#m3box{margin:auto;width:min(280px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;border-radius:26px;
+ background:var(--s1);color:var(--on);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:uxPop .35s var(--spring,ease-out)}
+#m3box b,#m3box #m3ok{grid-column:1/-1}
+#m3box button{height:48px;border-radius:999px;border:3px solid transparent;cursor:pointer;background:hsl(var(--c) 70% 55%)}
+#m3box button[aria-pressed="true"]{border-color:var(--on);border-radius:16px}
+#m3box #m3ok{background:var(--pri);color:var(--onpri);font-weight:800;font-size:15px}
+
+/* ---- hộp xác nhận thoát ---- */
+#exitDlg{border:0;padding:22px 18px 18px;width:min(320px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;
+ border-radius:24px;background:var(--s1,#fff);color:var(--on,#13263a);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+#exitDlg[open]{animation:uxPop .35s var(--spring,ease-out)}
+#exitDlg::backdrop{background:rgba(5,10,18,.6);animation:uxFade .25s}
+#exitDlg h2{margin:0 0 8px;font-size:20px}
+#exitDlg p{margin:0 0 16px;color:var(--on2,#51677c)}
+#exitDlg div{display:flex;gap:10px}
+#exitDlg button{flex:1;min-height:48px;border:0;border-radius:999px;font:800 15px var(--font,system-ui);cursor:pointer;background:var(--tone,#e3eeff);color:var(--on,#13263a)}
+#exitDlg button[value="yes"]{background:#c62f35;color:#fff}
+
+/* ---- hiệu ứng ---- */
+@keyframes uxPop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes uxFade{from{opacity:0}}
+@keyframes uxRise{from{opacity:0;transform:translateY(20px)}}
+@keyframes uxGlow{50%{transform:translateY(-4px)}}
+#hub h1{animation:uxRise .45s ease-out backwards,uxGlow 3.5s ease-in-out .6s infinite}
+#hub .htile,#hub .hbtn{animation:uxRise .45s ease-out backwards}
+#hub .hgrid>:nth-child(2n){animation-delay:.07s}#hub .hgrid>:nth-child(n+3){animation-delay:.12s}#hub .hgrid>:nth-child(n+5){animation-delay:.18s}
+#hub .hbar>:nth-child(n+1){animation-delay:.14s}#hub .hbar>:nth-child(n+3){animation-delay:.2s}#hub .hbar>:nth-child(n+5){animation-delay:.26s}
+#hub .htile i{transition:transform .25s}
+#hub .htile:hover i{transform:rotate(-7deg) scale(1.08)}
+:is(.olov,#caroUI).on{animation:uxFade .25s}
+:is(.olov>.olbox,#caroUI>.cr-box){animation:uxPop .35s ease-out}
+.opstep.on{animation:uxRise .3s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* bảng cài đặt ván: không kéo dãn hết màn hình rộng */
+html :is(#cvUI,#cvPick,#unPick,#olPick,#olUI)>.olbox{max-width:560px}
+/* thẻ độ khó cao theo nội dung, không cắt chữ */
+html #ui #modeList .mode{aspect-ratio:auto!important;height:auto!important;min-height:120px}
+
+/* điện thoại xoay ngang: bàn cờ bên trái, nút bên phải */
+@media (orientation:landscape) and (max-height:620px){
+ html :is(#caroUI,#cvUI).on{padding-top:8px!important;padding-bottom:8px!important}
+ html #cvUI>.olbox:has(#cvBw),html #caroUI>.cr-box:has(#crCv){display:block!important;position:relative;max-width:880px;padding:8px 8px 8px calc(var(--bw,240px) + 18px);min-height:calc(100dvh - 16px);box-sizing:border-box}
+ html #cvUI #cvBw,html #caroUI #crCv{position:absolute;left:8px;top:4px;margin:0;max-width:none}
+}
+/* giữ chỗ cho bảng admin cờ đặt cạnh bàn cờ trên máy tính */
+@media (min-width:900px){html #cvUI>.olbox:has(#cvAdmBar.on){max-width:1000px}}

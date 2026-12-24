@@ -6,13 +6,14 @@ function make(id,key,title){
  adm.classList.add('fwin');
  var S={x:null,y:null,w:null,h:null,max:0,min:0,o:1};
  try{var j=JSON.parse(localStorage.getItem(key)||'{}');for(var k in j)if(k in S)S[k]=j[k]}catch(e){}
+ S.x=S.y=null;
  function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){}}
  function clamp(){
-  var w=adm.offsetWidth||320;
-  if(S.x==null)S.x=Math.max(8,window.innerWidth-w-8);
-  if(S.y==null)S.y=56;
-  S.x=Math.min(Math.max(-w+80,S.x),window.innerWidth-80);
-  S.y=Math.min(Math.max(0,S.y),window.innerHeight-40)}
+  var w=adm.offsetWidth||320,h=adm.offsetHeight||120;
+  if(S.x==null)S.x=(window.innerWidth-w)/2;
+  if(S.y==null)S.y=(window.innerHeight-h)/2;
+  S.x=Math.max(4,Math.min(S.x,window.innerWidth-w-4));
+  S.y=Math.max(4,Math.min(S.y,window.innerHeight-h-4))}
  var bMin,bMax;
  function apply(){
   clamp();var st=adm.style;

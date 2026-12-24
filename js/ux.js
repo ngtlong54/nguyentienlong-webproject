@@ -1,0 +1,23 @@
+/* Nút Thoát + hộp xác nhận */
+(function(){
+var d=document.createElement('dialog');d.id='exitDlg';d.setAttribute('aria-labelledby','exitT');
+d.innerHTML='<form method="dialog"><h2 id="exitT">Thoát game?</h2><p>Bạn có chắc muốn thoát không?</p><div><button value="no" autofocus>Ở lại</button><button value="yes">Thoát</button></div></form>';
+document.body.appendChild(d);
+d.addEventListener('click',function(e){e.stopPropagation();if(e.target===d)d.close('no')});
+/* phím bấm trong hộp thoại không lọt xuống game */
+d.addEventListener('keydown',function(e){e.stopPropagation()});
+d.addEventListener('close',function(){
+ if(d.returnValue!=='yes')return;
+ window.close();   /* chỉ đóng được cửa sổ do script mở / app đã cài */
+ setTimeout(function(){location.replace('bye.html')},250);
+});
+window.__askExit=function(){d.returnValue='no';if(!d.open)d.showModal()};
+})();
+
+/* bề rộng thật của bàn cờ, để bố cục ngang chừa đúng chỗ */
+(function(){
+if(!window.ResizeObserver)return;
+var ro=new ResizeObserver(function(l){l.forEach(function(e){var t=e.target;if(t.offsetWidth)t.parentElement.style.setProperty('--bw',t.offsetWidth+'px')})});
+var seen=new WeakSet();
+setInterval(function(){['cvBw','crCv'].forEach(function(id){var t=document.getElementById(id);if(t&&!seen.has(t)){seen.add(t);ro.observe(t)}})},300);
+})();
