@@ -93,4 +93,4 @@ html #ui #modeList .mode{aspect-ratio:auto!important;height:auto!important;min-h
 #leaveDlg div{display:flex;gap:10px}
 #leaveDlg button{flex:1;min-height:48px;border:0;border-radius:999px;font-weight:800;cursor:pointer}
 #leaveDlg .yes{background:#c62f35;color:#fff}#leaveDlg .yes:disabled{opacity:.45;cursor:wait}
-html body :is(#crBack,#ogBack,#cvA3,#unExit,#pause [data-a=menu]){background:#c62f35!important;color:#fff!important}
+html:root body :is(#crBack,#ogBack,#cvA3,#unExit,#pause [data-a=menu]):not(#_a):not(#_b):not(#_c){background:#c62f35!important;color:#fff!important}

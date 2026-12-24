@@ -194,7 +194,7 @@ save();sync();fit();newGame();
 $('crNew').onclick=newGame;
 $('crUndo').onclick=undo;
 $('crBack').onclick=function(){
-if(G.over||!G.hist.length)return close();
+if(G.over)return close();
 window.__askLeave(function(){if(!G.over){G.over=true;tally((S.opp==='ai'?S.side:G.turn)==='X'?'O':'X')}close()});
 };
 cv.addEventListener('pointerdown',function(e){

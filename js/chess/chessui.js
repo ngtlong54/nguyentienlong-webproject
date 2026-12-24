@@ -1015,7 +1015,8 @@ admSync();try{pmSync()}catch(e){}draw();try{window.__cvBars&&window.__cvBars({M:
 }
 $('cvA1').onclick=function(){sfx('click');hidePromo();sel=-1;mainBtn()};
 $('cvA2').onclick=function(){sfx('click');if(M==='off')undo()};
-$('cvA3').onclick=function(){sfx('click');if(M!=='off')return leave();if(!G||G.over||!G.stack.length)return closeUI();window.__askLeave(closeUI)};
+$('cvA3').onclick=function(){sfx('click');if(M!=='off')return leave();if(!G||G.over)return closeUI();
+window.__askLeave(function(){if(G&&!G.over){G.over='resign';if(!G.autoUsed){if(G.opp==='ai')SC.ai.lose++;else SC.pvp[G.s.t==='w'?'b':'w']++;saveCfg()}}closeUI()})};
 addEventListener('keydown',function(e){
 if(e.code!=='Escape')return;
 if(window.__pskEsc&&window.__pskEsc()){e.stopPropagation();return}
