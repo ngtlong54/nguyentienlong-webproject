@@ -1,6 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
 /* tách từ index.html, dòng 4367 */
 html:root:not([data-theme="x"]){--bg:#0b0f17;--ink:#ece7da;--panel:#121826;--soft:#1a2233;--line:#2b3447;--acc:#c9a54e;--acc-ink:#15110a;--acc2:#7fb69e;--good-ink:#0a1a13;--mut:#97a0b3;--me:#262417;color-scheme:dark}
-html h1,html h2,html .big,html .logo.bgtxt{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif}
+html h1,html h2,html .big,html .logo.bgtxt{font-family:"Playfair Display","Times New Roman",serif}
 html #ui{background:rgba(6,9,15,.72);animation:fadeIn .2s ease both}
 html .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
 html .panel.on{animation:fadeIn .22s ease both}
