@@ -271,8 +271,8 @@ var p={board:new Array(n*n+1).join('.'),status:'play',winner:'',last:-1,start:ns
 for(var k in p)R[k]=p[k];
 render();write(p);
 };
-async function leave(){
-if(R&&R.status==='play'&&!R.left&&!confirm('Thoát phòng? Bạn sẽ bị xử thua ván này.'))return;
+async function leave(ok){
+if(ok!==true&&R&&R.status==='play'&&!R.left)return window.__askLeave(function(){leave(true)});
 var snap=R,id=rid,rl=role;
 hideRoom();
 try{
@@ -289,7 +289,7 @@ await api('PATCH',RP+'/'+id,p);
 $('ogBack').onclick=leave;window.__OL={join:joinRoom,api:api,RP:RP,render:render,hide:hideRoom,write:write,get R(){return R},get role(){return role},get rid(){return rid},wb:function(){return wbusy},enter:enterRoom};
 addEventListener('keydown',function(e){
 if(e.code!=='Escape')return;
-if($('olUI').classList.contains('on')&&!($('olHist')&&$('olHist').classList.contains('on'))){e.stopPropagation();(window.__olLeave||leave)()}
+if($('olUI').classList.contains('on')&&!($('olHist')&&$('olHist').classList.contains('on')))e.stopPropagation();
 else if($('olPick').classList.contains('on')){
 e.stopPropagation();
 if($('opMode').classList.contains('on'))closePick();else step('opMode');

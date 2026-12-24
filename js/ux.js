@@ -29,3 +29,22 @@ var ro=new ResizeObserver(function(l){l.forEach(function(e){var t=e.target;if(t.
 var seen=new WeakSet();
 setInterval(function(){['cvBw','crCv'].forEach(function(id){var t=document.getElementById(id);if(t&&!seen.has(t)){seen.add(t);ro.observe(t)}})},300);
 })();
+
+/* thoát giữa ván: hỏi lại, phải chờ 5 giây mới bấm Thoát được, thoát = thua */
+(function(){
+var d=document.createElement('dialog');d.id='leaveDlg';
+d.innerHTML='<h2>Thoát ván đấu?</h2><p>Bạn có chắc không? Thoát lúc này sẽ bị tính là thua.</p><div><button type="button">Ở lại</button><button type="button" class="yes"></button></div>';
+document.body.appendChild(d);
+var no=d.querySelector('button'),yes=d.querySelector('.yes'),tm,cb;
+function done(ok){clearInterval(tm);var f=cb;cb=null;d.close();if(ok&&f)f()}
+d.addEventListener('click',function(e){e.stopPropagation()});
+d.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')e.preventDefault()});
+d.addEventListener('cancel',function(e){e.preventDefault()});
+no.onclick=function(){done(false)};
+yes.onclick=function(){done(true)};
+window.__askLeave=function(f){
+ if(d.open)return;cb=f;var end=Date.now()+5000;
+ function tick(){var s=Math.ceil((end-Date.now())/1000);yes.disabled=s>0;yes.textContent=s>0?'Thoát ('+s+')':'Thoát';if(s<=0)clearInterval(tm)}
+ d.showModal();tick();tm=setInterval(tick,200);
+};
+})();

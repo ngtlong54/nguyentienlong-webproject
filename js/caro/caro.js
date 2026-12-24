@@ -193,7 +193,10 @@ save();sync();fit();newGame();
 });
 $('crNew').onclick=newGame;
 $('crUndo').onclick=undo;
-$('crBack').onclick=close;
+$('crBack').onclick=function(){
+if(G.over||!G.hist.length)return close();
+window.__askLeave(function(){if(!G.over){G.over=true;tally((S.opp==='ai'?S.side:G.turn)==='X'?'O':'X')}close()});
+};
 cv.addEventListener('pointerdown',function(e){
 if(e.button!==undefined&&e.button!==0)return;
 if(G.over||G.busy||isAI())return;
@@ -203,7 +206,7 @@ if(x<0||y<0||x>=n||y>=n)return;
 place(y*n+x);
 });
 addEventListener('keydown',function(e){
-if(e.code==='Escape'&&$('caroUI').classList.contains('on')){e.stopPropagation();close()}
+if(e.code==='Escape'&&$('caroUI').classList.contains('on'))e.stopPropagation()
 },true);
 addEventListener('resize',function(){if($('caroUI').classList.contains('on')){fit();paint()}});
 var anchor=$('gtDesc'),btn=document.createElement('button');

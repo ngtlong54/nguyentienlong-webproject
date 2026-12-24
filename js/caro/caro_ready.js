@@ -41,10 +41,10 @@ p={gr:!R.gr};
 }
 loc(R,p);O.render();O.write(p);
 };
-window.__olLeave=async function(){
+window.__olLeave=async function(ok){
 var O=window.__OL;if(!O)return;
 var R=O.R,role=O.role,id=O.rid,api=O.api,RP=O.RP;
-if(R&&R.status==='play'&&!R.left&&!confirm('Thoát phòng? Bạn sẽ bị xử thua ván này.'))return;
+if(ok!==true&&R&&R.status==='play'&&!R.left)return window.__askLeave(function(){window.__olLeave(true)});
 var snap=R;O.hide();
 if(!snap)return;
 try{

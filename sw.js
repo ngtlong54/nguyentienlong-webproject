@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v86-ux';
+const VERSION = 'v88-proplus';
 const CACHE = 'sky-nohope-' + VERSION;
 
 

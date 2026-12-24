@@ -643,9 +643,9 @@ p={fen:emptyFen(),status:'play',winner:'',last:'',wh:wh,rid:(R.rid||1)+1,gr:fals
 else p={gr:!R.gr};
 loc(R,p);render();write(p);
 }
-async function leave(){
+async function leave(ok){
 if(M==='spec'){closeUI();openPick('cvOn');return}
-if(R&&R.status==='play'&&!R.left&&!confirm('Rời phòng? Bạn sẽ bị xử thua ván này.'))return;
+if(ok!==true&&R&&R.status==='play'&&!R.left)return window.__askLeave(function(){leave(true)});
 var snap=R,id=rid,rl=role;closeUI();if(!snap)return;
 try{
 if(snap.status==='wait'||snap.left)await api('DELETE',RP+'/'+id);
@@ -1015,11 +1015,11 @@ admSync();try{pmSync()}catch(e){}draw();try{window.__cvBars&&window.__cvBars({M:
 }
 $('cvA1').onclick=function(){sfx('click');hidePromo();sel=-1;mainBtn()};
 $('cvA2').onclick=function(){sfx('click');if(M==='off')undo()};
-$('cvA3').onclick=function(){sfx('click');if(M==='off')closeUI();else leave()};
+$('cvA3').onclick=function(){sfx('click');if(M!=='off')return leave();if(!G||G.over||!G.stack.length)return closeUI();window.__askLeave(closeUI)};
 addEventListener('keydown',function(e){
 if(e.code!=='Escape')return;
 if(window.__pskEsc&&window.__pskEsc()){e.stopPropagation();return}
-if($('cvUI').classList.contains('on')){e.stopPropagation();if(promo){hidePromo();draw()}else if(M==='off')closeUI();else leave()}
+if($('cvUI').classList.contains('on')){e.stopPropagation();if(promo){hidePromo();draw()}}
 else if($('cvPick').classList.contains('on')){e.stopPropagation();if($('cvMode').classList.contains('on'))closePick();else step('cvMode')}
 },true);
 addEventListener('resize',function(){if($('cvUI').classList.contains('on')){fit();draw()}});

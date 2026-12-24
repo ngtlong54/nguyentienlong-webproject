@@ -229,7 +229,7 @@ const t=e.target.closest&&e.target.closest('[data-a]'),a=t&&t.dataset.a;if(!a)re
 if(a==='play')start();else if(a==='pick')pickPlay();else if(a==='help')openP('help');
 else if(a==='resume')resume();
 else if(a==='revive')revive();else if(a==='settings')openSet();else if(a==='back')closeSet();
-else if(a==='menu'&&TEST){endTest()}else if(a==='menu'){st='menu';reset();$('pauseBtn').style.visibility='hidden';refresh();show('menu')}
+else if(a==='menu'&&TEST){endTest()}else if(a==='menu'){const go=()=>{st='menu';reset();$('pauseBtn').style.visibility='hidden';refresh();show('menu')};st==='play'||st==='pause'?window.__askLeave(go):go()}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 let setFrom='menu';

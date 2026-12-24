@@ -1299,7 +1299,9 @@ $('unUno').onclick=function(){};
 $('unPass').onclick=function(){act('pass')};
 $('unColX').onclick=function(){pend=null;render()};
 $('unNew').onclick=function(){sfx('click');if(M==='off')offStart(CFG.nb);else if(M==='on')startGame(true)};
-$('unExit').onclick=function(){sfx('click');if(M==='off')closeGame();else leaveRoom()};
+$('unExit').onclick=function(){sfx('click');
+if(M==='off'){if(!G||G.done)return closeGame();window.__askLeave(function(){if(G&&!G.done){G.done=1;SC.lose++;saveCfg()}closeGame()})}
+else if(R&&R.status==='play'&&mySeat>=0)window.__askLeave(leaveRoom);else leaveRoom()};
 
 /* ---------- offline ---------- */
 function offStart(nb){
@@ -1453,7 +1455,7 @@ mb.innerHTML='UNO<small>Đánh hết bài trên tay để thắng</small>';tb.ap
 mb.addEventListener('click',function(e){e.stopPropagation();openPick()})}
 addEventListener('keydown',function(e){
 if(e.code!=='Escape')return;
-if($('unUI').classList.contains('on')){e.stopPropagation();if(pend){pend=null;render()}else if(M==='off')closeGame();else leaveRoom()}
+if($('unUI').classList.contains('on')){e.stopPropagation();if(pend){pend=null;render()}}
 else if($('unPick').classList.contains('on')){e.stopPropagation();if($('unMode').classList.contains('on'))closePick();else step('unMode')}
 },true);
 })();

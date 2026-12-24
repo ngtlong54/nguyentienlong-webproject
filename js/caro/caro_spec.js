@@ -219,7 +219,7 @@ if(show){if(size<=0)fit();draw(R)}
 }
 $('spBack').onclick=function(){closeSpec(true)};window.__SPEC={watch:startSpec,get id(){return S.id},get R(){return S.R},get on(){return $('olSpec').classList.contains('on')},open:function(id){var o=OL();if(!o)return;o.api('GET',o.RP+'/'+id).then(function(r){if(r)openSpec(id,r)}).catch(function(){})},close:closeSpec};
 addEventListener('keydown',function(e){
-if(e.code==='Escape'&&$('olSpec').classList.contains('on')){e.stopPropagation();closeSpec(true)}
+if(e.code==='Escape'&&$('olSpec').classList.contains('on'))e.stopPropagation()
 },true);
 addEventListener('resize',function(){if($('olSpec').classList.contains('on')){fit();specRender()}});
 })();
