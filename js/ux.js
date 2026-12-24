@@ -11,7 +11,15 @@ d.addEventListener('close',function(){
  window.close();   /* chỉ đóng được cửa sổ do script mở / app đã cài */
  setTimeout(function(){location.replace('bye.html')},250);
 });
-window.__askExit=function(){d.returnValue='no';if(!d.open)d.showModal()};
+/* hộp xác nhận hiện 3 giây, không chọn gì thì ở lại */
+var tm=null,stay=d.querySelector('button[value="no"]');
+d.addEventListener('close',function(){clearInterval(tm)});
+window.__askExit=function(){
+ if(d.open)return;
+ var end=Date.now()+3000;d.returnValue='no';d.showModal();
+ function tick(){var s=Math.ceil((end-Date.now())/1000);if(s<=0){d.close('no');return}stay.textContent='Ở lại ('+s+')'}
+ clearInterval(tm);tick();tm=setInterval(tick,200);
+};
 })();
 
 /* bề rộng thật của bàn cờ, để bố cục ngang chừa đúng chỗ */
