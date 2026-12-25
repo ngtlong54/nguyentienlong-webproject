@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v93-icon';
+const VERSION = 'v94-rust';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -69,7 +69,8 @@ const CORE = [
   './js/core/script-l3145.js?v=34',
   './js/core/script-l3150.js?v=34',
   './css/core/core-5.css?v=34',
-  './js/caro/caro.js?v=ux1',
+  './js/caro/caro.js?v=rust1',
+  './wasm/caro.wasm?v=rust1',
   './css/core/core-6.css?v=34',
   './js/caro/caro_tabs.js?v=34',
   './css/core/core-7.css?v=34',
