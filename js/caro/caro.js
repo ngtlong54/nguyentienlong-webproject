@@ -94,7 +94,15 @@ else if(open)tot+=2;
 }
 return tot;
 }
+/* AI Rust/WASM (rust/caro.rs); chưa tải được thì dùng bản JS bên dưới */
+var RS=null;
+try{fetch(new URL('../../wasm/caro.wasm?v=rust1',document.currentScript.src)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return WebAssembly.instantiate(a,{})}).then(function(w){RS=w.instance.exports}).catch(function(){})}catch(e){}
+function mvRust(){
+new Uint8Array(RS.memory.buffer,RS.board_ptr(),225).set(Array.from({length:225},function(_,i){return G.b[i]==='X'?1:G.b[i]==='O'?2:0}));
+return RS.best_move(S.n,G.turn==='X'?1:2,S.diff==='hard'?1:0,(Math.random()*4294967296)>>>0);
+}
 function mvG(){
+if(RS){var m=mvRust();if(m>=0)return m}
 var n=S.n,me=G.turn,op=me==='X'?'O':'X';
 if(!G.hist.length)return 7*n+7;
 var seen={},cand=[];
