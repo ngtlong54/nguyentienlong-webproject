@@ -394,3 +394,54 @@ pub extern "C" fn best_move(white: i32, castling: u32, ep: i32, halfmove: i32, d
     }
     chosen
 }
+
+// Rules API for the UI: legal moves and game status (standard pieces only).
+static mut MOVES: [u32; 256] = [0; 256];
+#[no_mangle]
+pub extern "C" fn moves_ptr() -> *const u32 {
+    core::ptr::addr_of!(MOVES) as *const u32
+}
+
+fn read_pos(white: i32, castling: u32, ep: i32, halfmove: i32) -> Option<Pos> {
+    let b = unsafe { core::ptr::read(core::ptr::addr_of!(BOARD)) };
+    if b.iter().any(|&p| p != 0 && !b"PNBRQK".contains(&p.to_ascii_uppercase())) {
+        return None;
+    }
+    Some(Pos { b, white: white != 0, c: castling as u8, ep, h: halfmove })
+}
+
+/// Writes the legal move codes to MOVES and returns their count, or -2 for other pieces.
+#[no_mangle]
+pub extern "C" fn legal_moves(white: i32, castling: u32, ep: i32, halfmove: i32) -> i32 {
+    let Some(s) = read_pos(white, castling, ep, halfmove) else { return -2 };
+    let mut l = List::new();
+    legal(&s, &mut l);
+    unsafe { core::ptr::write(core::ptr::addr_of_mut!(MOVES), l.m) };
+    l.n as i32
+}
+
+fn insufficient(b: &[u8; 64]) -> bool {
+    let mut rest = b.iter().filter(|&&p| p != 0 && p != b'K' && p != b'k');
+    match (rest.next(), rest.next()) {
+        (None, _) => true,
+        (Some(p), None) => matches!(p.to_ascii_uppercase(), b'B' | b'N'),
+        _ => false,
+    }
+}
+
+/// 0 playing, 1 mate, 2 stalemate, 3 fifty moves, 4 insufficient material, -2 other pieces.
+#[no_mangle]
+pub extern "C" fn status(white: i32, castling: u32, ep: i32, halfmove: i32) -> i32 {
+    let Some(s) = read_pos(white, castling, ep, halfmove) else { return -2 };
+    let mut l = List::new();
+    legal(&s, &mut l);
+    if l.n == 0 {
+        if in_check(&s.b, s.white) { 1 } else { 2 }
+    } else if s.h >= 100 {
+        3
+    } else if insufficient(&s.b) {
+        4
+    } else {
+        0
+    }
+}

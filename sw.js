@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v100-hello';
+const VERSION = 'v101-rustrules';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -106,7 +106,7 @@ const CORE = [
   './css/theme/uirefreshcss.css?v=34',
   './js/online/roomadmin.js?v=34',
   './js/uno/unogame.js?v=lag1',
-  './wasm/chess.wasm?v=1',
+  './wasm/chess.wasm?v=2',
   './wasm/mixed.wasm?v=1',
   './wasm/uno.wasm?v=1',
   './js/online/spectimejs.js?v=34',
