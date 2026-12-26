@@ -30,8 +30,8 @@
       ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
       "gbg": {
         "$k": {
-          ".validate": "$k.matches(/^(jump|sky|deep|caro|chess|xq|uno|lib_[a-z0-9]+)$/) && newData.isString() && newData.val().length <= 240000",
-          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $k.matches(/^lib_[a-z0-9]+$/) && root.child('config/modOff').val() != true && root.child('config/modPerm/bg').val() != false"
+          ".validate": "$k.matches(/^(jump|sky|deep|caro|chess|xq|uno|(lib|bgm)_[a-z0-9]+)$/) && newData.isString() && newData.val().length <= 240000",
+          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $k.matches(/^(lib|bgm)_[a-z0-9]+$/) && root.child('config/modOff').val() != true && root.child('config/modPerm/bg').val() != false"
         }
       },
       "modes": {
