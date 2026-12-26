@@ -132,5 +132,18 @@ var L=order(s,legal(s)),bm=null,bv=-1e12;
 for(var i=0;i<L.length;i++){var v=-neg(apply(s,L[i]),depth-1,-1e9,1e9)+(noise?Math.random()*noise:0);if(v>bv){bv=v;bm=L[i]}}
 return bm;
 }
-window.__CVE={xq:xq,cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:best,pseudo:pseudo};
+/* RUST-CV: tìm nước đi bằng WebAssembly (rust/chess.rs); chưa tải được hoặc đang bật luật phá cách thì dùng JS */
+var RS=null;
+try{fetch(new URL('../../wasm/chess.wasm?v=1',document.currentScript.src)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return WebAssembly.instantiate(a,{})}).then(function(w){RS=w.instance.exports}).catch(function(){})}catch(e){}
+function put(b){new Uint8Array(RS.memory.buffer,RS.board_ptr(),b.length).set(b.map(function(p){return p?p.charCodeAt(0):0}))}
+function seed(){return (Math.random()*4294967296)>>>0}
+function bestFast(s,depth,noise){
+if(RS&&!(window.__FREE&&window.__FREE.active&&window.__FREE.active('cv'))){
+put(s.b);var c=s.c||'',bits=(c.indexOf('K')>=0?1:0)|(c.indexOf('Q')>=0?2:0)|(c.indexOf('k')>=0?4:0)|(c.indexOf('q')>=0?8:0);
+var v=RS.best_move(s.t==='w'?1:0,bits,s.ep>=0?s.ep:-1,s.h||0,depth,+noise||0,seed());
+if(v===-1)return null;
+if(v>=0){var m={f:v&255,t:(v>>8)&255},p=(v>>16)&15,k=(v>>22)&3;if(p)m.pr='qrbn'[p-1];if(v&(1<<20))m.d=1;if(v&(1<<21))m.e=1;if(k)m.k=k;return m}
+}
+return best(s,depth,noise)}
+window.__CVE={xq:xq,cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:bestFast,bestJS:best,pseudo:pseudo};
 })();

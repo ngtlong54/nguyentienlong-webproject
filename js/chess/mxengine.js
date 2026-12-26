@@ -144,7 +144,21 @@ return a}
 function best(s,depth,noise){var L=order(s,legal(s)),bm=null,bv=-1e12;
 for(var i=0;i<L.length;i++){var v=-neg(apply(s,L[i]),depth-1,-1e9,1e9)+(noise?Math.random()*noise:0);if(v>bv){bv=v;bm=L[i]}}
 return bm}
-window.__MXE={cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:best,pseudo:pseudo,
+/* RUST-MX: tìm nước đi bằng WebAssembly (rust/mixed.rs); chưa tải được thì dùng JS */
+var RS=null;
+try{fetch(new URL('../../wasm/mixed.wasm?v=1',document.currentScript.src)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return WebAssembly.instantiate(a,{})}).then(function(w){RS=w.instance.exports}).catch(function(){})}catch(e){}
+function put(b){new Uint8Array(RS.memory.buffer,RS.board_ptr(),b.length).set(b.map(function(p){return p?p.charCodeAt(0):0}))}
+function seed(){return (Math.random()*4294967296)>>>0}
+function bestFast(s,depth,noise){
+var g=geo(s);
+if(RS&&g.N<=240){
+put(s.b);var c=s.c||'';
+var v=RS.best_move(g.W,g.H,g.sq?1:0,s.t==='w'?1:0,(c.indexOf('K')>=0?1:0)|(c.indexOf('Q')>=0?2:0),s.h||0,depth,+noise||0,seed());
+if(v===-1)return null;
+if(v>=0){var m={f:v&255,t:(v>>8)&255},p=(v>>16)&15;if(p)m.pr='qrbn'[p-1];return m}
+}
+return best(s,depth,noise)}
+window.__MXE={cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:bestFast,bestJS:best,pseudo:pseudo,
 dimOk:dimOk,COLS:COLS,RMIN:RMIN,RMAX:RMAX,DEF:DEF};
 /* luật admin */
 window.__MXA={
