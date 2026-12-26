@@ -17,19 +17,20 @@ var ANALYSIS_DEPTH=12,ANALYSIS_MS=1500;
 var LEVELS={max:{d:18,skill:20},strong:{d:14,skill:16},mid:{d:8,skill:9},weak:{d:4,skill:2}};
 
 var CLS={
-brilliant:{vn:'Tuyệt diệu',sym:'!!',col:'#26c2a3'},
-great:{vn:'Rất hay',sym:'!',col:'#749bbf'},
-best:{vn:'Tốt nhất',sym:'★',col:'#81b64c'},
-excellent:{vn:'Xuất sắc',sym:'',col:'#81b64c'},
-good:{vn:'Tốt',sym:'',col:'#95b776'},
-book:{vn:'Lý thuyết',sym:'',col:'#a88865'},
-inaccuracy:{vn:'Thiếu chính xác',sym:'?!',col:'#f7c631'},
-mistake:{vn:'Sai lầm',sym:'?',col:'#ffa459'},
-miss:{vn:'Bỏ lỡ',sym:'',col:'#ff7769'},
-blunder:{vn:'Sai lầm nghiêm trọng',sym:'??',col:'#fa412d'}
+brilliant:{vn:'Tuyệt diệu',sym:'!!',col:'#0891a8'},
+great:{vn:'Rất hay',sym:'!',col:'#3567d6'},
+best:{vn:'Tốt nhất',sym:'★',col:'#178a50'},
+excellent:{vn:'Xuất sắc',sym:'',col:'#55a63a'},
+good:{vn:'Tốt',sym:'',col:'#73907c'},
+book:{vn:'Lý thuyết',sym:'',col:'#8c6a50'},
+tricky:{vn:'Lắt léo',sym:'!?',col:'#8648cf'},
+inaccuracy:{vn:'Thiếu chính xác',sym:'?!',col:'#c99400'},
+mistake:{vn:'Sai lầm',sym:'?',col:'#dd6b14'},
+miss:{vn:'Bỏ lỡ',sym:'',col:'#bd4677'},
+blunder:{vn:'Sai lầm nghiêm trọng',sym:'??',col:'#c22b2b'}
 };
-var ORDER=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'];
-var CODE={brilliant:'B',great:'G',best:'S',excellent:'X',good:'O',book:'K',inaccuracy:'I',mistake:'M',miss:'Z',blunder:'D'},DECODE={};
+var ORDER=['brilliant','great','best','excellent','good','book','tricky','inaccuracy','mistake','miss','blunder'];
+var CODE={brilliant:'B',great:'G',best:'S',excellent:'X',good:'O',book:'K',tricky:'T',inaccuracy:'I',mistake:'M',miss:'Z',blunder:'D'},DECODE={};
 ORDER.forEach(function(k){DECODE[CODE[k]]=k});
 
 /* ================= TIỆN ÍCH CỜ ================= */
@@ -279,6 +280,7 @@ var gap=(wp(cpOf(A0.lines[0]))-wp(cpOf(A0.lines[1])))/100;
 if(gap>=0.10&&wa>=35&&wb<=90)cls='great';
 }
 if((cls==='best'||cls==='great'||cls==='excellent')&&loss<=0.02&&wb<95&&wa>=40&&sacrifice(before,m,A1))cls='brilliant';
+if((cls==='good'||cls==='inaccuracy')&&wa>=35&&sacrifice(before,m,A1))cls='tricky';
 var bookHit=isBook(after);
 if(bookHit&&loss<0.10)cls='book';
 var acc=bookHit?100:Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,wb-wa))-3.1669));
@@ -426,20 +428,21 @@ if(EN.st==='idle')loadEngine();else pump();
 
 /* ================= TEXTURE HUY HIỆU (kiểu chess.com) ================= */
 var GL={
-brilliant:'<text x="16" y="21.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="15" fill="#fff">!!</text>',
-great:'<text x="16" y="23" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="20" fill="#fff">!</text>',
-best:'<polygon points="16,6.8 18.6,12.9 25.2,13.4 20.2,17.7 21.8,24.1 16,20.7 10.2,24.1 11.8,17.7 6.8,13.4 13.4,12.9" fill="#fff"/>',
-excellent:'<path d="M9 15h3.4v8H9z" fill="#fff"/><path d="M14 23v-8l3-6c1.4-.3 2.5.9 2.2 2.2l-.8 3.3h4.4c1.1 0 1.9 1 1.6 2l-1.4 5.6c-.2.6-.8 1-1.4 1z" fill="#fff"/>',
-good:'<path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
-book:'<path d="M8 10.5c2.6-.9 5.4-.7 8 1v10.5c-2.6-1.7-5.4-1.9-8-1zM24 10.5c-2.6-.9-5.4-.7-8 1v10.5c2.6-1.7 5.4-1.9 8-1z" fill="#fff"/>',
-inaccuracy:'<text x="16" y="21.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="15" fill="#fff">?!</text>',
-mistake:'<text x="16" y="23" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="20" fill="#fff">?</text>',
-miss:'<path d="M10.8 10.8l10.4 10.4M21.2 10.8L10.8 21.2" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
-blunder:'<text x="16" y="21.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="15" fill="#fff">??</text>'
+brilliant:'<text x="16" y="21.4" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="15" fill="#fff">!!</text>',
+great:'<text x="16" y="22.8" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="19" fill="#fff">!</text>',
+best:'<circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="3" fill="#fff"/>',
+excellent:'<path d="M9.5 16L16 10l6.5 6M9.5 23L16 17l6.5 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+good:'<path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+book:'<path d="M11 8.5h10v15l-5-4-5 4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+tricky:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">!?</text>',
+inaccuracy:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">?!</text>',
+mistake:'<text x="16" y="22.8" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="19" fill="#fff">?</text>',
+miss:'<circle cx="16" cy="16" r="7.5" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M9.5 22.5l13-13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+blunder:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">??</text>'
 };
 function badgeUri(c){
 if(TEX_URL[c])return TEX_URL[c];
-var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64"><circle cx="16" cy="17.2" r="14" fill="rgba(0,0,0,.3)"/><circle cx="16" cy="16" r="14" fill="'+CLS[c].col+'" stroke="#fff" stroke-width="1.5"/>'+GL[c]+'</svg>';
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64"><rect x="2" y="3.2" width="28" height="28" rx="9" fill="rgba(0,0,0,.32)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="'+CLS[c].col+'" stroke="#fff" stroke-width="1.5"/>'+GL[c]+'</svg>';
 return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 var IMG={};
@@ -664,7 +667,7 @@ if(LOG.length){
 var row=null;
 if(!__mK)LOG.forEach(function(e2){
 if(e2.color==='w'||!row){row=el('div','sfrow');row.appendChild(el('span','sfn',Math.ceil(e2.ply/2)+(e2.color==='b'?'…':'.')));ml.appendChild(row)}
-row.appendChild(el('span','sfm',icon(e2.cls,15)+'<span>'+e2.san+'</span>'));
+row.appendChild(el('span','sfm',icon(e2.cls,15)+'<span style="color:'+CLS[e2.cls].col+'">'+e2.san+'</span>'));
 });
 ml.style.display='';
 if(!__mK)ml.scrollTop=(__mN||__mF)?ml.scrollHeight:__mT;
@@ -673,7 +676,7 @@ $('sfAcc').textContent='🎯 CAPS2 — Trắng: '+(aw==null?'–':aw.toFixed(1)+
 $('sfAcc').style.display='';
 var cnt={w:{},b:{}};LOG.forEach(function(e3){cnt[e3.color][e3.cls]=(cnt[e3.color][e3.cls]||0)+1});
 var lg='<table class="sflg">';
-ORDER.forEach(function(c){var a=cnt.w[c]||0,b=cnt.b[c]||0;if(!a&&!b)return;lg+='<tr><td>'+a+'</td><td>'+icon(c,16)+' '+CLS[c].vn+'</td><td>'+b+'</td></tr>'});
+ORDER.forEach(function(c){var a=cnt.w[c]||0,b=cnt.b[c]||0,n='<td style="width:34px;text-align:center;font-weight:800">';lg+='<tr'+(a||b?'':' style="opacity:.35"')+'><td style="width:auto;text-align:left;font-weight:600">'+CLS[c].vn+'</td>'+n+a+'</td><td style="width:28px;text-align:center">'+icon(c,18)+'</td>'+n+b+'</td></tr>'});
 lg+='</table>';$('sfLgBody').innerHTML=lg;$('sfLg').style.display='';
 }else{ml.style.display='none';$('sfAcc').style.display='none';$('sfLg').style.display='none'}
 }
