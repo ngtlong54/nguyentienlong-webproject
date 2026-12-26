@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v94-rust';
+const VERSION = 'v95-mod';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -46,7 +46,7 @@ const CORE = [
   './covuatuong/',
   './js/chess/mxengine.js?v=66',
   './js/chess/cvtidy.js?v=1',
-  './js/chess/chessui.js?v=ux1',
+  './js/chess/chessui.js?v=mod1',
   './uno/',
   /*SPLIT:files*/
   './css/core/core.css?v=34',
@@ -92,7 +92,7 @@ const CORE = [
   './js/chess/chessengine.js?v=34',
   './js/chess/chessadminengine.js?v=34',
   './js/xiangqi/xqengine.js?v=34',
-  './js/chess/chessui.js?v=ux1',
+  './js/chess/chessui.js?v=mod1',
   './css/chess/chesscomcss.css?v=34',
   './js/levi/levimode.js?v=34',
   './css/menu/avbarcss.css?v=34',

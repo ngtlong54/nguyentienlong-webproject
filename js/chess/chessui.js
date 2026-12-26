@@ -834,7 +834,7 @@ clearTimeout(G.tm);G.busy=0;
 var s=G.s,ns={b:s.b.slice(),t:s.t,c:s.c,ep:-1,h:0,d:s.d};fn(ns);
 G.stack=[];G.keys={};G.keys[E.key(ns)]=1;G.s=ns;G.over='';G.win='';G.last=null;
 G.autoUsed=1; /* thế cờ tự xếp: không tính tỉ số */
-if(!isAdm()){G.weak=1;G.diff='sf1'} /* người thường: bot chỉ Stockfish Lite mức Dễ */
+if(!isAdm()&&!(window.__isMod&&window.__isMod()&&G.opp==='ai')){G.weak=1;G.diff='sf1'} /*MODBOARD-v1*/ /* người thường: bot chỉ Stockfish Lite mức Dễ */
 sel=-1;hidePromo();render();return true;
 }
 function freeEdit(v){

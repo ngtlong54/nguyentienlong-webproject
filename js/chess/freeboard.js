@@ -5,6 +5,9 @@ if(window.__FREE)return;
 var $=function(id){return document.getElementById(id)};
 function SFI(){return window.__SFI}
 function isAdm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
+/* MODBOARD-v1: Mod có công cụ xếp bàn như admin, chỉ trong ván offline đấu với bot */
+function modBot(){try{return !!(window.__isMod&&window.__isMod())&&mode()==='off'&&SFI().G().opp==='ai'}catch(e){return false}}
+function canRules(){return isAdm()||modBot()}
 function mode(){try{return SFI().M()}catch(e){return ''}}
 function kind(){try{return SFI().vk()}catch(e){return 'cv'}}
 
@@ -15,7 +18,7 @@ cv:[['K','Vua: đi tới 2 ô'],['Q','Hậu: đi thêm như Mã'],['R','Xe: xuy�
 xq:[['T','Tướng: ra khỏi cung, đi cả chéo'],['D','Sĩ: ra khỏi cung'],['E','Tượng: qua sông, không bị cản mắt'],['H','Mã: không bị cản chân'],['X','Xe: xuyên qua quân'],['C','Pháo: ăn không cần ngòi, xuyên quân'],['S','Chốt: đi ngang và lùi mọi lúc']]
 };
 function active(k){
-if(mode()!=='off'||kind()!==k)return false;
+if(mode()!=='off'||kind()!==k||!canRules())return false;
 return RL[k].some(function(r){return RULES[r[0]]});
 }
 var ORT=[[-1,0],[1,0],[0,-1],[0,1]],DIA=[[-1,-1],[-1,1],[1,-1],[1,1]],ALL=ORT.concat(DIA);
@@ -166,7 +169,7 @@ mark();
 function mark(){var bs=$('fbPal').querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-p')===(tool||''))}
 function rulesUI(){
 var box=$('fbRules');
-if(!isAdm()||mode()!=='off'){box.innerHTML='';return}
+if(!canRules()||mode()!=='off'){box.innerHTML='';return}
 var L=RL[kind()]||[];
 box.innerHTML='<b>Phá luật (cả hai bên, ván offline)</b>'+L.map(function(r){return '<label><input type="checkbox" data-r="'+r[0]+'"'+(RULES[r[0]]?' checked':'')+'> '+r[1]+'</label>'}).join('')+
 '<div class="fbrow"><button type="button" class="fbx" data-a="allon">Phá tất cả</button><button type="button" class="fbx" data-a="alloff">Trả về đúng luật</button></div>';
@@ -246,15 +249,15 @@ else if(a==='load'){var o=fromFen(k,$('fbFen').value);if(o.err){$('fbSt').textCo
 change(function(ns){ns.b=o.b.slice();ns.t=o.t;ns.c=''})}
 else if(a==='allon'||a==='alloff'){(RL[k]||[]).forEach(function(r){RULES[r[0]]=a==='allon'});rulesUI();redraw();status()}
 });
-bar.addEventListener('change',function(e){var r=e.target.getAttribute&&e.target.getAttribute('data-r');if(r&&isAdm()){RULES[r]=e.target.checked;redraw();status()}});
+bar.addEventListener('change',function(e){var r=e.target.getAttribute&&e.target.getAttribute('data-r');if(r&&canRules()){RULES[r]=e.target.checked;redraw();status()}});
 document.addEventListener('pointerdown',onDown,true);
 document.addEventListener('pointermove',moveGhost,true);
 document.addEventListener('pointerup',onUp,true);
 document.addEventListener('pointercancel',endDrag,true);
 ['mousedown','contextmenu'].forEach(function(ev){document.addEventListener(ev,swallow,true)});
 setInterval(function(){
-var ok=available(),key=ok?mode()+kind()+isAdm():'';
-if(!isAdm())Object.keys(RULES).forEach(function(r){delete RULES[r]});
+var ok=available(),key=ok?mode()+kind()+isAdm()+modBot():'';
+if(!canRules())Object.keys(RULES).forEach(function(r){delete RULES[r]});
 if(key!==shown){shown=key;if(editing)setEditing(false)}
 /* ván mới / thoát bàn: thoát chế độ xếp */
 if(editing&&mode()==='off'){try{if(!SFI().G().editing)setEditing(false)}catch(e){}}
