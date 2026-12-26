@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v98-modpanel';
+const VERSION = 'v99-botui';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -46,7 +46,7 @@ const CORE = [
   './covuatuong/',
   './js/chess/mxengine.js?v=66',
   './js/chess/cvtidy.js?v=1',
-  './js/chess/chessui.js?v=mod1',
+  './js/chess/chessui.js?v=mp2',
   './uno/',
   /*SPLIT:files*/
   './css/core/core.css?v=34',
@@ -61,7 +61,7 @@ const CORE = [
   './js/theme/gfxcore.js?v=34',
   './css/theme/skultracss.css?v=34',
   './js/theme/skultracore.js?v=34',
-  './js/core/dprcap.js?v=mp1',
+  './js/core/dprcap.js?v=mp2',
   './css/core/core-4.css?v=34',
   './js/menu/iconfix.js?v=34',
   './js/core/script-l3116.js?v=34',
@@ -93,9 +93,9 @@ const CORE = [
   './js/chess/chessadminengine.js?v=34',
   './js/xiangqi/xqengine.js?v=rust1',
   './wasm/xiangqi.wasm?v=1',
-  './js/chess/chessui.js?v=mod1',
+  './js/chess/chessui.js?v=mp2',
   './css/chess/chesscomcss.css?v=34',
-  './js/levi/levimode.js?v=34',
+  './js/levi/levimode.js?v=mp2',
   './css/menu/avbarcss.css?v=34',
   './js/menu/avbarjs.js?v=34',
   './js/menu/nameavatarjs.js?v=34',
@@ -137,7 +137,7 @@ const CORE = [
   './js/chess/stockfish.js?v=61',
   './js/xiangqi/xqstockfish.js?v=65',
   './css/chess/sflevelscss.css?v=34',
-  './js/chess/sflevels.js?v=34',
+  './js/chess/sflevels.js?v=mp2',
   './css/admin/admuxcss.css?v=34',
   './js/admin/admuxjs.js?v=mp1',
   './css/menu/fbchipcss.css?v=34',
