@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v95-mod';
+const VERSION = 'v96-xq';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -91,7 +91,8 @@ const CORE = [
   './css/chess/chesscss.css?v=34',
   './js/chess/chessengine.js?v=34',
   './js/chess/chessadminengine.js?v=34',
-  './js/xiangqi/xqengine.js?v=34',
+  './js/xiangqi/xqengine.js?v=rust1',
+  './wasm/xiangqi.wasm?v=1',
   './js/chess/chessui.js?v=mod1',
   './css/chess/chesscomcss.css?v=34',
   './js/levi/levimode.js?v=34',

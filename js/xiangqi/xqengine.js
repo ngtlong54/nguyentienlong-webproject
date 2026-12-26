@@ -102,7 +102,18 @@ function best(s,depth,noise){
 var L=order(s,legal(s)),bm=null,bv=-1e12;
 for(var i=0;i<L.length;i++){var v=-neg(apply(s,L[i]),depth-1,-1e9,1e9)+(noise?Math.random()*noise:0);if(v>bv){bv=v;bm=L[i]}}
 return bm}
-window.__XQE={cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:best,pseudo:pseudo};
+/* RUST-XQ: tìm nước đi bằng WebAssembly (rust/xiangqi.rs). Chưa tải được, hoặc đang bật luật phá cách, thì dùng bản JS ở trên. */
+var RS=null;
+try{fetch(new URL('../../wasm/xiangqi.wasm?v=1',document.currentScript.src)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return WebAssembly.instantiate(a,{})}).then(function(w){RS=w.instance.exports}).catch(function(){})}catch(e){}
+function bestFast(s,depth,noise){
+if(RS&&!(window.__FREE&&window.__FREE.active&&window.__FREE.active('xq'))){
+new Uint8Array(RS.memory.buffer,RS.board_ptr(),N).set(s.b.map(function(p){return p?p.charCodeAt(0):0}));
+var v=RS.best_move(s.t==='w'?1:0,depth,+noise||0,(Math.random()*4294967296)>>>0);
+if(v===-1)return null;
+if(v>=0)return {f:v>>8,t:v&255};
+}
+return best(s,depth,noise)}
+window.__XQE={cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:bestFast,bestJS:best,pseudo:pseudo};
 window.__XQA={gen:gen,
 moves:function(s,co,cfg){var L=gen(s,co,cfg);
 if(!cfg.chk)L=L.filter(function(m){return !inCheck(apply({b:s.b,t:co,h:s.h},m),co)});return L},
