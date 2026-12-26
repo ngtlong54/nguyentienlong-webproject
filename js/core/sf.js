@@ -617,7 +617,7 @@ if(im.complete&&im.naturalWidth)x.drawImage(im,px-rad,py-rad,rad*2,rad*2);
 var BOX=null;
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
 function icon(c,sz){return '<img class="sfic" alt="" width="'+(sz||18)+'" height="'+(sz||18)+'" src="'+badgeUri(c)+'" title="'+CLS[c].vn+'">'}
-function accOf(col){var a=LOG.filter(function(x){return x.color===col});if(!a.length)return null;var t=0;a.forEach(function(x){t+=x.acc});return t/a.length}
+function accOf(col){if(window.__CAPS2)return window.__CAPS2(LOG,col);var a=LOG.filter(function(x){return x.color===col});if(!a.length)return null;var t=0;a.forEach(function(x){t+=x.acc});return t/a.length}
 function engStatus(){
 if(EN.st==='loading')return '⏳ Đang tải engine…';
 if(EN.st==='error')return '⚠ Không tải được Stockfish ('+EN.err+'). Đặt 2 file '+JS_FILE+' + '+WASM_FILE+' cùng thư mục với index.html.';
@@ -669,7 +669,7 @@ row.appendChild(el('span','sfm',icon(e2.cls,15)+'<span>'+e2.san+'</span>'));
 ml.style.display='';
 if(!__mK)ml.scrollTop=(__mN||__mF)?ml.scrollHeight:__mT;
 var aw=accOf('w'),ab=accOf('b');
-$('sfAcc').textContent='🎯 Độ chính xác — Trắng: '+(aw==null?'–':aw.toFixed(1)+'%')+' · Đen: '+(ab==null?'–':ab.toFixed(1)+'%');
+$('sfAcc').textContent='🎯 CAPS2 — Trắng: '+(aw==null?'–':aw.toFixed(1)+'%')+' · Đen: '+(ab==null?'–':ab.toFixed(1)+'%');
 $('sfAcc').style.display='';
 var cnt={w:{},b:{}};LOG.forEach(function(e3){cnt[e3.color][e3.cls]=(cnt[e3.color][e3.cls]||0)+1});
 var lg='<table class="sflg">';

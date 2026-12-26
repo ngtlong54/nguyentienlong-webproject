@@ -443,7 +443,7 @@ if(prevPaint)return prevPaint(x,V,size);
 var BOX=null;
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
 function icon(c,sz){return '<img class="xfic" alt="" width="'+(sz||18)+'" height="'+(sz||18)+'" src="'+badgeUri(c)+'" title="'+CLS[c].vn+'">'}
-function accOf(col){var a=LOG.filter(function(x){return x.color===col});if(!a.length)return null;var t=0;a.forEach(function(x){t+=x.acc});return t/a.length}
+function accOf(col){if(window.__CAPS2)return window.__CAPS2(LOG,col);var a=LOG.filter(function(x){return x.color===col});if(!a.length)return null;var t=0;a.forEach(function(x){t+=x.acc});return t/a.length}
 function engStatus(){
 if(EN.st==='loading')return '⏳ Đang tải Fairy-Stockfish…';
 if(EN.st==='error')return '⚠ Không chạy được Fairy-Stockfish ('+EN.err+'). Cần 3 file '+JS_FILE+', '+WASM_FILE+', '+WORKER_FILE+' cùng thư mục với index.html.';
@@ -495,7 +495,7 @@ row.appendChild(el('span','xfm',icon(e2.cls,15)+'<span>'+e2.san+'</span>'));
 ml.style.display='';
 if(!__mK)ml.scrollTop=(__mN||__mF)?ml.scrollHeight:__mT;
 var aw=accOf('w'),ab=accOf('b');
-$('xfAcc').textContent='🎯 Độ chính xác — Đỏ: '+(aw==null?'–':aw.toFixed(1)+'%')+' · Đen: '+(ab==null?'–':ab.toFixed(1)+'%');
+$('xfAcc').textContent='🎯 CAPS2 — Đỏ: '+(aw==null?'–':aw.toFixed(1)+'%')+' · Đen: '+(ab==null?'–':ab.toFixed(1)+'%');
 $('xfAcc').style.display='';
 var cnt={w:{},b:{}};LOG.forEach(function(e3){cnt[e3.color][e3.cls]=(cnt[e3.color][e3.cls]||0)+1});
 var lg='<table class="xflg">';
