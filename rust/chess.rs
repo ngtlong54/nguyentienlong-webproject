@@ -11,6 +11,86 @@ pub extern "C" fn board_ptr() -> *mut u8 {
     core::ptr::addr_of_mut!(BOARD) as *mut u8
 }
 
+// Admin "break the rules" mask: bit0 K, 1 Q, 2 R, 3 B, 4 N, 5 P (order of RL.cv in freeboard.js).
+static mut RULES: u32 = 0;
+#[no_mangle]
+pub extern "C" fn set_rules(mask: u32) {
+    unsafe { core::ptr::write(core::ptr::addr_of_mut!(RULES), mask) }
+}
+fn rules() -> u32 {
+    unsafe { core::ptr::read(core::ptr::addr_of!(RULES)) }
+}
+
+// Extra target squares of the piece on sq (port of extra() in freeboard.js).
+fn extra(b: &[u8; 64], sq: i32, visit: &mut dyn FnMut(i32)) {
+    let p = b[sq as usize];
+    let w = p.is_ascii_uppercase();
+    let u = p.to_ascii_uppercase();
+    let Some(bit) = b"KQRBNP".iter().position(|&x| x == u) else { return };
+    if rules() & (1 << bit) == 0 {
+        return;
+    }
+    let (r, c) = (sq / 8, sq % 8);
+    let mut add = |y: i32, x: i32| {
+        if !ok(y, x) {
+            return false;
+        }
+        if !own(at(b, y, x), w) {
+            visit(y * 8 + x);
+        }
+        true
+    };
+    let all = DR.iter().chain(DB.iter());
+    match u {
+        b'K' => {
+            for &(dy, dx) in all {
+                for i in 1..=2 {
+                    let (y, x) = (r + dy * i, c + dx * i);
+                    if !add(y, x) || at(b, y, x) != 0 {
+                        break;
+                    }
+                }
+            }
+        }
+        b'R' | b'B' => {
+            for (dy, dx) in if u == b'R' { DR } else { DB } {
+                for i in 1..12 {
+                    if !add(r + dy * i, c + dx * i) {
+                        break;
+                    }
+                }
+            }
+        }
+        b'Q' => {
+            for (dy, dx) in DN {
+                add(r + dy, c + dx);
+            }
+        }
+        b'N' => {
+            for (dy, dx) in [(-3, -1), (-3, 1), (-1, -3), (-1, 3), (1, -3), (1, 3), (3, -1), (3, 1)] {
+                add(r + dy, c + dx);
+            }
+        }
+        _ => {
+            for &(dy, dx) in all {
+                add(r + dy, c + dx);
+            }
+        }
+    }
+}
+
+fn extra_attack(b: &[u8; 64], sq: i32, by_white: bool) -> bool {
+    let mut hit = false;
+    if rules() != 0 {
+        for f in 0..64 {
+            if own(b[f as usize], by_white) {
+                extra(b, f, &mut |t| hit |= t == sq);
+            }
+        }
+    }
+    hit
+}
+
 const DN: [(i32, i32); 8] = [(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)];
 const DK: [(i32, i32); 8] = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)];
 const DR: [(i32, i32); 4] = [(-1, 0), (1, 0), (0, -1), (0, 1)];
@@ -28,16 +108,16 @@ struct Pos {
 // code: from | to<<8 | promo<<16 (1..4 = qrbn) | double 1<<20 | en passant 1<<21 | castle<<22
 #[derive(Clone, Copy)]
 struct List {
-    m: [u32; 256],
-    o: [i32; 256],
+    m: [u32; 512],
+    o: [i32; 512],
     n: usize,
 }
 impl List {
     fn new() -> List {
-        List { m: [0; 256], o: [0; 256], n: 0 }
+        List { m: [0; 512], o: [0; 512], n: 0 }
     }
     fn push(&mut self, f: i32, t: i32, extra: u32) {
-        if self.n < 256 {
+        if self.n < 512 {
             self.m[self.n] = f as u32 | (t as u32) << 8 | extra;
             self.n += 1;
         }
@@ -77,6 +157,9 @@ fn value(p: u8) -> i32 {
 }
 
 fn attacked(b: &[u8; 64], sq: i32, by_white: bool) -> bool {
+    if extra_attack(b, sq, by_white) {
+        return true;
+    }
     let (r, c) = (sq / 8, sq % 8);
     let pr = r + if by_white { 1 } else { -1 };
     let is = |rr: i32, cc: i32, p: u8| ok(rr, cc) && at(b, rr, cc) == piece(p, by_white);
@@ -195,6 +278,35 @@ fn pseudo(s: &Pos, out: &mut List) {
                 }
             }
         }
+    }
+    if rules() != 0 {
+        add_extra(s, out);
+    }
+}
+
+fn add_extra(s: &Pos, out: &mut List) {
+    let mut seen = [0u64; 64];
+    for &m in &out.m[..out.n] {
+        seen[from(m)] |= 1 << to(m);
+    }
+    for f in 0..64i32 {
+        let p = s.b[f as usize];
+        if !own(p, s.white) {
+            continue;
+        }
+        extra(&s.b, f, &mut |t| {
+            if seen[f as usize] & (1 << t) != 0 {
+                return;
+            }
+            seen[f as usize] |= 1 << t;
+            if (p == b'P' && t < 8) || (p == b'p' && t >= 56) {
+                for k in 1..=4u32 {
+                    out.push(f, t, k << 16);
+                }
+            } else {
+                out.push(f, t, 0);
+            }
+        });
     }
 }
 
@@ -396,7 +508,7 @@ pub extern "C" fn best_move(white: i32, castling: u32, ep: i32, halfmove: i32, d
 }
 
 // Rules API for the UI: legal moves and game status (standard pieces only).
-static mut MOVES: [u32; 256] = [0; 256];
+static mut MOVES: [u32; 512] = [0; 512];
 #[no_mangle]
 pub extern "C" fn moves_ptr() -> *const u32 {
     core::ptr::addr_of!(MOVES) as *const u32

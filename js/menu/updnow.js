@@ -3,8 +3,8 @@
 (function(){
 try{
 var KEY='skynohope_updinfo',busy=0;
-var RE=/Phiên bản\s+v?(\d+(?:[.\/]\d+)+)(?:\s*-\s*(?:ver\.?\s*(\d+)|v(PRO)|(RUST)))?/i;
-function parse(t){var m=RE.exec((t||'').replace(/<!--[\s\S]*?-->/g,''));if(!m)return null;var a=m[1].split(/[.\/]/).map(Number);a.push(m[4]?1000:m[3]?999:m[2]?+m[2]:0);return {a:a,s:m[1]+(m[4]?'-RUST':m[3]?' - vPRO':m[2]?'-ver.'+m[2]:'')}}
+var RE=/Phiên bản\s+v?(\d+(?:[.\/]\d+)+)(?:\s*-\s*(?:ver\.?\s*(\d+)|v(PRO)|(RUST\+?)))?/i;
+function parse(t){var m=RE.exec((t||'').replace(/<!--[\s\S]*?-->/g,''));if(!m)return null;var a=m[1].split(/[.\/]/).map(Number);a.push(m[4]?(/\+/.test(m[4])?1001:1000):m[3]?999:m[2]?+m[2]:0);return {a:a,s:m[1]+(m[4]?'-'+m[4].toUpperCase():m[3]?' - vPRO':m[2]?'-ver.'+m[2]:'')}}
 function cmp(x,y){var n=Math.max(x.length,y.length);for(var i=0;i<n;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q?1:-1}return 0}
 function localVer(){var e=document.getElementById('verBtn')||document.querySelector('.chver');return parse(e?e.textContent:document.body.textContent)}
 function setLabel(t,b){var u=document.getElementById('updNowBtn');if(!u)return;u.classList.toggle('busy',!!b);if(u.lastChild)u.lastChild.textContent=t}

@@ -18,6 +18,88 @@ pub extern "C" fn board_ptr() -> *mut u8 {
 const DR: [(i32, i32); 4] = [(-1, 0), (1, 0), (0, -1), (0, 1)];
 const DX: [(i32, i32); 4] = [(-1, -1), (-1, 1), (1, -1), (1, 1)];
 
+// Admin "break the rules" mask: bits follow T D E H X C S (RL.xq in freeboard.js).
+static mut RULES: u32 = 0;
+#[no_mangle]
+pub extern "C" fn set_rules(mask: u32) {
+    unsafe { core::ptr::write(core::ptr::addr_of_mut!(RULES), mask) }
+}
+fn rules() -> u32 {
+    unsafe { core::ptr::read(core::ptr::addr_of!(RULES)) }
+}
+
+// Extra target squares of the piece on sq (port of extra() in freeboard.js).
+fn extra(b: &Board, sq: i32, visit: &mut dyn FnMut(i32)) {
+    let p = b[sq as usize];
+    let red = p.is_ascii_uppercase();
+    let u = p.to_ascii_uppercase();
+    let Some(bit) = b"TDEHXCS".iter().position(|&x| x == u) else { return };
+    if rules() & (1 << bit) == 0 {
+        return;
+    }
+    let (r, c) = (sq / 9, sq % 9);
+    let mut add = |y: i32, x: i32| {
+        if !inside(y, x) {
+            return false;
+        }
+        if !mine(at(b, y, x), red) {
+            visit(y * 9 + x);
+        }
+        true
+    };
+    match u {
+        b'T' => {
+            for &(dy, dx) in DR.iter().chain(DX.iter()) {
+                add(r + dy, c + dx);
+            }
+        }
+        b'D' | b'E' => {
+            let k = if u == b'E' { 2 } else { 1 };
+            for (dy, dx) in DX {
+                add(r + k * dy, c + k * dx);
+            }
+        }
+        b'H' => {
+            for (dy, dx) in [(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)] {
+                add(r + dy, c + dx);
+            }
+        }
+        b'S' => {
+            for (dy, dx) in DR {
+                add(r + dy, c + dx);
+            }
+        }
+        _ => {
+            for (dy, dx) in DR {
+                for i in 1..12 {
+                    if !add(r + dy * i, c + dx * i) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn add_extra(b: &Board, red: bool, out: &mut List) {
+    let mut seen = [0u128; 90];
+    for m in &out.m[..out.n] {
+        seen[m.f as usize] |= 1 << m.t;
+    }
+    for f in 0..90i32 {
+        if !mine(b[f as usize], red) {
+            continue;
+        }
+        extra(b, f, &mut |t| {
+            if seen[f as usize] & (1 << t) == 0 && out.n < 512 {
+                seen[f as usize] |= 1 << t;
+                out.m[out.n] = Move { f: f as u8, t: t as u8, o: 0 };
+                out.n += 1;
+            }
+        });
+    }
+}
+
 #[derive(Clone, Copy)]
 struct Move {
     f: u8,
@@ -26,7 +108,7 @@ struct Move {
 }
 
 struct List {
-    m: [Move; 160],
+    m: [Move; 512],
     n: usize,
 }
 
@@ -59,7 +141,7 @@ fn gen(b: &Board, red: bool, out: &mut List) {
         }
         let (r, c) = (sq / 9, sq % 9);
         let mut add = |rr: i32, cc: i32| {
-            if inside(rr, cc) && !mine(at(b, rr, cc), red) && out.n < 160 {
+            if inside(rr, cc) && !mine(at(b, rr, cc), red) && out.n < 512 {
                 out.m[out.n] = Move { f: sq as u8, t: (rr * 9 + cc) as u8, o: 0 };
                 out.n += 1;
             }
@@ -143,10 +225,13 @@ fn gen(b: &Board, red: bool, out: &mut List) {
             _ => {}
         }
     }
+    if rules() != 0 {
+        add_extra(b, red, out);
+    }
 }
 
 fn empty_list() -> List {
-    List { m: [Move { f: 0, t: 0, o: 0 }; 160], n: 0 }
+    List { m: [Move { f: 0, t: 0, o: 0 }; 512], n: 0 }
 }
 
 fn king(b: &Board, red: bool) -> Option<usize> {

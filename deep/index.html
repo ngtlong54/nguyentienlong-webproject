@@ -3,7 +3,7 @@
 <!--SPLIT-DONE-->
 <html lang="vi">
 <head>
-<!-- Phiên bản v2026.12.26-RUST --><base href="../"><!--skuid:start--><script src="js/core/script-l4.js?v=3"></script><!--skuid:end--><!--pfb-uncap:start--><script src="js/theme/uncap.js?v=pfb2"></script><!--pfb-uncap:end-->
+<!-- Phiên bản v2026.12.27 - RUST+ --><base href="../"><!--skuid:start--><script src="js/core/script-l4.js?v=3"></script><!--skuid:end--><!--pfb-uncap:start--><script src="js/theme/uncap.js?v=pfb2"></script><!--pfb-uncap:end-->
 
 <!--lagfix:start-->
 <script src="js/theme/lagfix.js?v=lf1"></script>
@@ -115,7 +115,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <div class="its" id="helpF" style="display:none">
 <div class="it hc-wide"><span>🎯</span><p><b>Mục tiêu.</b> Đứng dưới đất, né mọi thứ từ trời rơi. Điểm tăng theo thời gian sống sót, hạ quái, nhặt vật phẩm; đủ điểm mục tiêu là thắng.</p></div><div class="it hc-wide"><span>🕹️</span><p><b>Điều khiển.</b> ← → / A D hoặc kéo để di chuyển; P / Esc tạm dừng; ↑ / W / Space, chạm nhanh hoặc vuốt lên để nhảy (nếu chế độ cho phép).</p></div><div class="it"><span>❤</span><p><b>Máu.</b> Trúng đá, đạn, bom thì mất máu; hết máu là thua một lượt. Vừa trúng sẽ bất tử một chút.</p></div><div class="it"><span>🪨</span><p><b>Đá rơi</b> có dấu ! báo trước, vỡ khi chạm đất.</p></div><div class="it"><span>👾</span><p><b>Yêu quái</b> bay phía trên bắn xuống; cần súng để hạ, tự bay đi sau một lúc.</p></div><div class="it"><span>💣</span><p><b>Bom</b> nổ khi chạm đất hoặc chạm bạn; vòng đỏ báo chỗ rơi, bắn trúng để nổ sớm.</p></div><div class="it"><span>❤</span><p><b>Tim:</b> nhặt để hồi máu. Vật phẩm nằm đất một lúc rồi biến mất.</p></div><div class="it"><span>🛡</span><p><b>Khiên:</b> chặn đá, đạn, bom một lúc.</p></div><div class="it hc-wide"><span>🔫</span><p><b>Súng:</b> tự nhắm bắn quái gần nhất; đạn làm nổ bom.</p></div><div class="it" data-pfix="helpF"><span>🎮</span><p><b>Thông số chế độ này.</b> Mục tiêu <b id="fG"></b> điểm · +<b id="fSc"></b>/giây, +<b id="fKp"></b>/quái, +<b id="fIp"></b>/vật phẩm · Máu <b id="fHp"></b> · Hồi sinh <b id="fLv"></b> · Máu quái <b id="fMh"></b> · Bom <b id="fBr"></b>px, −<b id="fBd"></b> máu · Khiên <b id="fSh"></b>s · Súng <b id="fGs"></b>s, <b id="fGr"></b> phát/s, <b id="fGd"></b> sát thương · Vật phẩm tồn tại <b id="fIl"></b>s.</p></div>
 </div>
-<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản v2026.12.26-RUST</button>
+<button class="ver" id="verBtn" title="Quản trị">🔧 Phiên bản v2026.12.27 - RUST+</button>
 <button class="btn alt" data-b="back">← Quay lại</button>
 </div>
 <div class="panel" id="pause">
@@ -286,7 +286,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <b>Điều khiển</b><span>Chạm vào ô để đánh, Esc để thoát.</span>
 </div></div>
 <button type="button" class="btn alt" id="chClose">← Quay lại</button>
-<div class="chver">Phiên bản v2026.12.26-RUST</div>
+<div class="chver">Phiên bản v2026.12.27 - RUST+</div>
 </div>
 </div>
 <script src="js/caro/caro_thinkui.js?v=32"></script>
@@ -362,9 +362,9 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <div id="cvHist" style="display:none"></div>
 </div>
 </div>
-<script src="js/chess/chessengine.js?v=rust2" id="chessEngine"></script>
+<script src="js/chess/chessengine.js?v=rustplus" id="chessEngine"></script>
 <script src="js/chess/chessadminengine.js?v=32" id="chessAdminEngine"></script>
-<script src="js/xiangqi/xqengine.js?v=rust1" id="xqEngine"></script>
+<script src="js/xiangqi/xqengine.js?v=rustplus" id="xqEngine"></script>
 <script src="js/chess/mxengine.js?v=rust1" id="mxEngine"></script>
 <script src="js/chess/chessui.js?v=mp2" id="chessUI"></script>
 <script src="js/chess/cvtidy.js?v=1"></script>
@@ -401,7 +401,7 @@ html:not(.sk-ready) #ui,html:not(.sk-ready) #hud,html:not(.sk-ready) #wrenchBtn,
 <link rel="stylesheet" href="css/menu/updbtncss.css?v=32" id="updBtnCss">
 <script src="js/menu/updbtn.js?v=pro1"></script>
 <link rel="stylesheet" href="css/menu/updnowcss.css?v=32" id="updNowCss">
-<script src="js/menu/updnow.js?v=rust1"></script>
+<script src="js/menu/updnow.js?v=rustplus"></script>
 <script src="js/core/script-l10086.js?v=32"></script>
 <script src="js/uno/unohelp.js?v=32"></script>
 <script src="js/background/bgpick.js?v=32"></script>

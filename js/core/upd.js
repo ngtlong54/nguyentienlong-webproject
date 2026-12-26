@@ -2,11 +2,11 @@
 (function(){
 if(window.__UPD)return;window.__UPD=1;
 if(!/^https?:$/.test(location.protocol))return;
-var RE=/Phiên bản\s+v?(\d+(?:[.\/]\d+)+)(?:\s*-\s*(?:ver\.?\s*(\d+)|v(PRO\+?)|(RUST)))?/i;
+var RE=/Phiên bản\s+v?(\d+(?:[.\/]\d+)+)(?:\s*-\s*(?:ver\.?\s*(\d+)|v(PRO\+?)|(RUST\+?)))?/i;
 function parse(t){
  var m=RE.exec((t||'').replace(/<!--[\s\S]*?-->/g,''));if(!m)return null;
  var a=m[1].split(/[.\/]/).map(Number);a.push(m[4]?1000:m[3]?999:m[2]?+m[2]:0);
- return {a:a,s:m[1]+(m[4]?'-RUST':m[3]?' - v'+m[3]:m[2]?'-ver.'+m[2]:'')};
+ return {a:a,s:m[1]+(m[4]?'-'+m[4].toUpperCase():m[3]?' - v'+m[3]:m[2]?'-ver.'+m[2]:'')};
 }
 function cmp(x,y){
  var n=Math.max(x.length,y.length);

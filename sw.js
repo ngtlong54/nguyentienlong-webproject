@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v101-rustrules';
+const VERSION = 'v102-rustplus';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -31,7 +31,7 @@ const CORE = [
   './js/core/menusk.js?v=34',
   './js/online/rkp.js?v=34',
   './js/core/gbglive.js?v=34',
-  './js/core/upd.js?v=34',
+  './js/core/upd.js?v=rustplus',
   './js/core/gbg.js?v=mp1',
   './js/core/sf.js?v=34',
   './js/core/xf.js?v=34',
@@ -91,8 +91,8 @@ const CORE = [
   './css/chess/chesscss.css?v=34',
   './js/chess/chessengine.js?v=34',
   './js/chess/chessadminengine.js?v=34',
-  './js/xiangqi/xqengine.js?v=rust1',
-  './wasm/xiangqi.wasm?v=1',
+  './js/xiangqi/xqengine.js?v=rustplus',
+  './wasm/xiangqi.wasm?v=2',
   './js/chess/chessui.js?v=mp2',
   './css/chess/chesscomcss.css?v=34',
   './js/levi/levimode.js?v=mp2',
@@ -106,7 +106,7 @@ const CORE = [
   './css/theme/uirefreshcss.css?v=34',
   './js/online/roomadmin.js?v=34',
   './js/uno/unogame.js?v=lag1',
-  './wasm/chess.wasm?v=2',
+  './wasm/chess.wasm?v=3',
   './wasm/mixed.wasm?v=1',
   './wasm/uno.wasm?v=1',
   './js/online/spectimejs.js?v=34',
@@ -127,7 +127,7 @@ const CORE = [
   './css/menu/updbtncss.css?v=34',
   './js/menu/updbtn.js?v=34',
   './css/menu/updnowcss.css?v=34',
-  './js/menu/updnow.js?v=34',
+  './js/menu/updnow.js?v=rustplus',
   './js/core/script-l10086.js?v=34',
   './js/uno/unohelp.js?v=34',
   './js/background/bgpick.js?v=34',

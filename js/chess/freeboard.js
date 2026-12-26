@@ -24,6 +24,8 @@ return RL[k].some(function(r){return RULES[r[0]]});
 var ORT=[[-1,0],[1,0],[0,-1],[0,1]],DIA=[[-1,-1],[-1,1],[1,-1],[1,1]],ALL=ORT.concat(DIA);
 var KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
 var LONG=[[-3,-1],[-3,1],[-1,-3],[-1,3],[1,-3],[1,3],[3,-1],[3,1]];
+/* bitmask luật đang phá, gửi cho engine Rust */
+function mask(k){return active(k)?RL[k].reduce(function(m,r,i){return m|(RULES[r[0]]?1<<i:0)},0):0}
 /* các ô đi THÊM của quân ở ô sq khi luật bị phá */
 function extra(k,b,sq){
 var p=b[sq],u=p.toUpperCase(),w=p<'a',W=k==='cv'?8:9,H=k==='cv'?8:10,r=Math.floor(sq/W),c=sq%W,out=[];
@@ -264,6 +266,6 @@ if(editing&&mode()==='off'){try{if(!SFI().G().editing)setEditing(false)}catch(e)
 bar.classList.toggle('on',ok&&$('cvUI').classList.contains('on'));
 },300);
 }
-window.__FREE={addMoves:addMoves,attacks:attacks,active:active,sf19ok:sf19ok,fairyXq:fairyXq,fairyChess:fairyChess,chess:chess,toFen:toFen,fromFen:fromFen,rules:RULES};
+window.__FREE={mask:mask,addMoves:addMoves,attacks:attacks,active:active,sf19ok:sf19ok,fairyXq:fairyXq,fairyChess:fairyChess,chess:chess,toFen:toFen,fromFen:fromFen,rules:RULES};
 build();
 })();
