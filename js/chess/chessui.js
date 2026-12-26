@@ -461,9 +461,9 @@ $('cvArClr').onclick=function(){sfx('click');AR.list=[];AR.pend=-1;pmCancel();pm
 /* ADMAUTO-v1: bot tự đánh CHỈ ADMIN (cờ vua / cờ tướng / cờ lai · offline) */
 function admOK(){/*MODAUTO-v1: Admin hoặc Mod*/try{return !!(window.__MODAUTO&&window.__MODAUTO.role())}catch(e){return false}}
 var abox=document.createElement('div');abox.id='cvAutoBox';
-abox.style.cssText='display:none;margin-top:8px;padding:8px;border-radius:12px;border:1px solid rgba(128,128,128,.3)';
+abox.style.cssText='display:none;grid-column:1/-1;flex-basis:100%;text-align:center;margin-top:8px;padding:8px;border-radius:12px;border:1px solid rgba(128,128,128,.3)';
 var abtn=document.createElement('button');abtn.type='button';abtn.id='cvAutoBtn';
-var arow=document.createElement('div');arow.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;font-weight:700;font-size:13px';
+var arow=document.createElement('div');arow.style.cssText='display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;font-weight:700;font-size:13px';
 var aeng=document.createElement('select'),alv=document.createElement('select'),anote=document.createElement('div');
 var SELCSS='padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:800;font-size:13px';
 aeng.style.cssText=alv.style.cssText=SELCSS;aeng.setAttribute('aria-label','Engine tự đánh');alv.setAttribute('aria-label','Bậc Stockfish');
@@ -485,8 +485,8 @@ if(forceLite)C.eng='lite';
 if(aeng.value!==C.eng)aeng.value=C.eng;if(alv.value!==String(C.lv))alv.value=C.lv;
 aeng.disabled=forceLite;
 var mo=aeng.querySelector('option[value="max"]');if(mo)mo.disabled=forceLite;
-anote.textContent=MX?'Cờ lai: Stockfish không hiểu luật cờ lai nên dùng bot nội bộ; 8 bậc = độ sâu + độ nhiễu.'
-:XV?'Cờ tướng: dùng Fairy-Stockfish (không có bản MAX).'
+anote.textContent=MX?'Cờ lai: Stockfish (cả Lite và MAX) không hiểu luật cờ lai nên dùng bot nội bộ; 8 bậc = độ sâu + độ nhiễu.'
+:XV?'Cờ tướng: dùng Fairy-Stockfish (không có bản MAX). Muốn dùng MAX hãy chơi cờ vua.'
 :(C.eng==='max'?'MAX nặng ~99 MB, tải ở lần đầu. Nếu lỗi sẽ tự dùng Lite.':'Lite: nhẹ, chạy ngay.');
 var a=!!G.auto;abtn.textContent='Bot tự đánh: '+(a?'Bật':'Tắt')+(aRole==='admin'?' (Admin)':' (Mod)');abtn.classList.toggle('on',a);abtn.setAttribute('aria-pressed',a?'true':'false')}
 function aSave(){if(!window.__ADMAUTO)return;var c0={lv:+alv.value||8};if(aRole==='admin'&&!MX&&!XV)c0.eng=aeng.value;window.__ADMAUTO.set(c0);

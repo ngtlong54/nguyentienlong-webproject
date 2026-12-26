@@ -279,6 +279,16 @@ PF.splice(PF.findIndex(function(r){return r[0]==='fsPSpd'})+1,0,
 ["fsJumpPow","Lực nhảy (px/khung)","n",0.5,5,25,"Vận tốc bật lên khi nhảy. Độ cao đỉnh nhảy ≈ lực² ÷ trọng lực nhảy (gốc 11 ≈ 120 px). Chỉ có tác dụng khi bật 'Cho phép nhảy'.","6. Falling sky",11],
 ["fsGrav","Trọng lực khi nhảy ×","n",0.05,0.4,2.5,"Nhân gia tốc rơi khi nhảy (gốc 0,5 px/khung²). Cao: nhảy thấp và rơi nhanh. Thấp: bay lâu hơn.","6. Falling sky",1],
 ["fsAirJumps","Số lần nhảy thêm trên không","n",1,0,5,"0 = chỉ nhảy được khi đang đứng trên đất. 1 = nhảy đôi, 2 = nhảy ba...","6. Falling sky",0]);
+/*WELCOME-v1: lời chào kèm logo khi đăng nhập admin / mod*/
+function welcome(role){
+const adm=role==='admin',old=document.getElementById('staffHello');if(old)old.remove();
+const logo='<svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12z" fill="'+(adm?'#b91c1c':'#1d4ed8')+'" stroke="'+(adm?'#fbbf24':'#bfdbfe')+'" stroke-width="3"/>'+
+(adm?'<path d="M17 41l-2-20 10 8 7-13 7 13 10-8-2 20z" fill="#fbbf24"/>':'<path d="M32 15l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/>')+'</svg>';
+const b=h('div',{id:'staffHello',role:'status',innerHTML:logo});
+b.style.cssText='position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:10px 22px 10px 14px;border-radius:16px;background:#0e1420;color:#fff;border:2px solid '+(adm?'#fbbf24':'#60a5fa')+';box-shadow:0 8px 28px rgba(0,0,0,.45);font:800 18px system-ui,sans-serif;white-space:nowrap;pointer-events:none';
+b.append(h('span',{textContent:'Xin chào '+(adm?'Admin':'Mod')+'!'}));
+document.body.append(b);setTimeout(()=>b.remove(),3500);
+}
 async function login(pw,em){
 const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em||FB.admin,password:pw,returnSecureToken:true})});
 const j=await r.json();if(!r.ok)throw new Error((j&&j.error&&j.error.message)||'login');
@@ -286,6 +296,7 @@ const em0=String(j.email||em||FB.admin).trim().toLowerCase(),role=em0===String(F
 if(!role)throw new Error('Tài khoản này không có quyền quản trị (chỉ admin hoặc mod).');
 /*modOffV1*/if(role==='mod'){let off=false;try{off=(await (await fetch(FB.db+'/config/modOff.json?_='+Date.now(),{cache:'no-store'})).json())===true}catch(e){}if(off)throw new Error('Tài khoản mod đã bị admin vô hiệu hóa.')}
 ADM={id:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn-60)*1000,role:role,email:em0};
+welcome(role);
 }
 async function token(){
 if(ADM&&Date.now()>ADM.exp){
