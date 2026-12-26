@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v99-botui';
+const VERSION = 'v100-hello';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -116,7 +116,7 @@ const CORE = [
   './css/background/gamebgcss.css?v=34',
   './css/theme/perfcss.css?v=34',
   './css/menu/hubcss.css?v=34',
-  './js/menu/hub.js?v=34',
+  './js/menu/hub.js?v=hello1',
   './css/theme/themecss.css?v=34',
   './js/theme/theme.js?v=34',
   './css/menu/slidecss.css?v=34',

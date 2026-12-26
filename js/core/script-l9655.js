@@ -42,9 +42,16 @@ function draw(){
  if(view==='think')bar.append(btn('help','Hướng dẫn',function(){window.__helpThink=1;try{press('#menu [data-a="help"]')}finally{window.__helpThink=0}}));
  bar.append(btn('back','Quay lại',function(){go('home')}));
 }
+/*WELCOME-v2: nút đăng nhập đổi thành lời chào kèm icon admin / mod*/
+var ROLEICON={admin:'<svg viewBox="0 0 64 64" style="width:1.5em;height:1.5em;flex:none" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12z" fill="#b91c1c" stroke="#fbbf24" stroke-width="3"/><path d="M17 41l-2-20 10 8 7-13 7 13 10-8-2 20z" fill="#fbbf24"/></svg>',
+mod:'<svg viewBox="0 0 64 64" style="width:1.5em;height:1.5em;flex:none" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="3"/><path d="M32 15l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/></svg>'};
+function role(){return isAdm()?'admin':(window.__isMod&&window.__isMod()?'mod':'')}
+function syncAdm(){var r=role();if((admB.getAttribute('data-role')||'')===r)return;admB.setAttribute('data-role',r);
+ if(!r){put(admB,'lock','Đăng nhập admin');return}
+ admB.innerHTML=ROLEICON[r];admB.append(el('span','',r==='admin'?'Xin chào Admin':'Xin chào Mod'))}
 function sync(){
  if(nameB&&nameB.textContent!==playerName())nameB.lastChild.textContent=playerName();
- if(admB){var t=isAdm()?'Xin chào admin':'Đăng nhập admin';if(admB.textContent!==t)admB.lastChild.textContent=t}
+ if(admB)syncAdm();
 }
 draw();setInterval(sync,500);
 })();
