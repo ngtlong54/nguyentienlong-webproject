@@ -15,7 +15,7 @@ var AL=[
 var KEY='skynohope_adm_auto';
 function role(){try{
  if(window.__isAdm&&window.__isAdm())return 'admin';
- if(window.__isMod&&window.__isMod())return 'mod';
+ if(window.__isMod&&window.__isMod()&&(!window.__modCan||window.__modCan('bot')))return 'mod';
 }catch(e){}return ''}
 function maxLv(r){return r==='admin'?8:(r==='mod'?3.5:0)}
 function raw(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}

@@ -8,6 +8,8 @@ var $=function(id){return document.getElementById(id)};
 function uid(){var u='';try{u=localStorage.getItem('skyhop_uid')||''}catch(e){}return u}
 function pname(){var n='';try{n=localStorage.getItem('skyhop_name')||''}catch(e){}return (n||('Khách'+uid().slice(-3))).slice(0,14)}
 function isAdm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
+/*MODPANEL-v1: Mod có quyền quản lý phòng, thấp hơn admin*/
+function modRooms(){try{return !!(window.__isMod&&window.__isMod()&&window.__modCan('rooms'))}catch(e){return false}}
 async function api(m,p,b,adm){
  var u=DB+'/'+p+'.json';
  if(adm){try{var t=await window.__admTok();if(t)u+='?auth='+encodeURIComponent(t)}catch(e){}}
@@ -89,7 +91,7 @@ async function doKick(c,u,name,seat,pre){
  tick()}
 async function doUnoSeat(c,sp,seat){
  try{var R=await api('GET',c.g.RP+'/'+c.id);if(!R){say('Phòng không còn tồn tại.');return}
-  if(!isAdm()&&!(R.host&&R.host.u===uid())){say('Chỉ chủ phòng hoặc admin mới được đổi người.');tick();return}/*HOSTFIX-v1*/
+  if(!isAdm()&&!modRooms()&&!(R.host&&R.host.u===uid())){say('Chỉ chủ phòng hoặc admin mới được đổi người.');tick();return}/*HOSTFIX-v1*/
   if(!R.sp||!R.sp[sp.u]){say('Người này đã rời phòng.');return}
   if(isPlayer(R,sp.u)&&!(R.host.u===sp.u&&!seated(R,sp.u))){say('Người này đang là người chơi.');return}
   var old=R['p'+seat],who={u:sp.u,n:sp.n},p={};
@@ -109,19 +111,20 @@ function spList(R){var o=[],now=Date.now(),sp=R.sp||{};
 /* ---------- thao tác ---------- */
 async function doLogin(pw,em){
  st.err='Đang đăng nhập…';st.sig='';
- try{await window.__admLogin(pw,em&&em.trim()?em.trim():undefined);st.err='';st.msg='Đã đăng nhập admin.'}
+ try{await window.__admLogin(pw,em&&em.trim()?em.trim():undefined);st.err='';st.msg='Đã đăng nhập.'}
  catch(e){var m=String(e&&e.message||e);
   st.err=/EMAIL_NOT_FOUND/.test(m)?'Email admin không tồn tại.':/INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS/.test(m)?'Sai mật khẩu.':/TOO_MANY/.test(m)?'Thử sai quá nhiều, đợi vài phút.':/Failed to fetch|Network/i.test(m)?'Lỗi mạng.':'Lỗi: '+m}
  st.sig='';tick()}
 async function doDelete(c){
  if(!confirm('Xóa phòng #'+c.id+' và kick tất cả mọi người ra?'))return;
- try{await api('DELETE',c.g.RP+'/'+c.id,undefined,true);say('Đã xóa phòng.')}catch(e){say('Lỗi xóa phòng: '+e.message)}
+ try{if(!isAdm()){if(!modRooms())return;var cur=await api('GET',c.g.RP+'/'+c.id);if(cur&&cur.ad){say('Phòng có admin, Mod không được xóa.');tick();return}}
+  await api('DELETE',c.g.RP+'/'+c.id,undefined,true);say('Đã xóa phòng.')}catch(e){say('Lỗi xóa phòng: '+e.message)}
  tick()}
 async function doSwap(c,sp,seat){
  try{
   var R=await api('GET',c.g.RP+'/'+c.id);
   if(!R){say('Phòng không còn tồn tại.');return}
-  if(!isAdm()&&!(R.host&&R.host.u===uid())){say('Chỉ chủ phòng hoặc admin mới được đổi người.');tick();return}/*HOSTFIX-v1*/
+  if(!isAdm()&&!modRooms()&&!(R.host&&R.host.u===uid())){say('Chỉ chủ phòng hoặc admin mới được đổi người.');tick();return}/*HOSTFIX-v1*/
   var s=R.sp&&R.sp[sp.u];
   if(!s||Date.now()-(s.ts||0)>FRESH){say('Người xem này đã rời phòng.');return}
   if((R.host&&R.host.u===sp.u)||(R.guest&&R.guest.u===sp.u)){say('Người này đang là người chơi.');return}
@@ -138,34 +141,34 @@ async function doSwap(c,sp,seat){
 
 /* ---------- dựng panel ---------- */
 function build(c){
- var R=c.R,me=uid(),adm=isAdm();
+ var R=c.R,me=uid(),full=isAdm(),mod=!full&&modRooms(),adm=full||mod,staff=full||!!(window.__isMod&&window.__isMod());
  var isHost=c.mode==='play'&&c.role==='X'&&R.host&&R.host.u===me;
  var k=[];
  k.push(h('h4',{text:'Phòng #'+c.id+(c.mode==='spec'?' (đang xem)':'')}));
- if(!adm){
+ if(!staff){
   var em=h('input',{type:'email',placeholder:'Email admin (bỏ trống = mặc định)',autocomplete:'off'});
   var pw=h('input',{type:'password',placeholder:'Mật khẩu admin',autocomplete:'current-password'});
   var go=function(){doLogin(pw.value,em.value)};
   pw.onkeydown=function(e){if(e.key==='Enter')go()};
-  k.push(h('h4',{text:'Đăng nhập admin'}),em,pw,h('button',{type:'button','class':'rb go',text:'Đăng nhập',onclick:go}));
+  k.push(h('h4',{text:'Đăng nhập admin / mod'}),em,pw,h('button',{type:'button','class':'rb go',text:'Đăng nhập',onclick:go}));
   if(st.err)k.push(h('div',{'class':'re',text:st.err}));
  }else{
-  k.push(h('div',{'class':'rs',text:'✅ Đang đăng nhập admin'}),
-   h('button',{type:'button','class':'rb',text:'Đăng xuất admin',onclick:function(){window.__admOut();st.sig='';tick()}}));
+  k.push(h('div',{'class':'rs',text:full?'✅ Đang đăng nhập admin':(mod?'👷 Đang đăng nhập Mod':'👷 Mod (quyền quản lý phòng đang tắt)')}),
+   h('button',{type:'button','class':'rb',text:'Đăng xuất',onclick:function(){window.__admOut();st.sig='';tick()}}));
  }
  if((isHost||adm)&&c.key==='uno'){
   var list2=spList(R),max=R.status==='wait'?(R.mx||2):(R.n||2),me2=me;
-  if(adm&&c.mode==='spec'&&!list2.some(function(x){return x.u===me2}))list2.push({u:me2,n:pname(),a:true});
+  if(full&&c.mode==='spec'&&!list2.some(function(x){return x.u===me2}))list2.push({u:me2,n:pname(),a:true});
   k.push(h('h4',{text:'👥 Ghế chơi UNO'}));
   for(var i=0;i<max;i++)(function(i){var p=R['p'+i],row=h('div',{'class':'rs'},[h('b',{text:'Ghế '+(i+1)+': '+(p?p.n:'(trống)')})]);
-   if(p&&p.u!==me&&p.u!==(R.host&&R.host.u)&&(adm||!isAdmUid(R,p.u)))row.appendChild(kickBtn(c,p.u,p.n,i));
+   if(p&&p.u!==me&&p.u!==(R.host&&R.host.u)&&(full||!isAdmUid(R,p.u)))row.appendChild(kickBtn(c,p.u,p.n,i));
    if(p||R.status==='wait')list2.forEach(function(sp){row.appendChild(h('button',{type:'button','class':'rb',text:'→ Cho '+sp.n+(sp.u===me?' (tôi)':'')+' vào ghế này',onclick:function(){if(confirm('Đổi ghế '+(i+1)+'?'))doUnoSeat(c,sp,i)}}))});
    k.push(row)})(i);
   k.push(h('h4',{text:'👁 Người xem'}));
-  spList(R).forEach(function(sp){k.push(h('div',{'class':'rs'},[h('b',{text:sp.n+(sp.a?' (admin)':'')}),sp.u!==me&&(adm||!sp.a)?kickBtn(c,sp.u,sp.n,null):null]))});
+  spList(R).forEach(function(sp){k.push(h('div',{'class':'rs'},[h('b',{text:sp.n+(sp.a?' (admin)':'')}),sp.u!==me&&(full||!sp.a)?kickBtn(c,sp.u,sp.n,null):null]))});
  }else if(isHost||adm){
-  if(R.guest&&R.guest.u!==me&&(adm||!isAdmUid(R,R.guest.u)))k.push(kickBtn(c,R.guest.u,R.guest.n,'O'));
-  spList(R).forEach(function(sp){if(sp.u!==me&&(adm||!sp.a))k.push(kickBtn(c,sp.u,sp.n,null))});
+  if(R.guest&&R.guest.u!==me&&(full||!isAdmUid(R,R.guest.u)))k.push(kickBtn(c,R.guest.u,R.guest.n,'O'));
+  spList(R).forEach(function(sp){if(sp.u!==me&&(full||!sp.a))k.push(kickBtn(c,sp.u,sp.n,null))});
   k.push(h('h4',{text:'👥 Đổi người chơi'}));
   k.push(h('div',{'class':'rm',text:'Chủ phòng (X): '+((R.host&&R.host.n)||'?')+'  ·  Đối thủ (O): '+(R.guest?R.guest.n:'(trống)')}));
   var list=spList(R);
@@ -173,7 +176,7 @@ function build(c){
   list.forEach(function(sp){
    var row=h('div',{'class':'rs'},[h('b',{text:sp.n})]);
    var seats=R.left?[R.left]:['X','O'];
-   if(!adm){if(R.host&&R.host.u!==me&&isAdmUid(R,R.host.u))seats=seats.filter(function(s){return s!=='X'});if(R.guest&&isAdmUid(R,R.guest.u))seats=seats.filter(function(s){return s!=='O'})}
+   if(!full){if(R.host&&R.host.u!==me&&isAdmUid(R,R.host.u))seats=seats.filter(function(s){return s!=='X'});if(R.guest&&isAdmUid(R,R.guest.u))seats=seats.filter(function(s){return s!=='O'})}
    seats.forEach(function(seat){
     var lab;
     if(seat==='X')lab=isHost?'Thế chỗ tôi (người này thành chủ phòng)':'Thay chủ phòng '+((R.host&&R.host.n)||'?');
@@ -213,7 +216,7 @@ function tick(){
  if(!c){if(st.open){st.open=0;pan.classList.remove('on')}return}
  if(!st.open)return;
  var R=c.R;
- var sig=[c.key,c.id,c.mode,c.role,isAdm()?1:0,R.status,R.left||'',(R.host&&R.host.u)||'',(R.guest&&R.guest.u)||'',
+ var sig=[c.key,c.id,c.mode,c.role,isAdm()?1:0,modRooms()?1:0,(window.__isMod&&window.__isMod())?1:0,R.status,R.left||'',(R.host&&R.host.u)||'',(R.guest&&R.guest.u)||'',
   spList(R).map(function(x){return x.u+x.n+x.a}).join(','),[0,1,2,3,4,5,6,7,8,9].map(function(i){var p=R['p'+i];return p?p.u+p.n:''}).join(','),st.msg,st.err].join('|');
  if(sig===st.sig)return;st.sig=sig;build(c);
 }

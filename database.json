@@ -5,7 +5,7 @@
       ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
       "$mode": {
         "$uid": {
-          ".write": "newData.exists() && (!data.exists() || newData.child('score').val() >= data.child('score').val())",
+          ".write": "(newData.exists() && (!data.exists() || newData.child('score').val() >= data.child('score').val())) || (!newData.exists() && auth != null && auth.token.email == 'mod@skynohope.local' && root.child('config/modOff').val() != true && root.child('config/modPerm/players').val() != false)",
           ".validate": "newData.hasChildren(['name','score','time','ts'])",
           "name": {
             ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
@@ -30,13 +30,13 @@
       ".write": "auth != null && auth.token.email == 'admin@skynohope.local'",
       "gbg": {
         "$k": {
-          ".validate": "$k.matches(/^(jump|sky|deep|caro|chess|xq|uno|lib_[a-z0-9]+)$/) && newData.isString() && newData.val().length <= 240000",
-          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $k.matches(/^lib_[a-z0-9]+$/) && root.child('config/modOff').val() != true"
+          ".validate": "$k.matches(/^(jump|sky|deep|caro|chess|xq|uno|(lib|bgm)_[a-z0-9]+)$/) && newData.isString() && newData.val().length <= 240000",
+          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $k.matches(/^(lib|bgm)_[a-z0-9]+$/) && root.child('config/modOff').val() != true && root.child('config/modPerm/bg').val() != false"
         }
       },
       "modes": {
         "$m": {
-          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $m.matches(/^c[a-z0-9]{6,}$/) && root.child('config/modOff').val() != true"
+          ".write": "auth != null && auth.token.email == 'mod@skynohope.local' && $m.matches(/^c[a-z0-9]{6,}$/) && root.child('config/modOff').val() != true && root.child('config/modPerm/mode').val() != false"
         }
       }
     },

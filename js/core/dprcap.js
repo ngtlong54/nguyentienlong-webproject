@@ -255,7 +255,7 @@ DIFF.fs_kho=SKY({name:'Khó',desc:'Đá nhanh hơn, quái trâu và bắn nhanh 
 DIFF.fs_cd=SKY({name:'Cực đoan',desc:'Mưa đá, nhiều quái, bom từng cặp nổ lớn. Chỉ 2 mạng.',lives:2,rockInt:.75,rockSpd:1.2,shoot:1.25,bulSpd:1.2,monSpd:1.2,fsMonEvery:4.5,fsMaxMon:5,fsMonHp:5,fsItemEvery:9,fsItemLife:4,fsGunSec:8,shieldSec:4,fsBombEvery:4.5,fsBombSpd:3.4,fsBombR:90,fsBombDmg:2,bombNum:2});
 DIFF.fs_hell=SKY({name:'Địa ngục',desc:'Bầu trời rực lửa: đá, đạn, bom dồn dập. Chỉ 1 mạng, 4 máu.',lives:1,hitMax:4,rockInt:.55,rockSpd:1.4,shoot:1.5,bulSpd:1.4,monSpd:1.4,fsMonEvery:3,fsMaxMon:6,fsMonHp:6,fsItemEvery:12,fsItemLife:3,fsGunSec:6,shieldSec:3,fsBombEvery:3,fsBombSpd:4,fsBombR:100,fsBombDmg:2,bombNum:3});
 const BASE={};for(const k in DIFF)BASE[k]=Object.assign({},DIFF[k]);
-let RT=0,playT=0,scoreT=0,ret='menu',ADM=null,CF={v:null},LB={v:null},myName='',me='',tab='pl',aMode='bt',eMode='bt',lbM=null;/*MODACC-v1*/const MODMAIL='mod@skynohope.local';window.__isAdm=function(){return !!ADM&&ADM.role==='admin'};window.__isMod=function(){return !!ADM&&ADM.role==='mod'};window.__isStaff=function(){return !!ADM};window.__role=function(){return ADM?ADM.role:''};window.__admTok=function(){return token()};window.__admLogin=function(pw,em){return login(pw,em||undefined)};window.__admOut=function(){ADM=null};
+let RT=0,playT=0,scoreT=0,ret='menu',ADM=null,CF={v:null},LB={v:null},myName='',me='',tab='pl',aMode='bt',eMode='bt',lbM=null;/*MODACC-v1*/const MODMAIL='mod@skynohope.local';window.__isAdm=function(){return !!ADM&&ADM.role==='admin'};window.__isMod=function(){return !!ADM&&ADM.role==='mod'};window.__isStaff=function(){return !!ADM};/*MODPANEL-v1*/window.__modCan=function(k){if(!ADM)return false;if(ADM.role==='admin')return true;const c=CF.v||{};return ADM.role==='mod'&&c.modOff!==true&&!(c.modPerm&&c.modPerm[k]===false)};window.__role=function(){return ADM?ADM.role:''};window.__admTok=function(){return token()};window.__admLogin=function(pw,em){return login(pw,em||undefined)};window.__admOut=function(){ADM=null};
 try{myName=localStorage.getItem('skyhop_name')||'';me=localStorage.getItem('skyhop_uid')||''}catch(e){}
 if(!me){me='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('skyhop_uid',me)}catch(e){}}
 const h=(t,a,...k)=>{const e=Object.assign(document.createElement(t),a);e.append(...k);return e};
@@ -905,6 +905,59 @@ if(off&&!confirm('Vô hiệu hóa tài khoản mod? Mod đang đăng nhập sẽ
 (off?api('PUT','config/modOff',true,1):api('DELETE','config/modOff',undefined,1)).then(()=>{setAt(CF,'/modOff',off?true:null);paint(off)}).catch(err)};
 return h('div',{},p,h('div',{className:'rw'},b));
 }
+/*MODPANEL-v1: quyền của Mod (admin bật/tắt từng mục), tab người chơi và phòng online*/
+const MODPERMS=[['bot','Bot tự đánh (tối đa mức 3.5)'],['board','Xếp bàn và phá luật khi đấu bot'],['mode','Chế độ chơi'],['bg','Nền game và nhạc công khai'],['rooms','Quản lý phòng online'],['players','Quản lý người chơi']];
+function modPermBox(){
+return h('div',{},h('p',{textContent:'Quyền của Mod (bỏ chọn để tắt):'}),...MODPERMS.map(([k,l])=>{
+const i=h('input',{type:'checkbox',checked:!(CF.v&&CF.v.modPerm&&CF.v.modPerm[k]===false)});
+i.onchange=()=>{const on=i.checked;i.disabled=true;
+(on?api('DELETE','config/modPerm/'+k,undefined,1):api('PUT','config/modPerm/'+k,false,1))
+.then(()=>{setAt(CF,'/modPerm/'+k,on?null:false)}).catch(e=>{i.checked=!on;err(e)}).then(()=>{i.disabled=false})};
+return h('div',{className:'rw'},h('label',{textContent:l}),i);
+}));
+}
+function modPlTab(out){
+const U={};
+Object.keys(DIFF).forEach(m=>rows(m).forEach(r=>{const u=U[r.id]||(U[r.id]={id:r.id,name:r.name,ms:[]});u.ms.push(m);u.name=r.name||u.name}));
+out.push(h('p',{textContent:'Mod được đổi tên và xóa người chơi khỏi bảng xếp hạng, không được sửa điểm.'}));
+const L=Object.keys(U).map(k=>U[k]).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+if(!L.length)out.push(h('p',{textContent:'Chưa có ai.'}));
+L.forEach(u=>{
+const n=h('input',{className:'in',value:u.name,maxLength:14});
+out.push(h('div',{className:'rw'},n,
+btn('Lưu tên',()=>{const v=n.value.trim().slice(0,14);if(!v||!window.__modCan('players'))return;
+if(bad(v)){alert('Tên này vi phạm từ cấm.');return}
+Promise.all(u.ms.map(m=>api('PATCH','lb/'+m+'/'+u.id,{name:v},1).then(()=>setAt(LB,'/'+m+'/'+u.id+'/name',v)))).then(()=>{onLB(1);renderAdmin()}).catch(err)},'sm'),
+btn('Xóa',()=>{if(!window.__modCan('players')||!confirm('Xóa '+u.name+' khỏi mọi bảng?'))return;
+Promise.all(u.ms.map(m=>api('DELETE','lb/'+m+'/'+u.id,undefined,1).then(()=>setAt(LB,'/'+m+'/'+u.id,null)))).then(()=>{onLB(1);renderAdmin()}).catch(err)},'sm')),
+h('p',{textContent:'ID: '+u.id+' · '+u.ms.length+' chế độ'}));
+});
+}
+let ROOMS=null,roomsBusy=false;
+const ROOMG=[['caro_rooms','Phòng Caro'],['chess_rooms','Phòng cờ vua / cờ tướng'],['uno_rooms','Phòng UNO']];
+function loadRooms(){
+if(roomsBusy)return;roomsBusy=true;
+Promise.all(ROOMG.map(([p])=>api('GET',p))).then(v=>{ROOMS=v}).catch(e=>{ROOMS=ROOMS||[];err(e)}).then(()=>{roomsBusy=false;if(tab==='rooms'&&ADM)renderAdmin()});
+}
+function roomNames(R){
+const a=[];if(R.host&&R.host.n)a.push(R.host.n+' (chủ)');if(R.guest&&R.guest.n)a.push(R.guest.n);
+for(let i=0;i<10;i++){const p=R['p'+i];if(p&&p.n&&!(R.host&&p.u===R.host.u))a.push(p.n)}
+return a.join(', ')||'(trống)';
+}
+function roomsTab(out){
+out.push(h('p',{textContent:'Muốn mời từng người ra hoặc đổi ghế: vào xem phòng rồi bấm nút ⚙ ở góc trên bên phải.'}),btn('🔄 Tải lại danh sách',loadRooms,'sm'));
+if(!ROOMS){out.push(h('p',{textContent:'Đang tải…'}));loadRooms();return}
+ROOMG.forEach(([path,title],gi)=>{
+const all=ROOMS[gi]||{},ids=Object.keys(all);
+out.push(h('h3',{className:'gh',textContent:title+' ('+ids.length+')'}));
+if(!ids.length)out.push(h('p',{textContent:'Không có phòng nào.'}));
+ids.forEach(id=>{const R=all[id]||{};
+out.push(h('div',{className:'rw'},h('label',{textContent:'#'+id+' · '+(R.status||'?')+' · '+roomNames(R)}),
+btn('Xóa phòng',()=>{if(!window.__modCan('rooms')||!confirm('Xóa phòng #'+id+' và kick tất cả mọi người ra?'))return;
+api('GET',path+'/'+id).then(r=>{if(ADM&&ADM.role==='mod'&&r&&r.ad)throw new Error('Phòng có admin, Mod không được xóa.');return api('DELETE',path+'/'+id,undefined,1)}).then(loadRooms).catch(err)},'sm')));
+});
+});
+}
 function modPanel(){
 const pw=h('input',{className:'in',type:'password',placeholder:'Mật khẩu cho tài khoản mod (tối thiểu 6 ký tự)',autocomplete:'new-password'}),
 st=h('p',{className:'hp',style:'min-height:16px'});
@@ -919,8 +972,8 @@ pw.value='';st.textContent='✔ Đã tạo '+MODMAIL+'. Mod đăng nhập ở b�
 }catch(e){const m=String(e&&e.message||e);
 st.textContent='✖ '+(/EMAIL_EXISTS/.test(m)?'Tài khoản mod đã tồn tại (muốn đổi mật khẩu: Firebase Console → Authentication).':/OPERATION_NOT_ALLOWED/.test(m)?'Chưa bật đăng nhập Email/Password hoặc đã tắt đăng ký trong Firebase.':/WEAK_PASSWORD/.test(m)?'Mật khẩu quá yếu.':m)}
 };
-return [h('h3',{className:'gh',textContent:'Tài khoản MOD'}),modSwitch(),
-h('p',{textContent:'Email: '+MODMAIL+' — Mod được tạo/sửa chế độ (map, game) do mình tạo và thêm nền công khai cho mọi người. Mod không quản lý được người chơi, âm thanh hay cấu hình hệ thống. Nếu tài khoản đã có sẵn trong Firebase Authentication thì không cần bấm tạo.'}),
+return [h('h3',{className:'gh',textContent:'Tài khoản MOD'}),modSwitch(),modPermBox(),
+h('p',{textContent:'Email: '+MODMAIL+' — Mod dùng Mod Panel với các quyền được bật ở trên. Mod không sửa được điểm, âm thanh game hay cấu hình hệ thống. Nếu tài khoản đã có sẵn trong Firebase Authentication thì không cần bấm tạo.'}),
 h('div',{className:'rw'},pw),h('div',{className:'rw'},btn('Tạo tài khoản mod',mk,'sm')),st];
 }
 function bgPack(f,max,lim){
@@ -951,15 +1004,21 @@ rd.readAsDataURL(f);
 }
 function renderAdmin(){
 const B=$('admBody');
+/*MODPANEL-v1*/const PT=ADM&&ADM.role==='mod'?'👷 Mod Panel':'Quản trị',h2=$('admin').querySelector('h2'),ft=$('admin').querySelector('.fwBar .t');
+if(h2)h2.textContent=PT;if(ft)ft.textContent=ADM&&ADM.role==='mod'?PT:'🛠 Quản trị';
 if(!ADM){
 const em=h('input',{className:'in',type:'email',value:'',placeholder:'Email admin',autocomplete:'off'}),pw=h('input',{className:'in',type:'password',placeholder:'Mật khẩu admin',autocomplete:'current-password'}),er=h('p',{style:'color:#d62a0b'});
 const go=async()=>{if(!em.value.trim()){er.textContent='Nhập email admin.';return}er.textContent='Đang đăng nhập…';try{await login(pw.value,em.value.trim());renderAdmin()}catch(e){const m=String(e&&e.message||e);er.textContent=/EMAIL_NOT_FOUND/.test(m)?'Tài khoản admin KHÔNG tồn tại trong Firebase Authentication (cần tạo lại).':/INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS/.test(m)?'Sai mật khẩu (hoặc tài khoản đã bị đổi/xóa).':/USER_DISABLED/.test(m)?'Tài khoản admin đang bị vô hiệu hóa.':/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(m)?'Chưa bật đăng nhập Email/Password trong Firebase.':/API key|API_KEY|referer|blocked|PERMISSION_DENIED/i.test(m)?'API key bị chặn/hạn chế: '+m:/TOO_MANY_ATTEMPTS/.test(m)?'Thử sai quá nhiều lần, đợi vài phút rồi thử lại.':/Failed to fetch|NetworkError|Load failed/i.test(m)?'Lỗi mạng.':'Lỗi: '+m}};
 pw.onkeydown=e=>{if(e.key==='Enter')go()};
-B.replaceChildren(h('p',{textContent:'Đăng nhập bằng tài khoản Firebase của admin.'}),em,pw,er,btn('Đăng nhập',go,'btn good'));
+B.replaceChildren(h('p',{textContent:'Đăng nhập bằng tài khoản Firebase của admin hoặc mod.'}),em,pw,er,btn('Đăng nhập',go,'btn good'));
 return;
 }
-const MODR=ADM.role==='mod';if(MODR&&tab!=='mode'&&tab!=='gbg')tab='mode';
-const tb=h('div',{className:'tabs'},...[['pl','Người chơi'],['mode','Chế độ'],['snd','Âm thanh'],['gbg','Nền game'],['cfg','Khác']].filter(([k])=>!MODR||k==='mode'||k==='gbg').map(([k,t])=>{const x=btn(t,()=>{tab=k;renderAdmin()},'sm');if(k===tab)x.style.outline='3px solid var(--ink)';return x}));
+const MODR=ADM.role==='mod';
+const MODTAB={pl:'players',rooms:'rooms',mode:'mode',gbg:'bg'};
+const TABS=[['pl','Người chơi'],['rooms','Phòng online'],['mode','Chế độ'],['snd','Âm thanh'],['gbg','Nền game'],['cfg','Khác']].filter(([k])=>!MODR||(MODTAB[k]&&window.__modCan(MODTAB[k])));
+if(!TABS.length){B.replaceChildren(h('p',{textContent:'Công cụ trong ván đấu (nếu được bật) nằm ngay trong màn chơi. Hiện không có mục quản lý nào được bật cho Mod.'}),btn('Đăng xuất',()=>{ADM=null;renderAdmin()},'btn alt'));return}
+if(!TABS.some(([k])=>k===tab))tab=TABS[0][0];
+const tb=h('div',{className:'tabs'},...TABS.map(([k,t])=>{const x=btn(t,()=>{tab=k;if(k==='rooms')ROOMS=null;renderAdmin()},'sm');if(k===tab)x.style.outline='3px solid var(--ink)';return x}));
 const out=[tb];
 if(window.__onlBtn&&!MODR)out.push(window.__onlBtn());
 if(tab==='lb'){
@@ -975,7 +1034,7 @@ btn('Xóa',()=>{if(confirm('Xóa '+r.name+'?'))api('DELETE','lb/'+aMode+'/'+r.id
 const n=h('input',{className:'in',placeholder:'Tên mới',maxLength:14}),s=h('input',{className:'in',type:'number',placeholder:'Điểm'}),t=h('input',{className:'in',type:'number',placeholder:'Giây'});
 out.push(h('p',{textContent:'Thêm người vào bảng'}),h('div',{className:'rw'},n,s,t,btn('Thêm',()=>putEntry(aMode,'a'+Date.now().toString(36),n.value,s.value,t.value),'sm')));
 out.push(btn('Xóa TOÀN BỘ bảng chế độ này',()=>{if(confirm('Xóa hết bảng xếp hạng của chế độ này?'))api('DELETE','lb/'+aMode,undefined,1).then(()=>{setAt(LB,'/'+aMode,null);onLB(1)}).catch(err)},'btn alt'));
-}else if(tab==='pl'){plTab(out);}else if(tab==='gbg'){if(window.__gbgTab)window.__gbgTab(out,h,btn);}else if(tab==='snd'){sndTab(out);}else if(tab==='mode'){
+}else if(tab==='pl'){if(MODR)modPlTab(out);else plTab(out);}else if(tab==='rooms'){roomsTab(out);}else if(tab==='gbg'){if(window.__gbgTab)window.__gbgTab(out,h,btn);}else if(tab==='snd'){sndTab(out);}else if(tab==='mode'){
 if(!DIFF[eMode])eMode=Object.keys(DIFF)[0];
 if(!eType)eType=ET(DIFF[eMode]);
 if(ET(DIFF[eMode])!==eType){const f0=Object.keys(DIFF).find(k=>ET(DIFF[k])===eType);if(f0)eMode=f0}
@@ -2434,6 +2493,7 @@ function draw(){
 async function guard(){
   if(!staff())throw new Error('Chưa đăng nhập admin / mod');
   if(window.__isMod()&&await api('GET','config/modOff')===true)throw new Error('Tài khoản mod đã bị admin vô hiệu hóa.');
+  if(window.__isMod()&&!window.__modCan('bg'))throw new Error('Admin đã tắt quyền nền game / nhạc của Mod.');
 }
 async function add(){
   if(busy)return;

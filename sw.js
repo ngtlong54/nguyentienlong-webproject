@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v97-uno';
+const VERSION = 'v98-modpanel';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -21,18 +21,18 @@ const CORE = [
   './bye.html',
   './css/m3e.css?v=ux1',
   './js/m3e.js?v=2',
-  './js/core/modauto.js?v=ma1',
+  './js/core/modauto.js?v=mp1',
   './js/chess/sfmax.js?v=1',
   './js/core/bgs.js?v=34',
   './js/core/uncap.js?v=34',
   './css/core/core-14.css?v=34',
   './js/core/script-l3184.js?v=34',
-  './js/online/room_adm.js?v=34',
+  './js/online/room_adm.js?v=mp1',
   './js/core/menusk.js?v=34',
   './js/online/rkp.js?v=34',
   './js/core/gbglive.js?v=34',
   './js/core/upd.js?v=34',
-  './js/core/gbg.js?v=34',
+  './js/core/gbg.js?v=mp1',
   './js/core/sf.js?v=34',
   './js/core/xf.js?v=34',
   './js/core/sfdf.js?v=34',
@@ -61,7 +61,7 @@ const CORE = [
   './js/theme/gfxcore.js?v=34',
   './css/theme/skultracss.css?v=34',
   './js/theme/skultracore.js?v=34',
-  './js/core/dprcap.js?v=34',
+  './js/core/dprcap.js?v=mp1',
   './css/core/core-4.css?v=34',
   './js/menu/iconfix.js?v=34',
   './js/core/script-l3116.js?v=34',
@@ -139,7 +139,7 @@ const CORE = [
   './css/chess/sflevelscss.css?v=34',
   './js/chess/sflevels.js?v=34',
   './css/admin/admuxcss.css?v=34',
-  './js/admin/admuxjs.js?v=34',
+  './js/admin/admuxjs.js?v=mp1',
   './css/menu/fbchipcss.css?v=34',
   './js/menu/fbchipjs.js?v=34',
   './js/core/script-l12403.js?v=34',

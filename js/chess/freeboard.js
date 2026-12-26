@@ -6,7 +6,7 @@ var $=function(id){return document.getElementById(id)};
 function SFI(){return window.__SFI}
 function isAdm(){try{return !!(window.__isAdm&&window.__isAdm())}catch(e){return false}}
 /* MODBOARD-v1: Mod có công cụ xếp bàn như admin, chỉ trong ván offline đấu với bot */
-function modBot(){try{return !!(window.__isMod&&window.__isMod())&&mode()==='off'&&SFI().G().opp==='ai'}catch(e){return false}}
+function modBot(){try{return !!(window.__isMod&&window.__isMod()&&(!window.__modCan||window.__modCan('board')))&&mode()==='off'&&SFI().G().opp==='ai'}catch(e){return false}}
 function canRules(){return isAdm()||modBot()}
 function mode(){try{return SFI().M()}catch(e){return ''}}
 function kind(){try{return SFI().vk()}catch(e){return 'cv'}}
