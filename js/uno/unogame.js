@@ -99,9 +99,19 @@ function doPass(S,s){
 if(S.fw>=0)return 'Đang chờ hô UNO';
 if(S.win>=0||s!==S.t||!S.dw)return 'Không thể bỏ lượt lúc này';
 S.dw='';S.t=adv(S,s);S.lg=s+'|x';S.mc++;return ''}
+/* RUST-UNO: chọn lá cho bot bằng WebAssembly (rust/uno.rs); chưa tải được thì dùng JS bên dưới */
+var RS=null;
+try{fetch(new URL('../../wasm/uno.wasm?v=1',document.currentScript.src)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return WebAssembly.instantiate(a,{})}).then(function(w){RS=w.instance.exports}).catch(function(){})}catch(e){}
+function rustPick(S,s,pl){
+var h=S.h[s];if(!RS||h.length>160||pl.length>160)return null;
+var u=new Uint8Array(RS.memory.buffer,RS.cards_ptr(),640);
+h.concat(pl).forEach(function(c,i){u[i*2]=c.charCodeAt(0);u[i*2+1]=c.charCodeAt(1)});
+var v=RS.bot_move(h.length,pl.length,S.col.charCodeAt(0),S.h[adv(S,s)].length,.6,(Math.random()*4294967296)>>>0);
+return v<0?null:{c:pl[v&255],col:'rygb'.charAt(v>>8)}}
 function botMove(S,s){
 var pl=playable(S,s);if(!pl.length)return null;
 var rr0=window.__unoRnd&&window.__unoRnd(s,pl);if(rr0)return rr0;/*MODAUTO-v1*/
+var rm=rustPick(S,s,pl);if(rm)return rm;
 var cnt={r:0,y:0,g:0,b:0},i,bc='',bm=0,nextN=S.h[adv(S,s)].length;
 S.h[s].forEach(function(c){if(c.charAt(0)!=='k')cnt[c.charAt(0)]++});
 for(i=0;i<4;i++){var k=COLS.charAt(i);if(cnt[k]>bm){bm=cnt[k];bc=k}}
