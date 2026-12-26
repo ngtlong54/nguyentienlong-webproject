@@ -3,10 +3,10 @@
 'use strict';
 if(window.__ADMUX)return;window.__ADMUX=1;
 
-var TABS=['pl','mode','snd','gbg','cfg'];
-var L2K={'Người chơi':'pl','Chế độ':'mode','Âm thanh':'snd','Nền game':'gbg','Khác':'cfg'};
+var TABS=['pl','rooms','mode','snd','gbg','cfg'];
+var L2K={'Người chơi':'pl','Phòng online':'rooms','Chế độ':'mode','Âm thanh':'snd','Nền game':'gbg','Khác':'cfg'};
 function tabKey(b){return L2K[b.textContent.trim()]||''}
-var ICON={pl:'👥',mode:'🎮',snd:'🔊',gbg:'🖼️',cfg:'⚙️'};
+var ICON={pl:'👥',rooms:'🚪',mode:'🎮',snd:'🔊',gbg:'🖼️',cfg:'⚙️'};
 var FIRST={mode:'🧩 Thông tin chế độ',snd:'🎚 Phạm vi & chung',gbg:'🖼 Nền game',cfg:'🚫 Từ cấm khi đặt tên'};
 var TIC={'Tài khoản đang chơi':'👤 '};
 var shut={},Q='',lastTab='',skip=0;
@@ -237,7 +237,7 @@ function build(B,kids){
   if(pick){pick.classList.add('ad-pick');tools.append(pick)}
   if(tk!=='cfg'&&tk!=='gbg'&&cardEls.length){
     var q=el('input','in ad-q');q.type='search';q.value=Q;q.autocomplete='off';
-    q.placeholder='🔎 Tìm '+(tk==='pl'?'người chơi (tên / ID)…':tk==='snd'?'âm thanh…':'thông số…');
+    q.placeholder='🔎 Tìm '+(tk==='pl'?'người chơi (tên / ID)…':tk==='rooms'?'phòng (số / tên)…':tk==='snd'?'âm thanh…':'thông số…');
     stopKeys(q);
     q.oninput=function(){Q=q.value;applyFilter(root)};
     var tg=el('button','sm ad-all','⇕ Thu/Mở');tg.type='button';tg.title='Thu gọn / mở tất cả các nhóm';

@@ -149,7 +149,7 @@ async function add(){
  busy=false;
 }
 function draw(){
- var top=box.scrollTop,admin=!!(window.__isStaff&&window.__isStaff());
+ var top=box.scrollTop,admin=!!(window.__modCan&&window.__modCan('bg'));/*MODPANEL-v1*/
  var sel=el('select',{onchange:function(){cur=sel.value;draw()}});
  [['all','Tất cả game']].concat(GAMES).forEach(function(g){sel.append(el('option',{value:g[0],textContent:'Áp dụng cho: '+g[1]}))});
  sel.value=cur;
