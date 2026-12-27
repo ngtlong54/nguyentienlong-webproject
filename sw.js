@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v114-res';
+const VERSION = 'v-caps-sync';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -31,12 +31,12 @@ const CORE = [
   './js/online/room_adm.js?v=mp1',
   './js/core/menusk.js?v=34',
   './js/online/rkp.js?v=34',
-  './js/core/gbglive.js?v=34',
+  './js/core/gbglive.js?v=sync1',
   './js/core/upd.js?v=rustplus',
   './js/core/gbg.js?v=mp1',
   './js/chess/score.js?v=3',
-  './js/core/sf.js?v=lite8',
-  './js/core/xf.js?v=score5',
+  './js/core/sf.js?v=sync1',
+  './js/core/xf.js?v=sync1',
   './js/core/sfdf.js?v=34',
   './jump/',
   './sky/',
@@ -119,7 +119,7 @@ const CORE = [
   './css/menu/slidecss.css?v=34',
   './js/menu/slide.js?v=34',
   './js/online/roomrejoinkick.js?v=34',
-  './js/background/animbg.js?v=34',
+  './js/background/animbg.js?v=sync1',
   './css/menu/pmcss.css?v=34',
   './css/menu/updbtncss.css?v=34',
   './js/menu/updbtn.js?v=34',
