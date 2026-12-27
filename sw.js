@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v113-offline';
+const VERSION = 'v114-res';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -16,7 +16,7 @@ function coiWrap(res) {
   } catch (err) { return res; }
 }
 const CORE = [
-  './js/core/preload.js?v=2',
+  './js/core/preload.js?v=3',
   './css/ux.css?v=1',
   './js/ux.js?v=1',
   './bye.html',

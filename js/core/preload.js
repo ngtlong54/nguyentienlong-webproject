@@ -1,4 +1,4 @@
-/* Ô "Tài nguyên" ở sảnh: chọn mục và tải về để chơi (và chấm điểm) khi mất mạng.
+/* Ô "Tài nguyên" (mở từ nút ở sảnh): chọn mục và tải về để chơi (và chấm điểm) khi mất mạng.
    Engine lưu ở 'sky-assets-v1' (đổi file engine thì tăng số ở đây VÀ trong sw.js),
    trang/code ở 'sky-offline-v1'. Cả hai không bị xóa khi cập nhật game. */
 (function(){
@@ -54,13 +54,22 @@ return Promise.all(g.eng.map(function(f){return caches.open(ENG).then(function(c
 .then(function(a){return a.every(Boolean)});
 }
 function mount(){
-var menu=document.getElementById('menu');if(!menu||document.getElementById('resBox'))return;
-var box=document.createElement('details');box.id='resBox';
-box.style.cssText='margin:10px auto 0;max-width:340px;text-align:left;font-size:14px;border:1px solid rgba(127,127,127,.5);border-radius:10px;padding:8px 12px';
+if(document.getElementById('resBox'))return;
+var veil=document.createElement('div');veil.id='resVeil';
+veil.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto';
+var box=document.createElement('details');box.id='resBox';box.open=true;
+box.style.cssText='margin:auto;width:100%;max-width:380px;background:#1c232d;color:#fff;text-align:left;font-size:14px;border:1px solid rgba(127,127,127,.5);border-radius:10px;padding:8px 12px';
 box.innerHTML='<summary style="cursor:pointer;font-weight:700">📦 Tài nguyên (chơi offline)</summary>'+
 GROUPS.map(function(g){return '<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" value="'+g.id+'"'+(g.must?' checked disabled':(g.on?' checked':''))+'><span style="flex:1">'+g.name+' · '+g.size+'</span><b></b></label>'}).join('')+
-'<button type="button" class="btn" style="width:100%">⬇ Tải mục đã chọn</button><p role="status" style="margin:6px 0 0"></p>';
-menu.appendChild(box);
+'<button type="button" style="width:100%;padding:10px;border:0;border-radius:8px;background:#2e7d4f;color:#fff;font:inherit;font-weight:700;cursor:pointer">⬇ Tải mục đã chọn</button><p role="status" style="margin:6px 0 0;color:#fff"></p>';
+var close=document.createElement('button');close.type='button';close.textContent='Đóng';
+close.style.cssText='width:100%;margin-top:8px;padding:8px;background:transparent;color:inherit;border:1px solid rgba(127,127,127,.5);border-radius:8px;cursor:pointer';
+box.appendChild(close);veil.appendChild(box);document.body.appendChild(veil);
+function hide(){veil.style.display='none'}
+close.addEventListener('click',hide);
+veil.addEventListener('click',function(e){e.stopPropagation();if(e.target===veil)hide()});
+box.querySelector('summary').addEventListener('click',function(e){e.preventDefault()});
+window.__openRes=function(){veil.style.display='flex';marks()};
 var btn=box.querySelector('button'),note=box.querySelector('p');
 function marks(){GROUPS.forEach(function(g,i){has(g).then(function(y){box.querySelectorAll('label b')[i].textContent=y?'✅':''})})}
 btn.addEventListener('click',function(e){
