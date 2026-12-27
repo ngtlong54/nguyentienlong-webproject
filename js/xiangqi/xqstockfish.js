@@ -427,6 +427,7 @@ if(mm){x.save();x.globalAlpha=.75;arrow(x,sqIdx(mm[1]),sqIdx(mm[2]),'#2ea043',V,
 if(!V.last||V.last[1]<0)return;
 var r=ratingFor(V);if(!r)return;
 var g=geo(V.last[1],V,size),cs=g[2],rad=cs*.25,px=Math.min(size-rad,g[0]+cs*.4),py=Math.max(rad,g[1]-cs*.4);
+x.save();x.globalAlpha=.45;x.fillStyle=CLS[r.cls].col;x.fillRect(g[0]-cs*.5,g[1]-cs*.5,cs,cs);x.restore();
 var im=badgeImg(r.cls);
 if(im.complete&&im.naturalWidth)x.drawImage(im,px-rad,py-rad,rad*2,rad*2);
 }
