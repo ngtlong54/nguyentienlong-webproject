@@ -13,7 +13,6 @@ var BASES=['','https://raw.githubusercontent.com/ngtlong54/nguyentienlong-webpro
 var DBURL='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',ROOMS='chess_rooms';
 /* Muốn dùng ảnh texture riêng (giống chess.com)? điền link ảnh vào đây, ví dụ: {brilliant:'https://.../brilliant.png'} */
 var TEX_URL={};
-var ANALYSIS_DEPTH=12,ANALYSIS_MS=1500;
 var LEVELS={max:{d:18,skill:20},strong:{d:14,skill:16},mid:{d:8,skill:9},weak:{d:4,skill:2}};
 
 var CLS={
@@ -259,32 +258,18 @@ function sacrifice(before,m,A1){
 var col=before.t,d0=mat(before,col),s=E.apply(before,m);
 var pv=(A1&&A1.lines&&A1.lines[0]&&A1.lines[0].pv)||[];
 if(pv.length<2)return false;
-for(var i=0;i<2;i++){var mm=uciToMove(s,pv[i]);if(!mm)return false;s=E.apply(s,mm)}
-return (mat(s,col)-d0)<=-2;
+var n=pv.length>=4?4:2;
+for(var i=0;i<n;i++){var mm=uciToMove(s,pv[i]);if(!mm)return false;s=E.apply(s,mm);
+if((i===1||i===3)&&(mat(s,col)-d0)>-2)return false}
+return true;
 }
 /* A0: phân tích thế trước nước đi (bên đi = người đi), A1: phân tích thế sau nước đi (bên đi = đối thủ) */
 function classify(before,m,after,A0,A1,prevLoss){
-var cb=A0.lines[0]?cpOf(A0.lines[0]):0,ca=-A1.cp;
-var wb=wp(cb),wa=wp(ca),loss=Math.max(0,(wb-wa)/100);
-var uci=moveToUci(m),isBest=(A0.best===uci);
-var cls;
-if(loss<=0.005||(isBest&&loss<=0.02))cls='best';
-else if(loss<=0.02)cls='excellent';
-else if(loss<=0.05)cls='good';
-else if(loss<=0.10)cls='inaccuracy';
-else if(loss<=0.20)cls='mistake';
-else cls='blunder';
-if((cls==='mistake'||cls==='blunder'||cls==='inaccuracy')&&prevLoss>=0.10&&wb>=60&&loss>=0.10&&loss<=0.30)cls='miss';
-if(cls==='best'&&A0.lines.length>1){
-var gap=(wp(cpOf(A0.lines[0]))-wp(cpOf(A0.lines[1])))/100;
-if(gap>=0.10&&wa>=35&&wb<=90)cls='great';
-}
-if((cls==='best'||cls==='great'||cls==='excellent')&&loss<=0.02&&wb<95&&wa>=40&&sacrifice(before,m,A1))cls='brilliant';
-if((cls==='good'||cls==='inaccuracy')&&wa>=35&&sacrifice(before,m,A1))cls='tricky';
-var bookHit=isBook(after);
-if(bookHit&&loss<0.10)cls='book';
-var acc=bookHit?100:Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,wb-wa))-3.1669));
-return {cls:cls,loss:loss,acc:acc,cb:cb,ca:ca,uci:uci,best:A0.best};
+/* JS chỉ gom dữ liệu; việc chấm nằm trong rust/score.rs */
+var L=A0.lines,cb=L[0]?cpOf(L[0]):0,ca=-A1.cp,uci=moveToUci(m);
+var r=window.__SCORE.rate({cb:cb,ca:ca,isBest:A0.best===uci,choices:E.legal(before).length,second:L.length>1?cpOf(L[1]):NaN,
+sac:sacrifice(before,m,A1),book:isBook(after),hadMate:!!(L[0]&&L[0].mate>0),prevLoss:prevLoss});
+return r&&{cls:r.cls,loss:r.loss,acc:r.acc,cb:cb,ca:ca,uci:uci,best:A0.best};
 }
 
 /* ================= STOCKFISH (Web Worker) ================= */
@@ -413,7 +398,7 @@ if(!validPos(s)){res(null);return}
 if(EN.st==='error'){res(null);return}
 var term=E.legal(s).length===0;
 if(term){res({lines:[],best:null,cp:E.inCheck(s,s.t)?-10000:0,mate:null,terminal:true});return}
-var d=o.d||ANALYSIS_DEPTH,mt=o.mt===undefined?ANALYSIS_MS:o.mt,mpv=o.mpv||2,skill=o.skill===undefined?20:o.skill;
+var d=o.d||window.__SCORE.depth(),mt=o.mt===undefined?window.__SCORE.ms():o.mt,mpv=o.mpv||2,skill=o.skill===undefined?20:o.skill;
 var ck=o.nocache?'':(fenKey(s)+'|'+d+'|'+mpv+'|'+skill);
 if(ck&&EN.cache[ck]){res(EN.cache[ck]);return}
 if(ck&&EN.pend[ck]){EN.pend[ck].then(res);return}
@@ -491,7 +476,9 @@ if(A1.best){var bm=uciToMove(s,A1.best);if(bm)CUR.bestSan=san(s,bm)}
 async function rateMove(d,V,gid,prevLoss){
 var s=V.s,A1=await analyze(s),A0=await analyze(d.before);
 if(!A0||!A1||gid!==GAME.id)return;
+await window.__SCORE.ready;
 var r=classify(d.before,d.m,s,A0,A1,prevLoss);
+if(!r)return;
 var ply=plyNow();
 var ent={ply:ply,color:d.before.t,san:san(d.before,d.m),uci:r.uci,cls:r.cls,loss:r.loss,acc:r.acc,key:fenKey(s),
 bestUci:A0.best,bestSan:(function(){var bm=uciToMove(d.before,A0.best);return bm?san(d.before,bm):''})(),
@@ -720,6 +707,7 @@ BOX=el('div','',
 '<details id="sfLg" style="display:none"><summary>Thống kê đánh giá (Trắng | Đen)</summary><div id="sfLgBody"></div></details>');
 BOX.id='sfBox';
 host.parentNode.insertBefore(BOX,host.nextSibling);
+window.__SCORE.mount(BOX);
 $('sfTog').addEventListener('change',function(){
 CFG.rate=this.checked;saveCfg();
 if(CFG.rate){PREV={s:null,key:''};CUR.key='';try{window.__cvRedraw&&window.__cvRedraw()}catch(e){}}

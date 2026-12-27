@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v105-badge3';
+const VERSION = 'v107-score5';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -33,9 +33,10 @@ const CORE = [
   './js/core/gbglive.js?v=34',
   './js/core/upd.js?v=rustplus',
   './js/core/gbg.js?v=mp1',
-  './js/chess/caps2.js?v=1',
-  './js/core/sf.js?v=badge3',
-  './js/core/xf.js?v=badge3',
+  './js/chess/score.js?v=1',
+  './wasm/score.wasm?v=1',
+  './js/core/sf.js?v=score5',
+  './js/core/xf.js?v=score5',
   './js/core/sfdf.js?v=34',
   './jump/',
   './sky/',
@@ -135,8 +136,8 @@ const CORE = [
   './css/theme/helpsamecss.css?v=34',
   './css/background/mbgcss.css?v=34',
   './js/background/mybg.js?v=34',
-  './js/chess/stockfish.js?v=badge3',
-  './js/xiangqi/xqstockfish.js?v=badge3',
+  './js/chess/stockfish.js?v=score5',
+  './js/xiangqi/xqstockfish.js?v=score5',
   './css/chess/sflevelscss.css?v=34',
   './js/chess/sflevels.js?v=mp2',
   './css/admin/admuxcss.css?v=34',
