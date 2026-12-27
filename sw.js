@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    Đổi VERSION mỗi lần cập nhật game để máy người chơi tải bản mới. */
-const VERSION = 'v111-1s';
+const VERSION = 'v113-offline';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -16,6 +16,7 @@ function coiWrap(res) {
   } catch (err) { return res; }
 }
 const CORE = [
+  './js/core/preload.js?v=2',
   './css/ux.css?v=1',
   './js/ux.js?v=1',
   './bye.html',
@@ -34,7 +35,6 @@ const CORE = [
   './js/core/upd.js?v=rustplus',
   './js/core/gbg.js?v=mp1',
   './js/chess/score.js?v=3',
-  './wasm/score.wasm?v=1',
   './js/core/sf.js?v=lite8',
   './js/core/xf.js?v=score5',
   './js/core/sfdf.js?v=34',
@@ -72,7 +72,6 @@ const CORE = [
   './js/core/script-l3150.js?v=34',
   './css/core/core-5.css?v=34',
   './js/caro/caro.js?v=rust1',
-  './wasm/caro.wasm?v=rust1',
   './css/core/core-6.css?v=34',
   './js/caro/caro_tabs.js?v=34',
   './css/core/core-7.css?v=34',
@@ -94,7 +93,6 @@ const CORE = [
   './js/chess/chessengine.js?v=34',
   './js/chess/chessadminengine.js?v=34',
   './js/xiangqi/xqengine.js?v=rustplus',
-  './wasm/xiangqi.wasm?v=2',
   './js/chess/chessui.js?v=mp2',
   './css/chess/chesscomcss.css?v=34',
   './js/levi/levimode.js?v=mp2',
@@ -108,9 +106,6 @@ const CORE = [
   './css/theme/uirefreshcss.css?v=34',
   './js/online/roomadmin.js?v=34',
   './js/uno/unogame.js?v=lag1',
-  './wasm/chess.wasm?v=3',
-  './wasm/mixed.wasm?v=1',
-  './wasm/uno.wasm?v=1',
   './js/online/spectimejs.js?v=34',
   './css/core/core-12.css?v=34',
   './js/online/roomboard.js?v=34',
@@ -149,7 +144,7 @@ const CORE = [
   './js/core/unokick.js?v=34',
   './js/core/ismod.js?v=34',
   './css/menu/iconfixallv1.css?v=34',
-  './js/core/iconall.js?v=34',
+  './js/core/iconall.js?v=off1',
   './css/menu/publicbgmcss.css?v=34',
   './css/theme/skcss.css?v=34',
   './js/theme/skthemelockjs.js?v=34',
@@ -207,6 +202,15 @@ self.addEventListener('fetch', (ev) => {
   // và mọi request ngoài luôn đi thẳng ra mạng, không bị cache.
   if (url.origin !== self.location.origin) return;
 
+  // Engine và WASM: đã có trong kho thì dùng luôn, không tải lại (xem js/core/preload.js)
+  if (/\/(stockfish-19-lite(-single)?\.(js|wasm)|fairy-stockfish(\.worker)?\.(js|wasm)|wasm\/\w+\.wasm)$/.test(url.pathname)) {
+    e.respondWith(caches.open('sky-assets-v1').then((c) => c.match(req).then((r) => r || fetch(req).then((res) => {
+      if (res && res.ok) c.put(req, res.clone()).catch(() => {});
+      return res;
+    }))));
+    return;
+  }
+
   // Trang chính: ưu tiên mạng (luôn có bản mới), mất mạng thì dùng bản đã lưu
   if (req.mode === 'navigate') {
     e.respondWith(
@@ -218,7 +222,7 @@ self.addEventListener('fetch', (ev) => {
           }
           return res;
         })
-        .catch(() => caches.match(req)
+        .catch(() => caches.match(req, { ignoreSearch: true })
           .then((r) => r || caches.match('./index.html'))
           .then((r) => r || caches.match('./')))
     );

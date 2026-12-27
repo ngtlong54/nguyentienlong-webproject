@@ -20,14 +20,15 @@ function url(m){
 function img(m){
   var e=document.createElement('img');
   e.className='twe';e.alt=m;e.draggable=false;e.src=url(m);
-  e.onerror=function(){e.style.display='none'};
+  /* mất mạng: dùng emoji của máy */
+  e.onerror=function(){var s=document.createElement('span');s.className='twt';s.textContent=m;if(e.parentNode)e.parentNode.replaceChild(s,e)};
   return e;
 }
 function strip(t){return String(t).replace(RE,function(m){return ignore(m)?m:''}).replace(/^\s+/,'')}
 function fixText(n){
   var p=n.parentNode;if(!p)return;
   var nn=p.nodeName,t=n.nodeValue;
-  if(!t||SKIPTAG[nn]||(p.namespaceURI||'').indexOf('svg')>=0)return;
+  if(!t||p.className==='twt'||SKIPTAG[nn]||(p.namespaceURI||'').indexOf('svg')>=0)return;
   if(!TEST.test(t))return;
   if(nn==='OPTION'){n.nodeValue=strip(t);return}
   var f=document.createDocumentFragment(),last=0,m,any=false;
