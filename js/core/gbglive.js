@@ -56,7 +56,7 @@ function T(x,y,inner,s,rot){return '<g transform="translate('+F(x)+' '+F(y)+')'+
 function stp(a){return a.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'"'+(s[2]!=null?' stop-opacity="'+s[2]+'"':'')+'/>'}).join('')}
 function lg(id,a,v){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(v?0:1)+'" y2="'+(v?1:0)+'">'+stp(a)+'</linearGradient>'}
 function rg(id,a){return '<radialGradient id="'+id+'">'+stp(a)+'</radialGradient>'}
-function svg(w,h,defs,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice"><style>'+CSS+(window.__bgIsStatic()?'.a{animation-play-state:paused!important}':'')+'</style><defs>'+defs+'</defs>'+body+'</svg>'}
+function svg(w,h,defs,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice"><style>'+CSS+(window.__bgIsStatic()||window.__bgInGame?'.a{animation-play-state:paused!important}':'')+'</style><defs>'+defs+'</defs>'+body+'</svg>'}
 var EA='ease-in-out';
 
 /* ---------- Sky Jump: ngày nắng, mây trôi, đảo nổi, khinh khí cầu, chim ---------- */
@@ -179,12 +179,13 @@ function tUno(){
 
 var BUILD={jump:tJump,sky:tSky,deep:tDeep,hell:tHell,caro:tCaro,chess:tChess,xq:tXq,uno:tUno},CACHE={};
 function url(k){
- var K=k+(window.__bgIsStatic()?'#s':'');if(!CACHE[K]){try{CACHE[K]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BUILD[k]())}catch(e){CACHE[K]=''}}return CACHE[K];
+ var K=k+(window.__bgIsStatic()||window.__bgInGame?'#s':'');if(!CACHE[K]){try{CACHE[K]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BUILD[k]())}catch(e){CACHE[K]=''}}return CACHE[K];
 }
 window.__gbgAnimUrl=url;
 
 var st=document.createElement('style');st.id='animBgCss';
 st.textContent='#wrap{isolation:isolate}#gbgLive{position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden;background:#10131c}'+
+ 'html.ingame #hub h1{animation-play-state:paused!important}'+
  '#gbgLive img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}#gbgLive img.on{opacity:1}';
 (document.head||document.documentElement).appendChild(st);
 
@@ -206,6 +207,12 @@ window.__gbgLive={
  refresh:function(){if(key)this.show(key)},
  get key(){return key}
 };
+/* đang trong ván: đứng hình nền động phía sau cho đỡ lag */
+setInterval(function(){
+ var g=!!document.querySelector('#cvUI.on,#caroUI.on,#olUI.on,#unUI.on');
+ if(g===!!window.__bgInGame)return;
+ window.__bgInGame=g;document.documentElement.classList.toggle('ingame',g);window.__gbgLive.refresh();
+},400);
 /*PFB_STATIC_V2 poll*/
 (function(){var s=window.__bgIsStatic();setInterval(function(){var n=window.__bgIsStatic();if(n!==s){s=n;var L=window.__gbgLive;if(L&&L.refresh)L.refresh()}},300)})();
 

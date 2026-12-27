@@ -278,16 +278,48 @@ if(A1.mate!=null&&!A1.terminal)mw=s.t==='w'?A1.mate:-A1.mate;
 CUR={key:fenKey(s),cpW:cpW,mateW:mw,best:A1.best,bestSan:'',stm:s.t,terminal:!!A1.terminal};
 if(A1.best){var bm=uciToMove(s,A1.best);if(bm)CUR.bestSan=san(s,bm)}
 }
-async function rateMove(d,V,gid,prevLoss){
+/*CAPS-SYNC: kết quả chấm mỗi nước lưu chung trong phòng (sfl/g<ván>/p<nước>), hai người và khán giả cùng dùng một số*/
+function online(){var M=I().M();return (M==='on'||M==='spec')&&!!I().R()}
+function shMap(){var R=I().R();return (R&&R.sfl&&R.sfl['g'+(R.rid||1)])||{}}
+function shGet(ply,key){var e=shMap()['p'+ply];return e&&e.key===key?e:null}
+function shPut(e){
+var i=I(),R=i.R(),g='g'+(R.rid||1);
+R.sfl=R.sfl||{};R.sfl[g]=R.sfl[g]||{};R.sfl[g]['p'+e.ply]=e;
+fetch(DBURL+'/'+ROOMS+'/'+i.rid()+'/sfl/'+g+'/p'+e.ply+'.json',{method:'PUT',body:JSON.stringify(e),cache:'no-store'}).catch(function(){});
+}
+function shMerge(k){
+if(!online())return false;
+var R=I().R(),mc=R.mc||0,m=shMap(),ch=false;
+Object.keys(m).forEach(function(p){
+var e=m[p];if(!e||!CLS[e.cls]||!(e.ply<=mc)||(e.ply===mc&&e.key!==k))return;
+var old=null;for(var n=0;n<LOG.length;n++)if(LOG[n].ply===e.ply)old=LOG[n];
+if(old&&old.key===e.key&&old.cls===e.cls&&old.acc===e.acc&&old.cpW===e.cpW&&old.loss===e.loss)return;
+LOG=LOG.filter(function(x){return x.ply!==e.ply});LOG.push(e);ch=true;
+});
+if(ch)LOG.sort(function(a,b){return a.ply-b.ply});
+return ch;
+}
+/* chỉ máy của người vừa đi chấm; máy kia chờ, quá lâu chưa có thì mới tự chấm (đỡ lag) */
+function rateShared(d,V,gid,pl){
+var ply=plyNow();
+if(!online()){rateMove(d,V,gid,pl,ply);return}
+var k=fenKey(V.s),C=window.__CVR,mine=I().M()==='on'&&C&&C.role&&d.before.t===(I().R().wh===C.role?'w':'b');
+if(mine){rateMove(d,V,gid,pl,ply);return}
+setTimeout(function(){if(gid===GAME.id&&!shGet(ply,k))rateMove(d,V,gid,pl,ply)},I().M()==='on'?6000:9000);
+}
+async function rateMove(d,V,gid,prevLoss,ply){
 var s=V.s,A1=await analyze(s),A0=await analyze(d.before);
 if(!A0||!A1||gid!==GAME.id)return;
 await window.__SCORE.ready;
 var r=classify(d.before,d.m,s,A0,A1,prevLoss);
 if(!r)return;
-var ply=plyNow();
 var ent={ply:ply,color:d.before.t,san:san(d.before,d.m),uci:r.uci,cls:r.cls,loss:r.loss,acc:r.acc,key:fenKey(s),
 bestUci:A0.best,bestSan:(function(){var bm=uciToMove(d.before,A0.best);return bm?san(d.before,bm):''})(),
-cpW:d.before.t==='w'?r.ca:-r.ca};
+cpW:Math.round(d.before.t==='w'?r.ca:-r.ca)};
+if(online()){
+ent.loss=Math.round(ent.loss*1000)/1000;ent.acc=Math.round(ent.acc*10)/10;
+var had=shGet(ply,ent.key);if(had)ent=had;else shPut(ent);
+}
 LOG=LOG.filter(function(x){return x.ply!==ply&&x.key!==ent.key});
 LOG.push(ent);LOG.sort(function(a,b){return a.ply-b.ply});
 if(fenKey(I().view().s)===ent.key)setCur(s,A1);
@@ -340,10 +372,11 @@ else if(CFG.rate){
 var d=derive(V),gid=GAME.id;
 var pl=LOG.length?LOG[LOG.length-1].loss:0;
 PREV={s:V.s,key:k};
-if(d)rateMove(d,V,gid,pl);
+if(d)rateShared(d,V,gid,pl);
 else analyze(V.s).then(function(A){if(A&&gid===GAME.id&&fenKey(I().view().s)===k){setCur(V.s,A);ui();redraw()}});
 }else PREV={s:V.s,key:k};
 }
+if(shMerge(k))ui();
 var R=i.R();var sf=R&&R.sfr?R.sfr:'';
 if(sf!==tick.sf){tick.sf=sf;ui()}
 autoTick(V);
