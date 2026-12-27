@@ -2,7 +2,7 @@
 (function(){
 var W=null,SRC=document.currentScript&&document.currentScript.src;
 var NAMES=['brilliant','great','best','excellent','good','book','tricky','inaccuracy','mistake','miss','blunder'];
-var fast=false;try{fast=localStorage.getItem('score_mode')==='fast'}catch(e){}
+var fast=true;try{fast=localStorage.getItem('score_mode')!=='deep'}catch(e){}
 var ready=fetch(new URL('../../wasm/score.wasm?v=1',SRC))
 .then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
 .then(function(b){return WebAssembly.instantiate(b,{})})
@@ -12,8 +12,8 @@ function paint(){Array.prototype.forEach.call(document.querySelectorAll('.scmode
 var on=(b.dataset.m==='fast')===fast;b.style.background=on?'#2e7d4f':'transparent';b.style.color=on?'#fff':'inherit';b.setAttribute('aria-pressed',on)})}
 window.__SCORE={
 ready:ready,
-depth:function(){return fast?12:20},
-ms:function(){return fast?1500:4000},
+depth:function(){return fast?10:16},
+ms:function(){return fast?500:1000},
 /* trả về {cls,loss,acc} hoặc null nếu chưa có WASM */
 rate:function(x){
 if(!W)return null;

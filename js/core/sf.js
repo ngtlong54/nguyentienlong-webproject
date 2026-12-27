@@ -10,8 +10,8 @@ var $=function(id){return document.getElementById(id)};
 var JS_FILE='stockfish-19-lite-single.js',WASM_FILE='stockfish-19-lite-single.wasm';
 /* Bản đa luồng: chỉ chạy khi trang đã cô lập (COOP/COEP do sw.js gắn). Lỗi thì quay về bản một luồng. */
 var MT_URL=window.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined'&&document.currentScript?new URL('../../stockfish-19-lite.js',document.currentScript.src).href:'';
-/* chừa 1 nhân cho giao diện; điện thoại tối đa 4 luồng (đỡ nóng máy), máy tính tối đa 8 */
-var THREADS=Math.max(1,Math.min(/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)?4:8,(navigator.hardwareConcurrency||2)-1));
+/* dùng nửa số nhân để máy không giật: điện thoại tối đa 2 luồng, máy tính tối đa 4 */
+var THREADS=Math.max(1,Math.min(/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)?2:4,Math.floor((navigator.hardwareConcurrency||2)/2)));
 /* Thứ tự thử tải engine: cùng thư mục với index.html -> GitHub raw -> jsDelivr */
 var BASES=['','https://raw.githubusercontent.com/ngtlong54/nguyentienlong-webproject/main/','https://cdn.jsdelivr.net/gh/ngtlong54/nguyentienlong-webproject@main/'];
 var DBURL='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',ROOMS='chess_rooms';
