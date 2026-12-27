@@ -209,7 +209,7 @@ window.__gbgLive={
 };
 /* đang trong ván: đứng hình nền động phía sau cho đỡ lag */
 setInterval(function(){
- var g=!!document.querySelector('#cvUI.on,#caroUI.on,#unUI.on');
+ var g=!!document.querySelector('#cvUI.on,#caroUI.on,#olUI.on,#unUI.on');
  if(g===!!window.__bgInGame)return;
  window.__bgInGame=g;document.documentElement.classList.toggle('ingame',g);window.__gbgLive.refresh();
 },400);
