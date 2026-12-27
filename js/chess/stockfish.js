@@ -9,6 +9,10 @@ var $=function(id){return document.getElementById(id)};
 
 /* ================= CẤU HÌNH ================= */
 var JS_FILE='stockfish-19-lite-single.js',WASM_FILE='stockfish-19-lite-single.wasm';
+/* Bản đa luồng: chỉ chạy khi trang đã cô lập (COOP/COEP do sw.js gắn). Lỗi thì quay về bản một luồng. */
+var MT_URL=window.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined'&&document.currentScript?new URL('../../stockfish-19-lite.js',document.currentScript.src).href:'';
+/* chừa 1 nhân cho giao diện; điện thoại tối đa 4 luồng (đỡ nóng máy), máy tính tối đa 8 */
+var THREADS=Math.max(1,Math.min(/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)?4:8,(navigator.hardwareConcurrency||2)-1));
 /* Thứ tự thử tải engine: cùng thư mục với index.html -> GitHub raw -> jsDelivr */
 var BASES=['','https://raw.githubusercontent.com/ngtlong54/nguyentienlong-webproject/main/','https://cdn.jsdelivr.net/gh/ngtlong54/nguyentienlong-webproject@main/'];
 var DBURL='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',ROOMS='chess_rooms';
@@ -320,6 +324,7 @@ function nextMode(why){
 if(why)console.warn('[SF] mode lỗi:',why);
 killWorker();
 var modes=['hash','inline'];
+if(MT_URL&&THREADS>1)modes.unshift('mt');
 if(EN.base==='')modes.push('direct');
 EN.mode++;
 if(EN.mode>=modes.length){eflag(0,'engine không phản hồi (đã thử '+modes.join('/')+(why?'; '+why:'')+')');return}
@@ -329,7 +334,10 @@ function b64(buf){var u=new Uint8Array(buf),s='',i,n=0x8000;for(i=0;i<u.length;i
 function startWorker(mode){
 var w;EN.gotUci=0;
 try{
-if(mode==='direct'){
+EN.cur_mode=mode;
+if(mode==='mt'){
+w=new Worker(MT_URL);
+}else if(mode==='direct'){
 w=new Worker(JS_FILE+'#'+WASM_FILE);
 }else{
 var wurl=URL.createObjectURL(new Blob([EN.wb],{type:'application/wasm'}));
@@ -348,7 +356,7 @@ w=new Worker(mode==='hash'?ju+'#'+encodeURIComponent(wurl):ju);
 EN.w=w;
 var seen=0;
 w.onmessage=function(e){if(EN.w!==w)return;var d=e.data,s=typeof d==='string'?d:String((d&&d.data)||d||'');if(seen++<6)console.log('[SF:'+mode+']',s);onLine(s)};
-w.onerror=function(e){if(EN.w!==w)return;if(e&&e.preventDefault)e.preventDefault();if(EN.st==='loading')nextMode(mode+': '+(e&&e.message?e.message:'Worker lỗi'));else{eflag(0,'Worker lỗi '+(e&&e.message?e.message:''));sfRevive()}};
+w.onerror=function(e){if(EN.w!==w)return;if(e&&e.preventDefault)e.preventDefault();if(mode==='mt'&&EN.st!=='loading')MT_URL='';if(EN.st==='loading')nextMode(mode+': '+(e&&e.message?e.message:'Worker lỗi'));else{eflag(0,'Worker lỗi '+(e&&e.message?e.message:''));sfRevive()}};
 EN.hb=setTimeout(function(){if(EN.st==='loading'&&EN.w===w)nextMode(mode+': hết thời gian chờ')},20000);
 esend('uci');
 EN.ri=setInterval(function(){if(EN.st!=='loading'||EN.w!==w||EN.gotUci){clearInterval(EN.ri);return}esend('uci')},2500);
@@ -356,7 +364,7 @@ EN.ri=setInterval(function(){if(EN.st!=='loading'||EN.w!==w||EN.gotUci){clearInt
 function onLine(l){
 l=l.trim();if(!l)return;
 if(l.indexOf('CRITICAL ERROR')>=0){console.warn('[SF]',l);EN.why=l.replace(/^.*Reason:\s*/,'');return}
-if(l==='uciok'){if(EN.st!=='loading'||EN.gotUci)return;EN.gotUci=1;esend('setoption name Hash value 16');esend('isready');return}
+if(l==='uciok'){if(EN.st!=='loading'||EN.gotUci)return;EN.gotUci=1;if(EN.cur_mode==='mt')esend('setoption name Threads value '+THREADS);esend('setoption name Hash value 16');esend('isready');return}
 if(l==='readyok'){if(EN.st==='loading'){EN.st='ready';clearTimeout(EN.hb);ui()}pump();return}
 var j=EN.cur;if(!j)return;
 if(l.indexOf('info ')===0&&l.indexOf(' score ')>0&&l.indexOf('bound')<0){
