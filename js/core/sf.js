@@ -20,20 +20,23 @@ var TEX_URL={};
 var LEVELS={max:{d:18,skill:20},strong:{d:14,skill:16},mid:{d:8,skill:9},weak:{d:4,skill:2}};
 
 var CLS={
-brilliant:{vn:'Tuyệt diệu',sym:'!!',col:'#0891a8'},
-great:{vn:'Rất hay',sym:'!',col:'#3567d6'},
-best:{vn:'Tốt nhất',sym:'👍',col:'#178a50'},
-excellent:{vn:'Xuất sắc',sym:'',col:'#55a63a'},
-good:{vn:'Tốt',sym:'',col:'#73907c'},
-book:{vn:'Lý thuyết',sym:'',col:'#8c6a50'},
+brilliant:{vn:'Thiên tài',sym:'!!',col:'#12a5a8'},
+great:{vn:'Rất mạnh, khó tìm',sym:'!',col:'#1f72d0'},
+best:{vn:'Tốt nhất',sym:'★',col:'#1e9e3e'},
+excellent:{vn:'Rất tốt',sym:'👍',col:'#4fa82e'},
+good:{vn:'Tốt',sym:'✓',col:'#5a9e52'},
+book:{vn:'Theo lý thuyết',sym:'📖',col:'#8a5a2b'},
+forced:{vn:'Bắt buộc',sym:'→',col:'#5f7485'},
 tricky:{vn:'Lắt léo',sym:'!?',col:'#8648cf'},
-inaccuracy:{vn:'Thiếu chính xác',sym:'?!',col:'#c99400'},
-mistake:{vn:'Sai lầm',sym:'?',col:'#dd6b14'},
-miss:{vn:'Bỏ lỡ',sym:'',col:'#bd4677'},
-blunder:{vn:'Sai lầm nghiêm trọng',sym:'??',col:'#c22b2b'}
+inaccuracy:{vn:'Kém chính xác',sym:'?!',col:'#f2a900'},
+mistake:{vn:'Sai lầm',sym:'?',col:'#f07c0a'},
+miss:{vn:'Bỏ lỡ cơ hội',sym:'✕',col:'#e0362f'},
+blunder:{vn:'Sai lầm nghiêm trọng',sym:'??',col:'#c4161c'}
 };
-var ORDER=['brilliant','great','best','excellent','good','book','tricky','inaccuracy','mistake','miss','blunder'];
-var CODE={brilliant:'B',great:'G',best:'S',excellent:'X',good:'O',book:'K',tricky:'T',inaccuracy:'I',mistake:'M',miss:'Z',blunder:'D'},DECODE={};
+/* huy hiệu kết thúc ván */
+var END={mate:{col:'#111111'},resign:{col:'#111111'},win:{col:'#2e9e44'}};
+var ORDER=['brilliant','great','best','excellent','good','book','forced','tricky','inaccuracy','mistake','miss','blunder'];
+var CODE={brilliant:'B',great:'G',best:'S',excellent:'X',good:'O',book:'K',forced:'F',tricky:'T',inaccuracy:'I',mistake:'M',miss:'Z',blunder:'D'},DECODE={};
 ORDER.forEach(function(k){DECODE[CODE[k]]=k});
 
 /* ================= TIỆN ÍCH CỜ ================= */
@@ -273,6 +276,7 @@ function classify(before,m,after,A0,A1,prevLoss){
 var L=A0.lines,cb=L[0]?cpOf(L[0]):0,ca=-A1.cp,uci=moveToUci(m);
 var r=window.__SCORE.rate({cb:cb,ca:ca,isBest:A0.best===uci,choices:E.legal(before).length,second:L.length>1?cpOf(L[1]):NaN,
 sac:sacrifice(before,m,A1),book:isBook(after),hadMate:!!(L[0]&&L[0].mate>0),prevLoss:prevLoss});
+if(r&&r.cls!=='book'&&E.legal(before).length===1)r.cls='forced';
 return r&&{cls:r.cls,loss:r.loss,acc:r.acc,cb:cb,ca:ca,uci:uci,best:A0.best};
 }
 
@@ -435,19 +439,23 @@ if(EN.st==='idle')loadEngine();else pump();
 var GL={
 brilliant:'<text x="16" y="21.4" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="15" fill="#fff">!!</text>',
 great:'<text x="16" y="22.8" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="19" fill="#fff">!</text>',
-best:'<rect x="8" y="14.5" width="4.2" height="10" rx="1" fill="#fff"/><path d="M13.8 24.5v-10l3.4-6.3c1.7-.5 3.1.9 2.7 2.6l-.8 3.4h4.6c1.2 0 2.1 1.1 1.8 2.3l-1.6 6.5c-.2.9-1 1.5-1.9 1.5z" fill="#fff"/>',
-excellent:'<path d="M9.5 16L16 10l6.5 6M9.5 23L16 17l6.5 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+best:'<path d="M16 6.5l2.8 6 6.5 .8-4.8 4.5 1.3 6.5-5.8-3.3-5.8  3.3 1.3-6.5 -4.8 -4.5  6.5 -.8z" fill="#fff"/>',
+excellent:'<rect x="8" y="14.5" width="4.2" height="10" rx="1" fill="#fff"/><path d="M13.8 24.5v-10l3.4-6.3c1.7-.5 3.1.9 2.7 2.6l-.8 3.4h4.6c1.2 0 2.1 1.1 1.8 2.3l-1.6 6.5c-.2.9-1 1.5-1.9 1.5z" fill="#fff"/>',
 good:'<path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
-book:'<path d="M11 8.5h10v15l-5-4-5 4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+book:'<path d="M16 11c-2-2-5-2.500-8.500-1.500v13c3.500-1 6.500-.5 8.500 1.500 2-2 5-2.500 8.500-1.500v-13c-3.500-1-6.500-.5-8.500 1.500z" fill="#fff"/><path d="M16 11v13" stroke="#8a5a2b" stroke-width="1.500"/>',
+forced:'<path d="M8 16h15M17 9.500l6.500 6.500-6.500 6.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
 tricky:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">!?</text>',
 inaccuracy:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">?!</text>',
 mistake:'<text x="16" y="22.8" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="19" fill="#fff">?</text>',
-miss:'<circle cx="16" cy="16" r="7.5" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M9.5 22.5l13-13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
-blunder:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">??</text>'
+miss:'<path d="M10.5 10.5l11 11M21.5 10.5l-11 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+blunder:'<text x="16" y="21.0" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">??</text>',
+mate:'<text x="16" y="23" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-weight="900" font-size="20" fill="#fff">#</text>',
+resign:'<path d="M10.5 25V7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11.5 8c4-2 7 2.5 12 .5v9c-5 2-8-2.5-12-.5z" fill="#fff"/>',
+win:'<path d="M7.5 11l5 4 3.5-7 3.5 7 5-4-2 11h-13z" fill="#fff"/><rect x="9.5" y="23" width="13" height="2.6" rx="1" fill="#fff"/>'
 };
 function badgeUri(c){
 if(TEX_URL[c])return TEX_URL[c];
-var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64"><rect x="2" y="3.2" width="28" height="28" rx="9" fill="rgba(0,0,0,.32)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="'+CLS[c].col+'" stroke="#fff" stroke-width="1.5"/>'+GL[c]+'</svg>';
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64"><circle cx="16" cy="17.2" r="14" fill="rgba(0,0,0,.32)"/><circle cx="16" cy="16" r="14" fill="'+(CLS[c]||END[c]).col+'" stroke="#fff" stroke-width="1.5"/>'+GL[c]+'</svg>';
 return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 var IMG={};
@@ -699,7 +707,7 @@ var lm=$('sfLast');
 if(shown){
 var nm=shown.san,pre=(shown.color==='w'?'Trắng':'Đen')+' · '+nm;
 var extra='';
-if(shown.cls!=='best'&&shown.cls!=='brilliant'&&shown.cls!=='great'&&shown.cls!=='book'&&shown.bestUci){
+if(shown.cls!=='best'&&shown.cls!=='brilliant'&&shown.cls!=='great'&&shown.cls!=='book'&&shown.cls!=='forced'&&shown.bestUci){
 var bs=shown.bestSan;
 extra=' · Nước tốt nhất: <b>'+(bs||shown.bestUci)+'</b>';
 }
@@ -793,7 +801,7 @@ setInterval(function(){ui();syncAdm();cbSync()},1000);
 return true;
 }
 
-window.__SF={reset:function(){resetGame(GAME.id)},cfg:CFG,analyze:analyze,ui:ui,setTexture:function(c,u){if(CLS[c]){TEX_URL[c]=u;delete IMG[c]}},
+window.__SF={endImg:badgeImg,reset:function(){resetGame(GAME.id)},cfg:CFG,analyze:analyze,ui:ui,setTexture:function(c,u){if(CLS[c]){TEX_URL[c]=u;delete IMG[c]}},
 _t:{sfWhy:sfWhy,toFen:toFen,fenKey:fenKey,validPos:validPos,uciToMove:uciToMove,moveToUci:moveToUci,san:san,wp:wp,classify:classify,isBook:isBook,sacrifice:sacrifice,badgeUri:badgeUri,CLS:CLS}};
 if(typeof document!=='undefined'&&document.getElementById)initUI();
 })();

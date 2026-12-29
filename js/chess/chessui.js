@@ -259,12 +259,28 @@ size=Math.floor(Math.max(220,Math.min(520,window.__fitW($('cvUI'),w),(innerHeigh
 var dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=ht+'px';cv.width=Math.round(size*dpr);cv.height=Math.round(ht*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
 }
+/* huy hiệu trên ô vua khi hết ván: chiếu hết / đầu hàng (đen), thắng (xanh) */
+function endPaint(V){
+var SF=window.__SF,win='',how='';if(!SF||!SF.endImg)return;
+if(M==='off'){if(G&&G.over&&G.win!=='d'){win=G.win;how=G.over}}
+else if(R&&R.status==='done'&&(R.winner==='X'||R.winner==='O')){win=R.winner===R.wh?'w':'b';how=R.how}
+if(win!=='w'&&win!=='b')return;
+var cs=size/COLS,rad=cs*.25;
+V.s.b.forEach(function(p,sq){
+if(!p||!isK(p))return;
+var k=E.cl(p)===win?'win':(how==='mate'||how==='resign'?how:'');if(!k)return;
+var r=Math.floor(sq/COLS),c=sq%COLS;if(V.flip){r=ROWS-1-r;c=COLS-1-c}
+var im=SF.endImg(k);/* góc trái trên, không đè huy hiệu chấm nước đi ở góc phải */
+if(im.complete&&im.naturalWidth)cx.drawImage(im,c*cs,r*cs,rad*2,rad*2);
+});
+}
 function draw(){
 if(M!=='off'&&!R)return;
 var V=view(),tg=null;
 if(MX&&mxDim(V.s))fit();
 if(sel>=0&&V.mover)tg=LG(V).filter(function(m){return m.f===sel}).map(function(m){return m.t});
 cx.clearRect(0,0,size,size*ROWS/COLS);ghRec(V.s);ghPeek();paintBoard(cx,size,ghMix(V.s),V.last,V.flip,V.mover?sel:-1,tg);try{pmPaint(V)}catch(e){}try{pmTick(V)}catch(e){}try{window.__sfPaint&&window.__sfPaint(cx,V,size)}catch(e){}
+try{endPaint(V)}catch(e){}
 }
 window.__cvRedraw=function(){try{draw()}catch(e){}};window.__SFI={vk:function(){return vk()},freeSet:function(fn){return freeSet(fn)},freeEdit:function(v){freeEdit(v)},admEdit:function(fn){return admEdit(fn)},admSet:function(fn){return admSetPos(fn)},view:function(){return view()},doMove:function(m){return doMove(m)},LG:function(V){return LG(V)},AON:function(){return AON()},XV:function(){return XV},M:function(){return M},R:function(){return R},G:function(){return G},rid:function(){return rid}};
 function ghS(){return window.__cvGHS||(window.__cvGHS={h:[],g:{},n:0,k:''})}

@@ -11,8 +11,8 @@ var CLS=SFT.CLS,badgeUri=SFT.badgeUri,wp=SFT.wp;
 var JS_FILE='fairy-stockfish.js',WASM_FILE='fairy-stockfish.wasm',WORKER_FILE='fairy-stockfish.worker.js';
 var DBURL='https://sky-nohope-default-rtdb.asia-southeast1.firebasedatabase.app',ROOMS='chess_rooms';
 var LEVELS={max:{d:20,skill:20},strong:{d:14,skill:15},mid:{d:8,skill:8},weak:{d:4,skill:0}};
-var ORDER=['brilliant','great','best','excellent','good','book','tricky','inaccuracy','mistake','miss','blunder'];
-var CODE={brilliant:'B',great:'G',best:'S',excellent:'X',good:'O',book:'K',tricky:'T',inaccuracy:'I',mistake:'M',miss:'Z',blunder:'D'},DECODE={};
+var ORDER=['brilliant','great','best','excellent','good','book','forced','tricky','inaccuracy','mistake','miss','blunder'];
+var CODE={brilliant:'B',great:'G',best:'S',excellent:'X',good:'O',book:'K',forced:'F',tricky:'T',inaccuracy:'I',mistake:'M',miss:'Z',blunder:'D'},DECODE={};
 ORDER.forEach(function(k){DECODE[CODE[k]]=k});
 var CFG={rate:true,hint:false,auto:false,lvl:'max',mt:1000};
 try{var o=JSON.parse(localStorage.getItem('xf_cfg')||'{}');
@@ -116,6 +116,7 @@ function classify(before,m,after,A0,A1,prevLoss){
 var L=A0.lines,cb=L[0]?cpOf(L[0]):0,ca=-A1.cp,uci=moveToUci(m);
 var r=window.__SCORE.rate({cb:cb,ca:ca,isBest:A0.best===uci,choices:E.legal(before).length,second:L.length>1?cpOf(L[1]):NaN,
 sac:sacrifice(before,m,A1),book:isBook(after),hadMate:!!(L[0]&&L[0].mate>0),prevLoss:prevLoss});
+if(r&&r.cls!=='book'&&E.legal(before).length===1)r.cls='forced';
 return r&&{cls:r.cls,loss:r.loss,acc:r.acc,cb:cb,ca:ca,uci:uci,best:A0.best};
 }
 
@@ -503,7 +504,7 @@ if(!shown)shown=pub;
 var lm=$('xfLast');
 if(shown){
 var pre=(shown.color==='w'?'Đỏ':'Đen')+' · '+shown.san,extra='';
-if(shown.cls!=='best'&&shown.cls!=='brilliant'&&shown.cls!=='great'&&shown.cls!=='book'&&shown.bestUci){
+if(shown.cls!=='best'&&shown.cls!=='brilliant'&&shown.cls!=='great'&&shown.cls!=='book'&&shown.cls!=='forced'&&shown.bestUci){
 extra=' · Nước tốt nhất: <b>'+(shown.bestSan||shown.bestUci)+'</b>';
 }
 lm.innerHTML=icon(shown.cls,22)+' <span><b style="color:'+CLS[shown.cls].col+'">'+CLS[shown.cls].vn+'</b> — '+pre+extra+(shown.pub?' <i style="opacity:.6">(Fairy-Stockfish công khai)</i>':'')+'</span>';
