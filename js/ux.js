@@ -25,7 +25,7 @@ window.__askExit=function(){
 /* bề rộng thật của bàn cờ, để bố cục ngang chừa đúng chỗ */
 (function(){
 if(!window.ResizeObserver)return;
-var ro=new ResizeObserver(function(l){l.forEach(function(e){var t=e.target;if(t.offsetWidth)t.parentElement.style.setProperty('--bw',t.offsetWidth+'px')})});
+var ro=new ResizeObserver(function(l){l.forEach(function(e){var t=e.target;if(t.offsetWidth){t.parentElement.style.setProperty('--bw',t.offsetWidth+'px');t.parentElement.style.setProperty('--bh',t.offsetHeight+'px')}})});
 var seen=new WeakSet();
 setInterval(function(){['cvBw','crCv'].forEach(function(id){var t=document.getElementById(id);if(t&&!seen.has(t)){seen.add(t);ro.observe(t)}})},300);
 })();

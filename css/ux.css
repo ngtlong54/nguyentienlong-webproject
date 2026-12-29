@@ -79,11 +79,20 @@ html :is(#cvUI,#cvPick,#unPick,#olPick,#olUI)>.olbox{max-width:560px}
 /* thẻ độ khó cao theo nội dung, không cắt chữ */
 html #ui #modeList .mode{aspect-ratio:auto!important;height:auto!important;min-height:120px}
 
-/* điện thoại xoay ngang: bàn cờ bên trái, nút bên phải */
-@media (orientation:landscape) and (max-height:620px){
+/* xoay ngang (điện thoại) và màn hình rộng (laptop, tablet ngang): bàn cờ bên trái, nút bên phải.
+   Điều kiện này phải khớp với matchMedia trong js/chess/chessui.js và js/caro/caro.js */
+@media (orientation:landscape) and (max-height:620px),(orientation:landscape) and (min-width:900px) and (max-height:1100px){
  html :is(#caroUI,#cvUI).on{padding-top:8px!important;padding-bottom:8px!important}
- html #cvUI>.olbox:has(#cvBw),html #caroUI>.cr-box:has(#crCv){display:block!important;position:relative;max-width:880px;padding:8px 8px 8px calc(var(--bw,240px) + 18px);min-height:calc(100dvh - 16px);box-sizing:border-box}
- html #cvUI #cvBw,html #caroUI #crCv{position:absolute;left:8px;top:4px;margin:0;max-width:none}
+ html #cvUI>.olbox:has(#cvBw):not(:has(#cvAdmBar.on)),html #caroUI>.cr-box:has(#crCv){display:block!important;position:relative;max-width:min(calc(var(--bw,240px) + 420px),100%);padding:8px 8px 8px calc(var(--bw,240px) + 18px);min-height:min(calc(100dvh - 16px),calc(var(--bh,240px) + 16px));box-sizing:border-box}
+ html #cvUI>.olbox:not(:has(#cvAdmBar.on)) #cvBw,html #caroUI #crCv{position:absolute;left:8px;top:8px;margin:0;max-width:none}
+}
+/* điện thoại xoay ngang: ô chọn thấp lại để thấy đủ nút, danh sách chế độ xếp nhiều cột */
+@media (orientation:landscape) and (max-height:620px){
+ html :is(.opstep[id$="Mode"],#opOff) .big-btn{aspect-ratio:auto!important;min-height:clamp(84px,32vh,150px)}
+ html #ui #modes.panel{max-width:760px}
+ html #ui #modeList{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html #ui #modeList .mode{min-height:0!important;padding:6px!important}
+ html #ui #modes h2{margin:0 0 6px}
 }
 /* giữ chỗ cho bảng admin cờ đặt cạnh bàn cờ trên máy tính */
 @media (min-width:900px){html #cvUI>.olbox:has(#cvAdmBar.on){max-width:1000px}}
