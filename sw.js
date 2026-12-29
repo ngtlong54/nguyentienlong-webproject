@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-dff276fa';
+const VERSION = 'v-95e3e310';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -96,7 +96,7 @@ const CORE = [
   './js/chess/pieceskin.js?v=e76211f0',
   './css/theme/uirefreshcss.css?v=d3f96ff4',
   './js/online/room_adm.js?v=b6a18ccd',
-  './js/uno/unogame.js?v=c66bc7ca',
+  './js/uno/unogame.js?v=7f8ea5e2',
   './js/online/spectimejs.js?v=262d9177',
   './css/core/core-12.css?v=f3594e72',
   './js/online/roomboard.js?v=9131644e',
@@ -158,6 +158,7 @@ const CORE = [
   './css/theme/lagfix.css?v=8597f654',
   './css/m3e.css?v=231b5011',
   './js/m3e.js?v=ed18534f',
+  './css/uno/unoux.css?v=01570bb7',
   './css/ux.css?v=a4033ed7',
   './js/ux.js?v=03171ece',
   './js/core/preload.js?v=85decb7e'
