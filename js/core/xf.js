@@ -168,7 +168,7 @@ if(EN.st!=='loading'||EN.gotUci)return;
 EN.gotUci=1;
 esend('setoption name UCI_Variant value xiangqi');
 esend('setoption name Use NNUE value false');
-esend('setoption name Hash value 16');
+esend('setoption name Hash value 32');
 esend('isready');return;
 }
 if(l==='readyok'){if(EN.st==='loading'){EN.st='ready';clearTimeout(EN.hb);clearInterval(EN.ri);ui()}pump();return}
@@ -265,7 +265,7 @@ var i=I(),M=i.M();
 if(M==='off'){var G=i.G();if(G!==GAME.g){GAME.g=G;return 'off#'+(++GAME.gen)}return GAME.id}
 var R=i.R();return M+':'+i.rid()+':'+(R?R.rid:'');
 }
-function resetGame(id){GAME.id=id;LOG=[];CUR={key:'',cpW:0,mateW:null,best:null,bestSan:'',stm:'w',terminal:false};PREV={s:null,key:''};AUTO.key='';ui()}
+function resetGame(id){var b0=$('xfBar');if(b0){b0.style.display='none';$('xfBarW').style.width='50%'}GAME.id=id;LOG=[];CUR={key:'',cpW:0,mateW:null,best:null,bestSan:'',stm:'w',terminal:false};PREV={s:null,key:''};AUTO.key='';ui()}
 function derive(V){
 var last=V.last;if(!last||last[0]<0||last[1]<0)return null;
 var i=I(),M=i.M(),before=null;
@@ -493,7 +493,10 @@ $('xfEv').textContent=cp.terminal?'Kết thúc':evTxt(cp.cpW,cp.mateW);
 bar.style.display='';
 }else if(pub){
 $('xfBarW').style.width=wp(pub.cpW).toFixed(1)+'%';$('xfEv').textContent=evTxt(pub.cpW,null);bar.style.display='';
-}else bar.style.display='none';
+}else if(LOG.length){/*giữ điểm của nước chấm gần nhất*/
+var lc=LOG[LOG.length-1].cpW;
+$('xfBarW').style.width=wp(lc).toFixed(1)+'%';$('xfEv').textContent=evTxt(lc,null);bar.style.display='';
+}
 var shown=null;
 if(V&&V.s){var k=fenKey(V.s);for(var n=LOG.length-1;n>=0;n--)if(LOG[n].key===k){shown=LOG[n];break}}
 if(!shown)shown=pub;
@@ -562,7 +565,7 @@ css.textContent='#xfBox{margin:8px auto;max-width:440px;padding:8px 10px;border-
 document.head.appendChild(css);
 BOX=el('div','',
 '<div class="xfh"><span>🐉 Fairy-Stockfish chấm nước đi (cờ tướng)</span><label><input type="checkbox" id="xfTog"> Bật</label></div>'+
-'<div id="xfSt"></div><div id="xfBar"><div id="xfBarW"></div><span id="xfEv"></span></div>'+
+'<div id="xfSt"></div><div id="xfBar" style="display:none"><div id="xfBarW"></div><span id="xfEv"></span></div>'+
 '<div id="xfLast"></div><div id="xfMoves"></div><div id="xfAcc"></div>'+
 '<details id="xfLg" style="display:none"><summary>Thống kê đánh giá (Đỏ | Đen)</summary><div id="xfLgBody"></div></details>');
 BOX.id='xfBox';BOX.style.display='none';

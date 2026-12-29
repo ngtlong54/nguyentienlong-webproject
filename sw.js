@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-95e3e310';
+const VERSION = 'v-b43c690f';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -47,7 +47,7 @@ const CORE = [
   './css/theme/skfxcss.css?v=6df01cff',
   './js/theme/skfxearly.js?v=d7481039',
   './css/theme/gfxcss.css?v=b7daf806',
-  './js/theme/gfxcore.js?v=c1d25f62',
+  './js/theme/gfxcore.js?v=0dcab8e7',
   './css/theme/skultracss.css?v=4922203e',
   './js/theme/skultracore.js?v=58c94a46',
   './js/core/dprcap.js?v=c7110a3b',
@@ -121,9 +121,9 @@ const CORE = [
   './css/theme/helpsamecss.css?v=419fb1e9',
   './css/background/mbgcss.css?v=fcb07ba6',
   './js/core/script-l10494.js?v=b7f5dd52',
-  './js/chess/score.js?v=e611618b',
-  './js/core/sf.js?v=c9f716f8',
-  './js/core/xf.js?v=180c03e4',
+  './js/chess/score.js?v=58adda85',
+  './js/core/sf.js?v=7fe4fbf9',
+  './js/core/xf.js?v=b299fdb7',
   './css/chess/sflevelscss.css?v=880c7eae',
   './js/chess/sfmax.js?v=0840a3b8',
   './js/chess/sflevels.js?v=dffe9e2a',
@@ -156,6 +156,7 @@ const CORE = [
   './js/uno/unohelpextra.js?v=218715da',
   './js/theme/skultraui.js?v=5c3a464b',
   './css/theme/lagfix.css?v=8597f654',
+  './css/theme/minimal.css?v=b1f4da2c',
   './css/m3e.css?v=231b5011',
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',

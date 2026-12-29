@@ -12,8 +12,8 @@ function paint(){Array.prototype.forEach.call(document.querySelectorAll('.scmode
 var on=(b.dataset.m==='fast')===fast;b.style.background=on?'#2e7d4f':'transparent';b.style.color=on?'#fff':'inherit';b.setAttribute('aria-pressed',on)})}
 window.__SCORE={
 ready:ready,
-depth:function(){return fast?10:16},
-ms:function(){return fast?500:1000},
+depth:function(){return fast?13:20},
+ms:function(){return fast?700:2200},
 /* trả về {cls,loss,acc} hoặc null nếu chưa có WASM */
 rate:function(x){
 if(!W)return null;

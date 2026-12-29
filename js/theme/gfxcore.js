@@ -4,6 +4,8 @@ if(window.__GFX&&window.__GFX.__v)return;
 var K='skGfx',D={fps:0,res:'auto',autoq:true,anim:true,shadow:true,bg:'anim',vig:true,shine:true,trail:true,dust:16,boom:8,showfps:false};
 var G=window.__GFX=Object.assign({__v:1},D);
 try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&typeof o==='object')for(var k in D)if(k in o&&typeof o[k]===typeof D[k])G[k]=o[k]}catch(e){}
+/* tối giản 1 lần: nền tĩnh, bỏ bóng/hiệu ứng thừa; vẫn bật lại được trong cài đặt */
+try{if(!localStorage.getItem('skGfxMin')){G.bg='static';G.shadow=G.vig=G.shine=G.trail=false;localStorage.setItem(K,JSON.stringify(G));localStorage.setItem('skGfxMin','1')}}catch(e){}
 G.fps=0;/* ver.52: không giới hạn FPS */
 var R=document.documentElement;
 function preset(){var v='';try{v=localStorage.getItem('skFx')||''}catch(e){}return /^(low|mid|high)$/.test(v)?v:'mid'}

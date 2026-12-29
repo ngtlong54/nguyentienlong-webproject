@@ -1,0 +1,9 @@
+/* giao diện tối giản: phẳng, viền mảnh, không hiệu ứng trang trí */
+.panel,.olbox{background-image:none!important;background-color:var(--panel)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important}
+button,.btn{box-shadow:none!important;text-shadow:none!important}
+button::before,button::after,.panel::before,.panel::after,.olbox::before,.olbox::after{animation:none!important}
+#cvEv{box-shadow:0 0 0 1px var(--line)}
+button:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html body .olov button,html body .olov .btn,html body .panel button,html body .btn{box-shadow:none!important}
+.cr-seg button small{display:block}

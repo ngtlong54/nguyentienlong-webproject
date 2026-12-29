@@ -363,7 +363,7 @@ EN.ri=setInterval(function(){if(EN.st!=='loading'||EN.w!==w||EN.gotUci){clearInt
 function onLine(l){
 l=l.trim();if(!l)return;
 if(l.indexOf('CRITICAL ERROR')>=0){console.warn('[SF]',l);EN.why=l.replace(/^.*Reason:\s*/,'');return}
-if(l==='uciok'){if(EN.st!=='loading'||EN.gotUci)return;EN.gotUci=1;if(EN.cur_mode==='mt')esend('setoption name Threads value '+THREADS);esend('setoption name Hash value 16');esend('isready');return}
+if(l==='uciok'){if(EN.st!=='loading'||EN.gotUci)return;EN.gotUci=1;if(EN.cur_mode==='mt')esend('setoption name Threads value '+THREADS);esend('setoption name Hash value 32');esend('isready');return}
 if(l==='readyok'){if(EN.st==='loading'){EN.st='ready';clearTimeout(EN.hb);ui()}pump();return}
 var j=EN.cur;if(!j)return;
 if(l.indexOf('info ')===0&&l.indexOf(' score ')>0&&l.indexOf('bound')<0){
@@ -467,7 +467,7 @@ var i=I(),M=i.M();
 if(M==='off'){var G=i.G();if(G!==GAME.g){GAME.g=G;return 'off#'+(++GAME.gen)}return GAME.id}
 var R=i.R();return M+':'+i.rid()+':'+(R?R.rid:'');
 }
-function resetGame(id){GAME.id=id;LOG=[];CUR={key:'',cpW:0,mateW:null,best:null,bestSan:'',stm:'w',terminal:false};PREV={s:null,key:''};AUTO.key='';ui()}
+function resetGame(id){var b0=$('sfBar');if(b0){b0.style.display='none';$('sfBarW').style.width='50%'}GAME.id=id;LOG=[];CUR={key:'',cpW:0,mateW:null,best:null,bestSan:'',stm:'w',terminal:false};PREV={s:null,key:''};AUTO.key='';ui()}
 function derive(V){
 var last=V.last;if(!last||last[0]<0||last[1]<0)return null;
 var i=I(),M=i.M(),before=null;
@@ -688,7 +688,10 @@ $('sfEv').style.color=cp.cpW>=0?'#111':'#fff';
 bar.style.display='';
 }else if(pub){
 $('sfBarW').style.width=wp(pub.cpW).toFixed(1)+'%';$('sfEv').textContent=evTxt(pub.cpW,null);bar.style.display='';
-}else bar.style.display='none';
+}else if(LOG.length){/*giữ điểm của nước chấm gần nhất*/
+var lc=LOG[LOG.length-1].cpW;
+$('sfBarW').style.width=wp(lc).toFixed(1)+'%';$('sfEv').textContent=evTxt(lc,null);bar.style.display='';
+}
 var last=LOG.length?LOG[LOG.length-1]:null,shown=null;
 if(V&&V.s){var k=fenKey(V.s);for(var n=LOG.length-1;n>=0;n--)if(LOG[n].key===k){shown=LOG[n];break}}
 if(!shown)shown=pub;
@@ -755,7 +758,7 @@ css.textContent='#sfBox{margin:8px auto;max-width:440px;padding:8px 10px;border-
 document.head.appendChild(css);
 BOX=el('div','',
 '<div class="sfh"><span>🐟 Stockfish Lite chấm nước đi</span><label><input type="checkbox" id="sfTog"> Bật</label></div>'+
-'<div id="sfSt"></div><div id="sfBar"><div id="sfBarW"></div><span id="sfEv"></span></div>'+
+'<div id="sfSt"></div><div id="sfBar" style="display:none"><div id="sfBarW"></div><span id="sfEv"></span></div>'+
 '<div id="sfLast"></div><div id="sfMoves"></div><div id="sfAcc"></div>'+
 '<details id="sfLg" style="display:none"><summary>Thống kê đánh giá (Trắng | Đen)</summary><div id="sfLgBody"></div></details>');
 BOX.id='sfBox';
