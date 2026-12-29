@@ -14,3 +14,8 @@ Built using HTML, Firebase, and Java.
 Includes Stockfish for both Chinese chess (Xiangqi) and standard chess; the game even features a hybrid variant combining the two! =)))
 
 Currently, the game is only available in Vietnamese; no other languages are supported.
+
+--- Khi sửa code / When editing ---
+Sau khi sửa index.html, js/ hoặc css/ hãy chạy:  python3 tools/build.py
+(tự sinh các trang game, số phiên bản file và danh sách chơi offline; đừng sửa tay */index.html)
+After editing index.html, js/ or css/, run: python3 tools/build.py

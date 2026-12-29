@@ -1,0 +1,90 @@
+/* Giao diện bàn UNO. Chỉ dùng transform/opacity cho chuyển động để không giật.
+   Tiền tố "html body" để thắng các style do js/uno/unogame.js chèn lúc chạy. */
+html body #unUI{--cw:clamp(46px,13.5vw,66px);--ch:calc(var(--cw)*1.5)}
+html body #unUI>.olbox{max-width:640px;padding:10px 10px 12px;border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+  background:linear-gradient(180deg,#2b2b36,#1c1c24)!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff;
+  --ink:#fff;--mut:#c4c4d2;--soft:#3a3a48;--line:rgba(255,255,255,.14);--panel:#2b2b36;--acc:#ffc93c;--acc-ink:#2a1d00;--acc2:#2fbf71}
+html body #unUI #unT{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);-webkit-text-fill-color:var(--mut);margin:0 0 4px}
+html body #unUI #unSt{margin:0 auto;width:fit-content;max-width:100%;box-sizing:border-box;padding:5px 14px;border-radius:999px;background:var(--soft);font-size:14px;line-height:1.35;min-height:0}
+html body #unUI #unSt.mine{background:var(--acc);color:var(--acc-ink)}
+html body #unUI #unMsg:empty{min-height:0}
+html body #unUI #unTm{height:18px;margin:6px 0;background:rgba(255,255,255,.12)}
+html body #unUI #unTm i{width:100%;transform-origin:0 50%;transition:transform .25s linear;will-change:transform}
+html body #unUI #unTm span{line-height:18px;font-size:11.5px}
+
+/* mặt bàn */
+html body #unUI #unTbl:not(.rk){background:radial-gradient(ellipse at 50% 45%,#2a9d68 0,#187049 58%,#0d4a31 100%);
+  border:6px solid #5a3a22;border-radius:32px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.35);
+  min-height:clamp(200px,34vh,320px);contain:layout style}
+
+/* lá bài: nền màu + bầu dục trắng nghiêng như bài thật */
+html body .uc{border:3px solid #fff;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.35);isolation:isolate;overflow:hidden;transition:transform .14s ease-out}
+html body .uc:not(.back)::before{content:"";position:absolute;left:9%;right:9%;top:15%;bottom:15%;border-radius:50%;background:#fff;transform:rotate(32deg);z-index:-1}
+html body .uc:not(.back) b{color:#1d1d24;text-shadow:none}
+html body .uc.k-r b{color:#c81e1e}html body .uc.k-y b{color:#b86e00}html body .uc.k-g b{color:#1f7a36}html body .uc.k-b b{color:#0d5fb8}
+html body .uc i{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+html body .uc.back{background:radial-gradient(ellipse at center,#d5231b 0 46%,#17171b 48%)}
+html body .uc.back b{color:#ffd83d;font-size:14px}
+html body .uno-fan .uc{border-width:2px}
+html body .uno-fan .uc b{font-size:8px}
+
+/* bài trên tay: một hàng, tự xếp chồng khi nhiều lá, vuốt ngang khi quá nhiều */
+html body #unUI #unHand{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:0;overflow-x:auto;overflow-y:hidden;
+  margin:0;padding:20px 6px 8px;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x pan-y;contain:layout style}
+html body #unUI #unHand .uc{flex:none;width:var(--cw);height:var(--ch);
+  margin-left:clamp(calc(var(--cw)*-.48),calc((100% - var(--n,7)*var(--cw))/(var(--n,7) - 1 + .01)),6px)}
+html body #unUI #unHand .uc:first-child{margin-left:0}
+html body #unUI #unHand .uc b{font-size:calc(var(--cw)*.42)}
+html body #unUI #unHand .uc i{font-size:calc(var(--cw)*.2)}
+html body #unUI #unHand .uc.ok{transform:translateY(-12px);box-shadow:0 0 0 2px var(--acc),0 6px 14px rgba(0,0,0,.45);cursor:pointer}
+html body #unUI #unHand .uc.ok:active{transform:translateY(-18px) scale(1.04)}
+/* lá chưa đánh được: phủ tối (nhẹ hơn nhiều so với filter trên từng lá) */
+html body #unUI #unHand .uc.no{filter:none}
+html body #unUI #unHand .uc.no::after{content:"";position:absolute;inset:0;background:rgba(8,8,14,.45)}
+@media (hover:hover){html body #unUI #unHand .uc.ok:hover{transform:translateY(-18px)}}
+
+/* người chơi */
+html body #unUI .up-info{background:rgba(0,0,0,.42);border:2px solid transparent;border-radius:14px;transition:border-color .15s}
+html body #unUI .uno-seat{animation:none}
+html body #unUI .uno-seat.on .up-info{background:var(--acc);color:var(--acc-ink);border-color:#fff}
+
+/* nút */
+html body #unUI .olacts{gap:8px;margin-top:8px}
+html body #unUI .olacts button{min-height:42px;border-radius:14px}
+html body #unUI #unLog{margin-top:6px;font-size:12px;min-height:16px}
+html body #unUI #unAdmBar{margin:6px 0 0}
+html body #unUI #unAdmBtn{min-height:34px!important;padding:6px!important;font-size:12px!important;opacity:.75}
+
+/* đông người: 4 ghế một hàng cho bàn đỡ cao */
+html body #unUI #unTbl.many .uno-many .uno-seat{width:23.5%}
+html body #unUI #unTbl.many .up-info{padding:3px 2px}
+/* đông người trên màn hình nhỏ: ẩn chồng bài úp của đối thủ (vẫn còn số lá) */
+@media (max-width:520px),(max-height:900px){
+  html body #unUI #unTbl.many:not(.rk){min-height:0}
+  html body #unUI:not(.adm) #unTbl.many .uno-many .uno-fan{height:0;overflow:hidden}
+}
+/* màn hình thấp */
+@media (max-height:700px) and (orientation:portrait){
+  html body #unUI{--cw:clamp(42px,12vw,56px)}
+  html body #unUI #unT{display:none}
+  html body #unUI #unTbl:not(.rk){min-height:180px}
+}
+/* xoay ngang: bàn bên trái, bài và nút bên phải */
+@media (orientation:landscape) and (max-height:620px){
+  html body #unUI{--cw:clamp(38px,10vh,52px);padding-top:6px!important;padding-bottom:6px!important}
+  html body #unUI>.olbox{padding:8px}
+  html body #unUI #unTbl.many .uno-many .uno-seat .up-info{flex-direction:column;gap:0}
+  html body #unUI #unTbl.many .up-av{display:none}
+  html body #unUI #unTbl.many .uno-seat.s-b .up-info{flex-direction:row}
+  html body #unUI>.olbox{max-width:920px}
+  html body #unUI #unGame{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:10px;align-content:start}
+  html body #unUI #unGame[style*="none"]{display:none}
+  html body #unUI #unGame>*{grid-column:2;min-width:0}
+  html body #unUI #unGame>#unTbl{grid-column:1;grid-row:1/span 9;align-self:start;margin:0;min-height:0}
+  html body #unUI #unT{display:none}
+  html body #unUI #unTbl .up-av{width:26px;height:26px}
+  html body #unUI #unTbl .uno-seat .up-info{flex-direction:row;gap:5px}
+  html body #unUI #unTbl .uno-fan{height:0;overflow:hidden}
+  html body #unUI #unTbl .uno-pile{width:52px;height:78px}
+  html body #unUI #unTbl .uc.big{width:52px;height:78px}
+}

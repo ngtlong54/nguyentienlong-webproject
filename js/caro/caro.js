@@ -124,7 +124,7 @@ return bi;
 }
 function fit(){
 var box=$('caroUI');
-size=Math.floor(Math.max(220,Math.min(560,window.__fitW(box,box.clientWidth),innerHeight-330)));if(innerWidth>innerHeight&&innerHeight<=620)size=Math.floor(Math.min(560,innerWidth*.5,innerHeight-24));
+size=Math.floor(Math.max(220,Math.min(560,window.__fitW(box,box.clientWidth),innerHeight-330)));if(window.matchMedia('(orientation:landscape) and (max-height:620px),(orientation:landscape) and (min-width:900px) and (max-height:1100px)').matches)size=Math.floor(Math.min(680,innerWidth*.5,innerHeight-32));
 dpr=Math.min(window.__DPRCAP||2,window.devicePixelRatio||1);
 cv.style.width=size+'px';cv.style.height=size+'px';
 cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);
