@@ -613,7 +613,7 @@ var lv=rows.filter(function(r){if(!mine(r)||!r.guest)return false;var m0=uid();i
 if(!w.length)hint(L,'Chưa có phòng nào đang chờ. Hãy tạo phòng mới!');else{L.innerHTML='';w.forEach(function(r){L.appendChild(row(r,'data-room','#'+r.id+' · '+((r.host&&r.host.n)||'?'),gname()+(MX?' · '+mxName(r.fen):'')))})}
 if(!lv.length)hint(LV,'Chưa có phòng nào đang đấu.');else{LV.innerHTML='';lv.forEach(function(r){LV.appendChild(row(r,'data-spec','#'+r.id+' · '+((r.host&&r.host.n)||'?')+' vs '+((r.guest&&r.guest.n)||'?'),r.left?'Vào lại phòng':(r.status==='play'?'Đang đấu':'Chờ bắt đầu')))})}
 var n=0;Object.keys(v).forEach(function(k){var r=v[k];if(n>=5)return;if(!r||fresh(r)>10*60000){n++;api('DELETE',RP+'/'+k).catch(function(){})}});
-}).catch(function(e){$('cvList').innerHTML='<div class="hintx">Không tải được danh sách phòng ('+e.message+'). Cần thêm Rules Firebase cho nhánh chess_rooms.</div>'});
+}).catch(function(e){$('cvList').innerHTML='<div class="hintx">'+(e instanceof TypeError?'Không tải được danh sách phòng. Kiểm tra mạng rồi bấm Làm mới.':'Không tải được danh sách phòng ('+e.message+'). Cần thêm Rules Firebase cho nhánh chess_rooms.')+'</div>'});
 }
 function enterRoom(id,rl){
 closePick();M='on';rid=id;role=rl;R=null;wbusy=0;sel=-1;hidePromo();prevS=null;

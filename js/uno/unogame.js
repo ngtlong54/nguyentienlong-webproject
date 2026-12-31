@@ -1388,7 +1388,7 @@ if(!w.length){L.appendChild(h('div','unh','Chưa có phòng nào đang chờ. H�
 else w.forEach(function(r){var b=h('button','btn alt olroom'),t=h('span','','#'+r.id+' · '+((r.host&&r.host.n)||'?')),bd=h('span','bd',seatsOf(r).length+'/'+(r.mx||2)+(r.pwh?' 🔒':''));
 b.setAttribute('data-room',r.id);b.appendChild(t);b.appendChild(bd);L.appendChild(b)});
 var n=0;Object.keys(v).forEach(function(k){var r=v[k];if(n>=5)return;if(!r||fresh(r)>10*60000){n++;api('DELETE',RP+'/'+k).catch(function(){})}})
-}).catch(function(e){$('unList').innerHTML='<div class="unh">Không tải được danh sách phòng ('+e.message+'). Cần thêm Rules Firebase cho nhánh '+RP+'.</div>'})}
+}).catch(function(e){$('unList').innerHTML='<div class="unh">'+(e instanceof TypeError?'Không tải được danh sách phòng. Kiểm tra mạng rồi bấm Làm mới.':'Không tải được danh sách phòng ('+e.message+'). Cần thêm Rules Firebase cho nhánh '+RP+'.')+'</div>'})}
 async function watchRoom(id){
 try{var r=await api('GET',RP+'/'+id);if(!r){alert('Phòng không còn tồn tại.');return}
 if(r.pwh&&seatOfMe(r)<0&&!(window.__isAdm&&window.__isAdm())){var pw=prompt('Phòng có mật khẩu. Nhập mật khẩu để xem:');if(pw===null)return;if(await pwHash(id,pw.trim())!==r.pwh){alert('Sai mật khẩu.');return}}

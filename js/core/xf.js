@@ -400,7 +400,7 @@ if(k!==CUR.key&&k!==PREV.key){
 var ix=-1;for(var n=0;n<LOG.length;n++)if(LOG[n].key===k)ix=n;
 if(ix>=0){LOG.length=ix+1;PREV={s:V.s,key:k};ui()}
 else if(k===startKey){LOG=[];PREV={s:V.s,key:k};CUR={key:k,cpW:0,mateW:null,best:null,bestSan:'',stm:'w',terminal:false};ui()}
-else if(CFG.rate){
+else if(CFG.rate&&!isMx()){
 var d=derive(V),gid=GAME.id;
 var pl=LOG.length?LOG[LOG.length-1].loss:0;
 PREV={s:V.s,key:k};
@@ -494,13 +494,15 @@ if(EN.st==='error')return '⚠ Không chạy được Fairy-Stockfish ('+EN.err+
 if(EN.st==='ready')return (EN.cur||EN.q.length)?'🔍 Đang phân tích…':'✅ Fairy-Stockfish sẵn sàng';
 return CFG.rate?'Chờ nước đi đầu tiên…':'Đã tắt chấm điểm';
 }
+/* cờ lai có quân cờ vua mà Fairy-Stockfish (cờ tướng) không hiểu: ẩn khung chấm */
+function isMx(){try{return I().vk()==='mx'}catch(e){return false}}
 function xqOn(){
 var cvui=$('cvUI'),i=I();
 return !!(cvui&&cvui.classList.contains('on')&&i&&i.XV()&&!(window.__cvDim&&window.__cvDim.mxs));
 }
 function ui(){
 if(!BOX)return;
-var i=I(),on=xqOn();
+var i=I(),on=xqOn()&&!isMx();
 BOX.style.display=on?'':'none';
 if(!on)return;
 var V=null;try{V=i.view()}catch(e){}

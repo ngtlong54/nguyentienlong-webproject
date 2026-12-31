@@ -105,6 +105,8 @@ if(cv&&cv.parentNode&&ui&&!$('cvBw')){
   txt=txt.replace(/^[+\-−]/,'');if(/Kết/.test(txt))txt='Hết';
   var flip=!!(V&&V.flip),lead=pct>=50?'w':'b';
   var key=[xq?1:0,flip?1:0,pct.toFixed(1),txt,rate?1:0,has?1:0].join('|');
+  var mx=false;try{mx=i.vk()==='mx'}catch(e){}
+  ui.classList.toggle('noev',mx||ui.classList.contains('mxs'));
   if(key===last)return;last=key;
   bar.style.setProperty('--ew',xq?'#d6453a':'#f5f5f0');
   bar.style.setProperty('--eb',xq?'#1f1f1f':'#2b2926');

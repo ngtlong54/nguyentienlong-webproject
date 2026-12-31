@@ -131,3 +131,22 @@ html :is(button,input,select,summary):focus-visible{outline:3px solid #ffb52e;ou
  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;text-align:center;color:#fff;background:#b45309;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;transition:transform .25s,visibility .25s}
 #netToast.on{transform:translate(-50%,0);visibility:visible}
 #netToast.ok{background:#2e7d4f}
+
+/* ---- sửa lỗi bố cục ---- */
+/* bảng hướng dẫn: nhãn Firebase không đè chữ, nút Quay lại không bị ép dẹt */
+html:has(#caroHelp.on) #fbChip,html:has(#caroHelp.on) #fbPop{display:none!important}
+#caroHelp .chb>*{flex-shrink:0}
+html #caroHelp #chClose{min-height:44px}
+/* không có thanh đánh giá thì thẻ người chơi không cần lệch */
+html #cvUI.noev #cvEv{display:none!important}
+html #cvUI.noev :is(#cvBarT,#cvBarB){left:0}
+/* bàn cờ bên trái, thông tin bên phải: thẻ người chơi không lòi khỏi khung */
+@media (orientation:landscape) and (max-height:620px),(orientation:landscape) and (min-width:900px) and (max-height:1100px){
+ html #cvUI :is(#cvBarT,#cvBarB){left:0}
+}
+html #cvTools button,html #cvUI .olacts button{white-space:nowrap}
+/* điện thoại xoay ngang: 6 game tư duy xếp 3 cột để thấy hết */
+@media (orientation:landscape) and (max-height:620px){
+ html #hub .hgrid:has(>:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:380px){html #caroHelp .chseg button{min-width:0;padding-left:1px;padding-right:1px;font-size:12px}}
