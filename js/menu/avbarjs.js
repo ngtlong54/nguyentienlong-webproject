@@ -62,7 +62,7 @@ function draw(st){
 LAST=st;
 var M=st.M,R=st.R,G=st.G,u=uid(),nm=uname(),adm=isAdm();
 if(!M||(M!=='off'&&!R)){setBar(top,null);setBar(bot,null);return}
-var me=function(col){return {me:1,adm:adm,name:(nm||'Bạn')+' (bạn)',img:myAv()||letter(nm||'Bạn',u),col:col,tag:adm?'':'Bấm ảnh để đổi avatar'}};
+var me=function(col){return {me:1,adm:adm,name:nm?nm+' (bạn)':'Bạn',img:myAv()||letter(nm||'Bạn',u),col:col,tag:adm?'':'Bấm ảnh để đổi avatar'}};
 if(M==='off'){
 if(G.opp==='ai'){
 var oc=G.side==='w'?'b':'w';

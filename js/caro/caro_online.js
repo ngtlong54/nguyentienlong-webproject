@@ -63,7 +63,7 @@ function loadList(){
 api('GET',RP).then(function(v){v=v||{};renderList(v);cleanup(v)}).catch(function(e){
 var L=$('opList');L.innerHTML='';
 var d=document.createElement('div');d.className='hintx';
-d.textContent='Không tải được danh sách phòng ('+e.message+'). Hãy kiểm tra Rules Firebase cho nhánh caro_rooms.';
+d.textContent=(e instanceof TypeError?'Không tải được danh sách phòng. Kiểm tra mạng rồi bấm Làm mới.':'Không tải được danh sách phòng ('+e.message+'). Hãy kiểm tra Rules Firebase cho nhánh caro_rooms.');
 L.appendChild(d);
 });
 }

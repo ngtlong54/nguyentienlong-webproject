@@ -28,14 +28,14 @@ html button.btn{
   background:var(--acc);color:var(--acc-ink);border:1px solid transparent;
   box-shadow:none;transition:background .15s,border-color .15s,transform .1s;
 }
-html button.btn:hover{filter:none;background:#dcbc6a}
+@media (hover:hover){html button.btn:hover{filter:brightness(1.07)}}
 html button.btn:active{transform:scale(.985)}
 html button.btn.alt{background:var(--soft);color:var(--ink);border-color:var(--line)}
-html button.btn.alt:hover{background:#222c3b;border-color:#3a4658}
+@media (hover:hover){html button.btn.alt:hover{border-color:var(--acc)}}
 html button.btn.good{background:var(--acc2);color:#08170f}
 html button.btn.big-btn{padding:15px;font-size:17px;border-radius:14px;box-shadow:0 8px 22px rgba(212,178,92,.16)}
 html .ibtn{height:50px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-html .ibtn:hover{background:#222c3b;border-color:#3a4658}
+@media (hover:hover){html .ibtn:hover{border-color:var(--acc)}}
 
 /* ============ Danh sách chế độ, tab ============ */
 html .mode{border-radius:14px;padding:12px 14px;background:var(--soft);border:1px solid var(--line)}

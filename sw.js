@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-499c0f4f';
+const VERSION = 'v-09e6c37f';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -63,7 +63,7 @@ const CORE = [
   './css/core/core-6.css?v=04a689be',
   './js/caro/caro_tabs.js?v=99f8dc99',
   './css/core/core-7.css?v=188a4cb4',
-  './js/caro/caro_online.js?v=e49e7647',
+  './js/caro/caro_online.js?v=11b65281',
   './css/core/core-8.css?v=136a4da9',
   './js/core/logo_text.js?v=a3e19395',
   './css/core/core-9.css?v=2c9163b5',
@@ -82,21 +82,21 @@ const CORE = [
   './js/chess/chessadminengine.js?v=95b03b3a',
   './js/xiangqi/xqengine.js?v=6f79b5e4',
   './js/chess/mxengine.js?v=6d15de4a',
-  './js/chess/chessui.js?v=cc319ed1',
+  './js/chess/chessui.js?v=6cbbd748',
   './js/chess/cvtidy.js?v=5d1df65f',
   './js/chess/freeboard.js?v=8beb2fb9',
   './css/chess/chesscomcss.css?v=640c7534',
   './js/levi/levimode.js?v=d571ff5e',
   './css/menu/avbarcss.css?v=7a2cb1b5',
-  './js/menu/avbarjs.js?v=94ba3f9c',
+  './js/menu/avbarjs.js?v=8fae61e1',
   './js/menu/nameavatarjs.js?v=5d998fef',
   './css/core/core-11.css?v=d8453ea1',
   './js/online/onlineoffjs.js?v=3542e14f',
   './css/chess/pskcss.css?v=89f735cb',
   './js/chess/pieceskin.js?v=e76211f0',
-  './css/theme/uirefreshcss.css?v=d3f96ff4',
+  './css/theme/uirefreshcss.css?v=e755fe13',
   './js/online/room_adm.js?v=b6a18ccd',
-  './js/uno/unogame.js?v=7f8ea5e2',
+  './js/uno/unogame.js?v=4eb7127c',
   './js/online/spectimejs.js?v=262d9177',
   './css/core/core-12.css?v=f3594e72',
   './js/online/roomboard.js?v=9131644e',
@@ -123,10 +123,10 @@ const CORE = [
   './js/core/script-l10494.js?v=b7f5dd52',
   './js/chess/score.js?v=ae0cfbf8',
   './js/core/sf.js?v=718f12f8',
-  './js/core/xf.js?v=e5b9185d',
+  './js/core/xf.js?v=140cb316',
   './css/chess/sflevelscss.css?v=880c7eae',
   './js/chess/sfmax.js?v=0840a3b8',
-  './js/chess/sflevels.js?v=dffe9e2a',
+  './js/chess/sflevels.js?v=28b66f05',
   './css/admin/admuxcss.css?v=c0611d03',
   './js/admin/admuxjs.js?v=50168af0',
   './css/menu/fbchipcss.css?v=00995eff',
@@ -160,7 +160,7 @@ const CORE = [
   './css/m3e.css?v=231b5011',
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',
-  './css/ux.css?v=d300e7de',
+  './css/ux.css?v=966e0f5a',
   './js/ux.js?v=6c3ef357',
   './js/core/preload.js?v=58de26c9'
 ];
