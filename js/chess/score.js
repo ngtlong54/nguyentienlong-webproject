@@ -1,32 +1,31 @@
-/* Cầu nối tới wasm/score.wasm (nguồn: rust/score.rs) và nút Nhanh / Kỹ. */
+/* Cầu nối tới wasm/score.wasm (nguồn: rust/score.rs).
+   Chỉ có một mức chấm: engine đào tới độ sâu 15 trong quỹ thời gian, mỗi nước ra kết quả trong tối đa 0,7 giây. */
 (function(){
 var W=null,SRC=document.currentScript&&document.currentScript.src;
 var NAMES=['brilliant','great','best','excellent','good','book','tricky','inaccuracy','mistake','miss','blunder'];
-var fast=true;try{fast=localStorage.getItem('score_mode')!=='deep'}catch(e){}
+/* BUDGET: giới hạn từ lúc đi tới lúc có điểm. SEARCH: thời gian engine nghĩ, chừa phần dư cho việc gửi nhận và vẽ.
+   THINK: đào thêm thế đang chờ người chơi đi (chạy nền, dừng ngay khi có nước mới). */
+var BUDGET=700,SEARCH=550,THINK=1200,DEPTH=15;
 var ready=fetch(new URL('../../wasm/score.wasm?v=1',SRC))
 .then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
 .then(function(b){return WebAssembly.instantiate(b,{})})
 .then(function(r){W=r.instance.exports})
 .catch(function(){console.warn('Không tải được score.wasm')});
-function paint(){Array.prototype.forEach.call(document.querySelectorAll('.scmode button'),function(b){
-var on=(b.dataset.m==='fast')===fast;b.style.background=on?'#2e7d4f':'transparent';b.style.color=on?'#fff':'inherit';b.setAttribute('aria-pressed',on)})}
 window.__SCORE={
 ready:ready,
-depth:function(){return fast?13:20},
-ms:function(){return fast?700:2200},
+BUDGET:BUDGET,THINK:THINK,
+depth:function(){return DEPTH},
+ms:function(){return SEARCH},
 /* trả về {cls,loss,acc} hoặc null nếu chưa có WASM */
 rate:function(x){
 if(!W)return null;
 var best=x.isBest?1:0,l=W.loss(x.cb,x.ca,best);
-return {cls:NAMES[W.classify(x.cb,x.ca,best,x.choices,x.second,x.sac?1:0,x.book?1:0,x.hadMate?1:0,x.prevLoss||0)],loss:l,acc:W.accuracy(l,x.book?1:0)}},
-mount:function(box){
-var d=document.createElement('div');d.className='scmode';d.style.cssText='display:flex;gap:6px;align-items:center;margin:4px 0;font-size:12px';
-d.innerHTML='Chấm: <button type="button" data-m="fast">⚡ Nhanh</button><button type="button" data-m="deep">🔍 Kỹ</button>';
-Array.prototype.forEach.call(d.querySelectorAll('button'),function(b){
-b.style.cssText='border:1px solid #2e7d4f;border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit';
-b.addEventListener('click',function(){fast=b.dataset.m==='fast';try{localStorage.setItem('score_mode',fast?'fast':'deep')}catch(e){}paint()})});
-box.insertBefore(d,box.children[1]||null);paint()}
+return {cls:NAMES[W.classify(x.cb,x.ca,best,x.choices,x.second,x.sac?1:0,x.book?1:0,x.hadMate?1:0,x.prevLoss||0)],loss:l,acc:W.accuracy(l,x.book?1:0)}}
 };
+/* hai thẻ CAPS2 kèm thanh mức độ */
+window.__capsHTML=function(n1,v1,n2,v2){
+function card(n,v){return '<div class="caps"><span>'+n+'</span><b>'+(v==null?'–':v.toFixed(1))+'</b><i><u style="width:'+(v==null?0:v)+'%"></u></i></div>'}
+return '<div class="capsh">🎯 Độ chính xác CAPS2</div><div class="capsr">'+card(n1,v1)+card(n2,v2)+'</div>'};
 window.__CAPS2=function(log,col){
 if(!W||!log.length)return null;
 var n=Math.min(log.length,2048),m=W.memory.buffer;

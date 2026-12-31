@@ -26,8 +26,7 @@ function draw(){
   grid.append(tile('brain','Game tư duy',function(){go('think')}),tile('pad','Game kĩ năng',function(){go('skill')}));
   nameB=btn('user',playerName(),function(){press('#nameBtn')});
   admB=btn('lock','Đăng nhập admin',function(){press('#wrenchBtn')});
-  bar.append(nameB,btn('palette','Theme',function(){if(window.__openTheme)window.__openTheme()}),btn('gear','Cài đặt',function(){press('#menu [data-a="settings"]')}),(function(){var u=btn('upd','Cập nhật',function(){if(window.__updNow)window.__updNow()});u.id='updNowBtn';return u})(),admB,(function(){var x=btn('exit','Thoát',function(){window.__askExit()});x.id='exitBtn';return x})());
-  bar.append(btn('res','Tài nguyên',function(){if(window.__openRes)window.__openRes()}));
+  bar.append(nameB,btn('palette','Theme',function(){if(window.__openTheme)window.__openTheme()}),btn('gear','Cài đặt',function(){press('#menu [data-a="settings"]')}),(function(){var u=btn('upd','Cập nhật',function(){if(window.__updNow)window.__updNow()});u.id='updNowBtn';return u})(),admB,btn('res','Tài nguyên',function(){if(window.__openRes)window.__openRes()}),(function(){var x=btn('exit','Thoát',function(){window.__askExit()});x.id='exitBtn';return x})());
   sync();return;
  }
  if(view==='skill'){
