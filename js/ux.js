@@ -48,3 +48,12 @@ window.__askLeave=function(f){
  d.showModal();tick();tm=setInterval(tick,200);
 };
 })();
+
+/* báo ngay khi mất mạng / có mạng lại, để khỏi tưởng game bị đơ */
+(function(){
+var t=document.createElement('div');t.id='netToast';t.setAttribute('role','status');document.body.appendChild(t);
+var tm=0;
+function show(msg,ok,ms){clearTimeout(tm);t.textContent=msg;t.className='on'+(ok?' ok':'');tm=setTimeout(function(){t.classList.remove('on')},ms)}
+addEventListener('offline',function(){show('📴 Mất mạng: vẫn chơi offline được, phần online tạm ngưng',false,5000)});
+addEventListener('online',function(){show('✅ Đã có mạng lại',true,2500)});
+})();

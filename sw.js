@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-c8f0ae4e';
+const VERSION = 'v-499c0f4f';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -104,7 +104,7 @@ const CORE = [
   './css/background/gamebgcss.css?v=bef7c931',
   './css/theme/perfcss.css?v=a759768c',
   './css/menu/hubcss.css?v=aaa509fc',
-  './js/core/script-l9655.js?v=b48d75a4',
+  './js/core/script-l9655.js?v=c2ae14c2',
   './css/theme/themecss.css?v=1d258ec8',
   './js/core/menusk.js?v=b94abe5c',
   './css/menu/slidecss.css?v=1326473c',
@@ -121,9 +121,9 @@ const CORE = [
   './css/theme/helpsamecss.css?v=419fb1e9',
   './css/background/mbgcss.css?v=fcb07ba6',
   './js/core/script-l10494.js?v=b7f5dd52',
-  './js/chess/score.js?v=58adda85',
-  './js/core/sf.js?v=34802d20',
-  './js/core/xf.js?v=ba67cbf6',
+  './js/chess/score.js?v=ae0cfbf8',
+  './js/core/sf.js?v=718f12f8',
+  './js/core/xf.js?v=e5b9185d',
   './css/chess/sflevelscss.css?v=880c7eae',
   './js/chess/sfmax.js?v=0840a3b8',
   './js/chess/sflevels.js?v=dffe9e2a',
@@ -160,9 +160,9 @@ const CORE = [
   './css/m3e.css?v=231b5011',
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',
-  './css/ux.css?v=a4033ed7',
-  './js/ux.js?v=03171ece',
-  './js/core/preload.js?v=85decb7e'
+  './css/ux.css?v=d300e7de',
+  './js/ux.js?v=6c3ef357',
+  './js/core/preload.js?v=58de26c9'
 ];
 
 self.addEventListener('install', (e) => {
@@ -229,9 +229,15 @@ self.addEventListener('fetch', (ev) => {
     return;
   }
 
+  // Trang đang cố lấy bản mới nhất (ô Tài nguyên, kiểm tra cập nhật): hỏi mạng trước
+  const fresh = req.cache === 'no-cache' || req.cache === 'no-store';
+  // File có ?v=<mã băm> không bao giờ đổi nội dung: đã có trong kho thì khỏi hỏi mạng nữa
+  const fixed = /^[0-9a-f]{8}$/.test(url.searchParams.get('v') || '');
+
   // File tĩnh: dùng cache ngay, đồng thời cập nhật ngầm
   e.respondWith(
     caches.match(req).then((cached) => {
+      if (cached && fixed) return cached;
       const net = fetch(req)
         .then((res) => {
           if (res && res.ok) {
@@ -241,7 +247,7 @@ self.addEventListener('fetch', (ev) => {
           return res;
         })
         .catch(() => cached || Response.error());
-      return cached || net;
+      return fresh ? net : cached || net;
     })
   );
 });

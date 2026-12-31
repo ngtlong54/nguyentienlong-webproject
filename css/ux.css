@@ -103,3 +103,31 @@ html #ui #modeList .mode{aspect-ratio:auto!important;height:auto!important;min-h
 #leaveDlg button{flex:1;min-height:48px;border:0;border-radius:999px;font-weight:800;cursor:pointer}
 #leaveDlg .yes{background:#c62f35;color:#fff}#leaveDlg .yes:disabled{opacity:.45;cursor:wait}
 html:root body :is(#crBack,#ogBack,#cvA3,#unExit,#pause [data-a=menu]):not(#_a):not(#_b):not(#_c){background:#c62f35!important;color:#fff!important}
+
+/* ---- CAPS2 ---- */
+.capsh{font-size:12px;font-weight:800;margin:6px 0 4px}
+.capsr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.caps{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px;padding:7px 10px;border-radius:12px;background:var(--panel)}
+.caps span{font-size:12px;font-weight:600;opacity:.75}
+.caps b{font-size:19px;font-variant-numeric:tabular-nums}
+.caps i{grid-column:1/-1;height:5px;border-radius:3px;overflow:hidden;background:rgba(127,127,127,.28)}
+.caps u{display:block;height:100%;background:#2e9e5b;transition:width .25s}
+
+/* ---- bảng chọn ván cờ: chữ xếp dọc cho dễ đọc, không chen nhau ---- */
+html #cvPick .cr-seg>button:has(small),
+html :is(#cvPick,#olPick,#unPick) .big-btn:has(small){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+html #cvPick .cr-seg>button small,
+html :is(#cvPick,#olPick,#unPick) .big-btn small{display:block;margin:0;line-height:1.25}
+html #cvPick #cvDiff2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html #cvPick #cvDiff2>button{width:100%;margin:0;min-height:72px}
+
+/* ---- phản hồi khi bấm và khi dùng bàn phím ---- */
+html :is(button,[role=button],summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html #hub :is(.htile,.hbtn):active{transform:scale(.97)}
+html :is(button,input,select,summary):focus-visible{outline:3px solid #ffb52e;outline-offset:2px}
+
+/* ---- thông báo mất / có mạng ---- */
+#netToast{position:fixed;left:50%;top:calc(10px + var(--safe-t));z-index:2147483400;transform:translate(-50%,-150%);visibility:hidden;max-width:calc(100vw - 24px);box-sizing:border-box;
+ padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;text-align:center;color:#fff;background:#b45309;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;transition:transform .25s,visibility .25s}
+#netToast.on{transform:translate(-50%,0);visibility:visible}
+#netToast.ok{background:#2e7d4f}
