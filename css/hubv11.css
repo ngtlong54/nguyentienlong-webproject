@@ -49,3 +49,6 @@ html body:not(#a#b) #cvUI .pbar{margin-block:3px}
 html body:not(#a#b) canvas#crCv{border:2px solid var(--muc);border-radius:6px 10px 5px 9px}
 html body:not(#a#b#c#d) .cr-box button{font-family:"So Tay",cursive!important;border:2px solid var(--muc)!important;border-radius:12px 8px 13px 7px!important;box-shadow:2px 3px 0 var(--muc)!important}
 html body:not(#a#b#c#d) .cr-box button{font-size:17px!important}html body:not(#a#b#c#d) .cr-box button:disabled{opacity:.45;box-shadow:none!important}
+
+/* Bảng admin nổi (position:fixed): khung cha không được tạo hệ toạ độ riêng, nếu không kéo/phóng to bị lệch */
+html body:not(#a#b#c#d) *:has(.fwin.on){transform:none!important;translate:none!important;rotate:none!important;scale:none!important;animation:none!important;transition:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;contain:none!important;content-visibility:visible!important;will-change:auto!important;perspective:none!important;container-type:normal!important}

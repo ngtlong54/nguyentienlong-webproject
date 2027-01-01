@@ -1,6 +1,6 @@
 /* Bimbimbambam - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-22798e1e';
+const VERSION = 'v-1d83842d';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -117,7 +117,6 @@ const CORE = [
   './js/core/upd.js?v=ba8b8f7c',
   './css/menu/updnowcss.css?v=0bc5405f',
   './js/core/script-l10183.js?v=747b4163',
-  './js/core/script-l10248.js?v=6e340fd3',
   './js/core/script-l10251.js?v=3e9fa8f6',
   './js/core/gbg.js?v=79af8373',
   './css/theme/helpsamecss.css?v=419fb1e9',
@@ -164,9 +163,10 @@ const CORE = [
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',
   './css/ux.css?v=d72194ce',
-  './css/hubv11.css?v=e4eb131c',
+  './css/hubv11.css?v=a18ebf87',
   './js/ux.js?v=6c3ef357',
-  './js/core/preload.js?v=ba2e3e0b'
+  './js/core/preload.js?v=ba2e3e0b',
+  './js/core/script-l10248.js?v=6e340fd3'
 ];
 
 self.addEventListener('install', (e) => {
