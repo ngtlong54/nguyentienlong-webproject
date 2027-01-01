@@ -372,6 +372,7 @@ lm.style.display='flex';
 }else lm.style.display='none';
 var ml=$('mxMoves'),has=LOG.length>0;
 ml.style.display=has?'':'none';$('mxAcc').style.display=has?'':'none';$('mxLg').style.display=has?'':'none';
+window.__gradeSlots('mx',CFG.rate,LOG.length,'Cờ Vua','Cờ Tướng');
 var sig=LOG.map(function(e){return e.ply+'.'+e.key+'.'+e.cls}).join('|');
 if(ml._sig===sig)return;
 var atEnd=ml._sig===undefined||ml.scrollHeight-ml.scrollTop-ml.clientHeight<40,top=ml.scrollTop;
