@@ -1,0 +1,21 @@
+/* Menu: thẻ ngang gọn, mỗi game một màu */
+html #hub .htile{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;min-height:78px;padding:12px!important;gap:12px;border-radius:20px!important}
+html #hub .htile i{width:52px;height:52px;flex:none;border-radius:16px;color:#fff!important}
+html #hub .htile i svg{width:32px;height:32px}
+html #hub .htile span{flex:1;min-width:0;line-height:1.3}
+html #hub .htile i.c-brain,html #hub .htile i.c-uno{background:#6d3fd6!important}
+html #hub .htile i.c-pad,html #hub .htile i.c-meteor{background:#c2520f!important}
+html #hub .htile i.c-deep{background:#27345c!important}
+html #hub .htile i.c-caro,html #hub .htile i.c-grid{background:#13806f!important}
+html #hub .htile i.c-chess{background:#80542f!important}
+html #hub .htile i.c-xq{background:#b4231b!important}
+html #hub .htile i.c-mx{background:linear-gradient(135deg,#80542f 50%,#b4231b 50%)!important}
+html #hub .hbtn{padding-inline:10px;font-size:15px;line-height:1.25;gap:8px}
+html #hub .hbtn svg{flex:none}
+html #hub :is(.htile,.hbtn):focus-visible{outline:3px solid #ffb52e;outline-offset:2px}
+@media (max-width:359px){html #hub .htile{flex-direction:column!important;text-align:center!important}}
+@media (prefers-reduced-motion:reduce){html #hub :is(.htile,.hbtn){transition:none!important;translate:none!important;scale:none!important}}
+/* Xoay ngang: 2 thẻ chính cao cho cân với cột nút */
+@media (orientation:landscape) and (max-height:500px){html #hub .htile{flex-direction:column!important;justify-content:center!important;text-align:center!important;min-height:min(220px,55vh)}html #hub .htile span{flex:none}}
+/* Chế độ lẻ cuối danh sách chiếm cả hàng */
+html #ui #modeList .mode:last-child:nth-child(odd){grid-column:1/-1}
