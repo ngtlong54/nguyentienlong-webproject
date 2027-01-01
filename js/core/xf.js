@@ -551,6 +551,7 @@ var lg='<table class="xflg">';
 ORDER.forEach(function(c){var a=cnt.w[c]||0,b=cnt.b[c]||0,n='<td style="width:34px;text-align:center;font-weight:800">';lg+='<tr'+(a||b?'':' style="opacity:.35"')+'><td style="width:auto;text-align:left;font-weight:600">'+CLS[c].vn+'</td>'+n+a+'</td><td style="width:28px;text-align:center">'+icon(c,18)+'</td>'+n+b+'</td></tr>'});
 lg+='</table>';setHTML($('xfLgBody'),lg);$('xfLg').style.display='';
 }else{ml.style.display='none';$('xfAcc').style.display='none';$('xfLg').style.display='none'}
+window.__gradeSlots('xf',CFG.rate,LOG.length,'Đỏ','Đen');
 }
 function syncAdm(){
 var a=$('xfAuto');if(!a)return;

@@ -26,6 +26,19 @@ return {cls:NAMES[W.classify(x.cb,x.ca,best,x.choices,x.second,x.sac?1:0,x.book?
 window.__capsHTML=function(n1,v1,n2,v2){
 function card(n,v){return '<div class="caps"><span>'+n+'</span><b>'+(v==null?'–':v.toFixed(1))+'</b><i><u style="width:'+(v==null?0:v)+'%"></u></i></div>'}
 return '<div class="capsh">🎯 Độ chính xác CAPS2</div><div class="capsr">'+card(n1,v1)+card(n2,v2)+'</div>'};
+/* khung chấm giữ nguyên chiều cao khi đang chấm (kiểu dáng ở css/ux.css): p = 'sf' | 'xf' | 'mx', n = số nước đã chấm */
+window.__gradeSlots=function(p,rate,n,n1,n2){
+function $(id){return document.getElementById(p+id)}
+function set(e,h){if(e._h!==h){e._h=h;e.innerHTML=h}}
+var box=$('Box');
+box.classList.toggle('grfix',!!rate);
+box.classList.toggle('grerr',$('St').textContent.indexOf('⚠')>=0);
+if(n)return;
+/* ván mới: bỏ nội dung của ván trước */
+if($('Last').style.display==='none')set($('Last'),'');
+set($('Acc'),window.__capsHTML(n1,null,n2,null));
+set($('LgBody'),'');
+};
 window.__CAPS2=function(log,col){
 if(!W||!log.length)return null;
 var n=Math.min(log.length,2048),m=W.memory.buffer;

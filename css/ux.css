@@ -147,3 +147,11 @@ html #cvTools button,html #cvUI .olacts button{white-space:nowrap}
  html #hub .hgrid:has(>:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:380px){html #caroHelp .chseg button{min-width:0;padding-left:1px;padding-right:1px;font-size:12px}}
+/* bảng chấm giữ chỗ cố định: đi nước mới không bị giật, không tự nở ra */
+html :is(#sfBox,#xfBox,#mxBox).grfix :is(#sfLast,#xfLast,#mxLast){display:flex!important;box-sizing:border-box;height:64px;overflow:hidden}
+html .grfix :is(#sfLast,#xfLast,#mxLast)>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html .grfix :is(#sfLast,#xfLast,#mxLast)[style*="display: none"]{opacity:.45}
+html .grfix :is(#sfLast,#xfLast,#mxLast):empty::before{content:'Chưa có nước nào được chấm';opacity:.6}
+html :is(#sfBox,#xfBox,#mxBox).grfix :is(#sfMoves,#xfMoves,#mxMoves){display:block!important;box-sizing:border-box;height:100px}
+html :is(#sfBox,#xfBox,#mxBox).grfix :is(#sfAcc,#xfAcc,#mxAcc,#sfLg,#xfLg,#mxLg){display:block!important}
+html .grfix:not(.grerr) :is(#sfSt,#xfSt,#mxSt){height:16px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
