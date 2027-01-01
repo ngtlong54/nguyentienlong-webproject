@@ -1,6 +1,6 @@
 /* Bimbimbambam - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-bcade6f3';
+const VERSION = 'v-22798e1e';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -61,7 +61,7 @@ const CORE = [
   './js/core/script-l3218.js?v=55edd9c3',
   './css/core/core-5.css?v=ee673172',
   './js/core/modauto.js?v=c0c874a4',
-  './js/caro/caro.js?v=1517c042',
+  './js/caro/caro.js?v=ba8453c8',
   './css/core/core-6.css?v=04a689be',
   './js/caro/caro_tabs.js?v=99f8dc99',
   './css/core/core-7.css?v=188a4cb4',
@@ -164,7 +164,7 @@ const CORE = [
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',
   './css/ux.css?v=d72194ce',
-  './css/hubv11.css?v=46f776e9',
+  './css/hubv11.css?v=e4eb131c',
   './js/ux.js?v=6c3ef357',
   './js/core/preload.js?v=ba2e3e0b'
 ];

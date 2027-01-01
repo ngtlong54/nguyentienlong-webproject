@@ -35,3 +35,17 @@ html body:not(#a#b) #hub .htile:nth-child(odd){rotate:-1deg}
 html body:not(#a#b) #hub .htile:nth-child(even){rotate:1deg}
 html body:not(#a#b) #hub .htile i{border:2px solid var(--muc);border-radius:50% 44% 52% 46%}
 html body:not(#a#b) #hub .htile{gap:8px;padding:10px 8px!important;font-size:16px}
+
+/* ===== Ô nội dung bên trong: thẻ ghi chú ===== */
+html body:not(#a#b#c#d) .cr-box,html body:not(#a#b) #caroHelp{background:repeating-linear-gradient(transparent 0 27px,var(--ke) 27px 28px),var(--giay)!important;color:var(--muc);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body:not(#a#b#c#d) .cr-box{border:2px solid var(--muc)!important;border-radius:6px 14px 8px 16px!important;box-shadow:5px 6px 0 rgba(20,25,45,.28)!important}
+html body:not(#a#b) :is(.olsec,.chc,.pbar,.grfix,#cvSt,.in){background:var(--nhan)!important;color:var(--muc);border:2px solid var(--muc)!important;border-radius:12px 7px 13px 6px/7px 13px 6px 12px!important;box-shadow:2px 3px 0 rgba(38,48,77,.35)!important}
+html body:not(#a#b) .in{box-shadow:inset 2px 2px 0 rgba(38,48,77,.15)!important}
+html body:not(#a#b) #cvSt{font:18px 'So Tay',cursive;background:linear-gradient(transparent 58%,rgba(255,214,64,.5) 58% 86%,transparent 86%),var(--nhan)!important}
+html body:not(#a#b) :is(.olsec,.chc,.cr-box,#caroHelp) :is(h2,h3,h4,b){font-family:'So Tay',cursive;letter-spacing:.02em}
+html body:not(#a#b) .dbtn{font:17px 'So Tay',cursive!important;border:2px solid var(--muc)!important;border-radius:12px 8px 13px 7px!important;box-shadow:2px 3px 0 var(--muc)!important}
+html body:not(#a#b) .dbtn:not(.sel){background:var(--nhan)!important;color:var(--muc)!important}
+html body:not(#a#b) #cvUI .pbar{margin-block:3px}
+html body:not(#a#b) canvas#crCv{border:2px solid var(--muc);border-radius:6px 10px 5px 9px}
+html body:not(#a#b#c#d) .cr-box button{font-family:"So Tay",cursive!important;border:2px solid var(--muc)!important;border-radius:12px 8px 13px 7px!important;box-shadow:2px 3px 0 var(--muc)!important}
+html body:not(#a#b#c#d) .cr-box button{font-size:17px!important}html body:not(#a#b#c#d) .cr-box button:disabled{opacity:.45;box-shadow:none!important}
