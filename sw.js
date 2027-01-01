@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-09e6c37f';
+const VERSION = 'v-913fc795';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -81,8 +81,8 @@ const CORE = [
   './js/chess/chessengine.js?v=90fc7005',
   './js/chess/chessadminengine.js?v=95b03b3a',
   './js/xiangqi/xqengine.js?v=6f79b5e4',
-  './js/chess/mxengine.js?v=6d15de4a',
-  './js/chess/chessui.js?v=6cbbd748',
+  './js/chess/mxengine.js?v=7a8a8354',
+  './js/chess/chessui.js?v=bee2c9dc',
   './js/chess/cvtidy.js?v=5d1df65f',
   './js/chess/freeboard.js?v=8beb2fb9',
   './css/chess/chesscomcss.css?v=640c7534',
@@ -112,7 +112,7 @@ const CORE = [
   './js/online/rkp.js?v=9460c902',
   './js/core/gbglive.js?v=89960031',
   './css/menu/pmcss.css?v=daf96cc9',
-  './js/core/upd.js?v=cb793c5a',
+  './js/core/upd.js?v=ba8b8f7c',
   './css/menu/updnowcss.css?v=0bc5405f',
   './js/core/script-l10183.js?v=747b4163',
   './js/core/script-l10248.js?v=6e340fd3',
@@ -124,9 +124,10 @@ const CORE = [
   './js/chess/score.js?v=ae0cfbf8',
   './js/core/sf.js?v=718f12f8',
   './js/core/xf.js?v=140cb316',
+  './js/chess/mxgrade.js?v=aae9dd5c',
   './css/chess/sflevelscss.css?v=880c7eae',
   './js/chess/sfmax.js?v=0840a3b8',
-  './js/chess/sflevels.js?v=28b66f05',
+  './js/chess/sflevels.js?v=2f92898f',
   './css/admin/admuxcss.css?v=c0611d03',
   './js/admin/admuxjs.js?v=50168af0',
   './css/menu/fbchipcss.css?v=00995eff',
@@ -160,9 +161,9 @@ const CORE = [
   './css/m3e.css?v=231b5011',
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',
-  './css/ux.css?v=966e0f5a',
+  './css/ux.css?v=fc949e32',
   './js/ux.js?v=6c3ef357',
-  './js/core/preload.js?v=58de26c9'
+  './js/core/preload.js?v=ba2e3e0b'
 ];
 
 self.addEventListener('install', (e) => {

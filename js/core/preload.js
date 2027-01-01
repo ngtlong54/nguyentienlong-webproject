@@ -10,7 +10,7 @@ var GROUPS=[
 {id:'app',name:'Giao diện game (bắt buộc)',size:'vài MB',must:true,eng:[]},
 {id:'cv',name:'Cờ vua: bot và chấm điểm',size:'≈4 MB',on:true,eng:['stockfish-19-lite.js','stockfish-19-lite.wasm','stockfish-19-lite-single.js','stockfish-19-lite-single.wasm','wasm/chess.wasm?v=3','wasm/score.wasm?v=1']},
 {id:'xq',name:'Cờ tướng: bot và chấm điểm',size:'≈2 MB',on:true,eng:['fairy-stockfish.js','fairy-stockfish.wasm','fairy-stockfish.worker.js','wasm/xiangqi.wasm?v=2','wasm/score.wasm?v=1']},
-{id:'other',name:'Caro, Uno, cờ lai',size:'< 1 MB',on:true,eng:['wasm/caro.wasm?v=rust1','wasm/uno.wasm?v=1','wasm/mixed.wasm?v=1']},
+{id:'other',name:'Caro, Uno, cờ lai',size:'< 1 MB',on:true,eng:['wasm/caro.wasm?v=rust1','wasm/uno.wasm?v=1','wasm/mixed.wasm?v=1','wasm/mxscore.wasm?v=1']},
 {id:'max',name:'Stockfish MAX',size:'≈99 MB',eng:['stockfish-19-single.js'],big:'stockfish-19-single.wasm'}];
 function url(f){return new URL(f,document.baseURI).href}
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}

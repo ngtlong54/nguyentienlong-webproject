@@ -116,7 +116,6 @@ box.innerHTML='<div class="cr-seg"><button type="button" data-mxb="xq">Bàn cờ
 '<div id="cvMxSz" style="justify-content:center;gap:12px;flex-wrap:wrap;font-weight:700;font-size:13px"><label>Ngang <select id="cvMxW" style="'+css+'"></select></label><label>Dọc <select id="cvMxH" style="'+css+'"></select></label></div>'+
 '<div style="font-size:12px;color:var(--mut);margin-top:4px">Người tạo ván / chủ phòng chọn bàn. Xe hai bên, Hậu và Tượng cờ vua đi tối đa 8 ô.</div>';
 seg.insertAdjacentElement('afterend',box);
-var st=document.createElement('style');st.textContent='#cvUI.mxs #cvEv{display:none!important}';document.head.appendChild(st);
 function opt(id,v){var o=document.createElement('option');o.value=v;o.textContent=v;$(id).appendChild(o)}
 X.COLS.forEach(function(v){opt('cvMxW',v)});for(var h=X.RMIN;h<=X.RMAX;h++)opt('cvMxH',h);
 function save(){try{localStorage.setItem('skynohope_mx_board',JSON.stringify(MXCFG))}catch(e){}}

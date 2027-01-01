@@ -94,7 +94,9 @@ if(cv&&cv.parentNode&&ui&&!$('cvBw')){
   if(!ui.classList.contains('on'))return;
   var i=window.__SFI,xq=false,V=null;
   try{xq=i.XV();V=i.view()}catch(e){}
-  var p=xq?'xf':'sf',api=xq?window.__XF:window.__SF;
+  var mx=false;try{mx=i.vk()==='mx'}catch(e){}
+  /* cờ lai: phe Cờ Vua là "trắng", màu thanh như cờ vua */
+  var p=mx?'mx':xq?'xf':'sf',api=mx?window.__MXG:xq?window.__XF:window.__SF,red=xq&&!mx;
   var stE=$(p+'St'),err=!!(stE&&/⚠/.test(stE.textContent||''));
   var rate=!!(api&&api.cfg&&api.cfg.rate!==false)&&!err;
   var bw=$(p+'BarW'),ev=$(p+'Ev'),b0=$(p+'Bar');
@@ -104,20 +106,18 @@ if(cv&&cv.parentNode&&ui&&!$('cvBw')){
   var txt=has?String(ev.textContent||''):(rate?'0.0':'–');
   txt=txt.replace(/^[+\-−]/,'');if(/Kết/.test(txt))txt='Hết';
   var flip=!!(V&&V.flip),lead=pct>=50?'w':'b';
-  var key=[xq?1:0,flip?1:0,pct.toFixed(1),txt,rate?1:0,has?1:0].join('|');
-  var mx=false;try{mx=i.vk()==='mx'}catch(e){}
-  ui.classList.toggle('noev',mx||ui.classList.contains('mxs'));
+  var key=[p,flip?1:0,pct.toFixed(1),txt,rate?1:0,has?1:0].join('|');
   if(key===last)return;last=key;
-  bar.style.setProperty('--ew',xq?'#d6453a':'#f5f5f0');
-  bar.style.setProperty('--eb',xq?'#1f1f1f':'#2b2926');
+  bar.style.setProperty('--ew',red?'#d6453a':'#f5f5f0');
+  bar.style.setProperty('--eb',red?'#1f1f1f':'#2b2926');
   bar.className=rate?'':'off';
-  bar.title=has?('Thanh đánh giá — '+(xq?'Đỏ':'Trắng')+' '+pct.toFixed(0)+'%'):'Thanh đánh giá (cần bật chấm nước đi)';
+  bar.title=has?('Thanh đánh giá — '+(mx?'Cờ Vua':xq?'Đỏ':'Trắng')+' '+pct.toFixed(0)+'%'):'Thanh đánh giá (cần bật chấm nước đi)';
   F.className=flip?'tp':'bt';F.style.height=pct+'%';
   T.textContent=txt;
   /* số nằm ở chân phần màu của bên đang hơn */
   var atBottom=(lead==='w')?!flip:flip;
   T.style.top=atBottom?'auto':'0';T.style.bottom=atBottom?'0':'auto';
-  T.style.color=(lead==='w')?(xq?'#fff':'#222'):'#eee';
+  T.style.color=(lead==='w')?(red?'#fff':'#222'):'#eee';
  }
  setInterval(upd,300);upd();
  try{window.dispatchEvent(new Event('resize'))}catch(e){}
