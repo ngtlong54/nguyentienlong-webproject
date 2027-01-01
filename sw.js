@@ -1,6 +1,6 @@
 /* Sky NoHope - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-1df62340';
+const VERSION = 'v-f3c79079';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -161,7 +161,7 @@ const CORE = [
   './css/m3e.css?v=231b5011',
   './js/m3e.js?v=ed18534f',
   './css/uno/unoux.css?v=01570bb7',
-  './css/ux.css?v=77d221cf',
+  './css/ux.css?v=d72194ce',
   './js/ux.js?v=6c3ef357',
   './js/core/preload.js?v=ba2e3e0b'
 ];
