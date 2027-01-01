@@ -34,6 +34,7 @@ PAGES = {
 }
 
 STATIC = ["./", "./index.html", "./bye.html", "./manifest.json", "./icon-192.png",
+          "./fonts/patrick-hand-latin-400-normal.woff2", "./fonts/patrick-hand-vietnamese-400-normal.woff2",
           "./icon-512.png", "./icon-mx-192.png", "./icon-mx-512.png", "./thumbnail.png"]
 
 REF = re.compile(r'((?:src|href)=")((?:js|css)/[^"?]+)(?:\?v=[^"]*)?(")')
