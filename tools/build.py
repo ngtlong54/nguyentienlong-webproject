@@ -113,6 +113,7 @@ def main():
         sys.exit("Không tìm thấy danh sách CORE trong sw.js")
     sw = re.sub(r"const VERSION = '[^']*';", "const VERSION = '';", sw, count=1)
     seed = sw + "".join((ROOT / p / "index.html").read_text(encoding="utf-8") for p in PAGES) + index
+    seed += "".join((ROOT / f).read_text(encoding="utf-8") for f in ("bye.html", "manifest.json"))
     sw = sw.replace("const VERSION = '';", "const VERSION = 'v-%s';" % digest(seed.encode("utf-8")), 1)
     write("sw.js", sw)
     print("Xong: %d trang, %d file lưu offline." % (len(PAGES) + 1, len(core)))

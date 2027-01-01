@@ -1,6 +1,6 @@
 /* Bimbimbambam - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-ee14fc76';
+const VERSION = 'v-bcade6f3';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
