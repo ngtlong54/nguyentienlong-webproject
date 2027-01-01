@@ -100,7 +100,8 @@ function safe(t){var n=b.slice();n[home]='';n[t]='K';return !att(s,n,t,'b')}
 function side(flag,rc,dir){
 if(c.indexOf(flag)<0||b[row+rc]!=='R')return;
 for(var x=Math.min(g.k,rc)+1;x<Math.max(g.k,rc);x++)if(b[row+x])return;
-if(safe(home+dir)&&safe(home+2*dir))out.push({f:home,t:home+2*dir})}
+/* xét cả thế sau nhập thành: Xe vừa đặt cạnh Vua có thể thành ngòi cho Pháo */
+if(safe(home+dir)&&safe(home+2*dir)&&!inCheck(apply(s,{f:home,t:home+2*dir}),'w'))out.push({f:home,t:home+2*dir})}
 side('K',g.rk,1);side('Q',g.rq,-1)}
 function pseudo(s){return gen(s,s.t)}
 function legal(s){var L=pseudo(s).filter(function(m){return !inCheck(apply(s,m),s.t)});castles(s,L);return L}
@@ -155,7 +156,9 @@ if(RS&&g.N<=240){
 put(s.b);var c=s.c||'';
 var v=RS.best_move(g.W,g.H,g.sq?1:0,s.t==='w'?1:0,(c.indexOf('K')>=0?1:0)|(c.indexOf('Q')>=0?2:0),s.h||0,depth,+noise||0,seed());
 if(v===-1)return null;
-if(v>=0){var m={f:v&255,t:(v>>8)&255},p=(v>>16)&15;if(p)m.pr='qrbn'[p-1];return m}
+if(v>=0){var m={f:v&255,t:(v>>8)&255},p=(v>>16)&15;if(p)m.pr='qrbn'[p-1];
+/* bản WebAssembly chưa xét ngòi Pháo sau nhập thành: nước như vậy thì tính lại bằng JS */
+if(!(s.b[m.f]==='K'&&Math.abs(m.t-m.f)===2)||legal(s).some(function(x){return x.f===m.f&&x.t===m.t}))return m}
 }
 return best(s,depth,noise)}
 window.__MXE={cl:cl,legal:legal,apply:apply,status:status,inCheck:inCheck,start:start,ser:ser,parse:parse,key:key,best:bestFast,bestJS:best,pseudo:pseudo,
