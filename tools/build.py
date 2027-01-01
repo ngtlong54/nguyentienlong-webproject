@@ -79,15 +79,15 @@ def replace_once(text, old, new):
 
 
 def game_page(index, folder, name, selectors):
-    title = name + " - Sky NoHope"
+    title = name + " - Bimbimbambam"
     page = replace_once(index, "<!--SPLIT-DONE-->", '<!--SPLIT-DONE--><!--game-page-->')
     page = replace_once(page, '<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">')
     page = replace_once(page, '<style id="noFlashCss">',
                         '<style>html.launching #menu{visibility:hidden!important}</style>\n<style id="noFlashCss">')
-    page = replace_once(page, '<meta property="og:title" content="Sky NoHope">',
+    page = replace_once(page, '<meta property="og:title" content="Bimbimbambam">',
                         '<meta property="og:title" content="%s">' % title)
     page = re.sub(r'(<meta property="og:url" content="[^"]*/)">', r'\g<1>%s/">' % folder, page, count=1)
-    page = replace_once(page, "<title>Sky NoHope</title>", "<title>%s</title>" % title)
+    page = replace_once(page, "<title>Bimbimbambam</title>", "<title>%s</title>" % title)
     script = LAUNCH % json.dumps(selectors, ensure_ascii=False, separators=(",", ":"))
     return replace_once(page, "</body>", script + "</body>")
 

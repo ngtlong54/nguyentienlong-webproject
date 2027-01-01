@@ -1,6 +1,6 @@
-/* Sky NoHope - service worker
+/* Bimbimbambam - service worker
    VERSION và danh sách CORE do tools/build.py tự sinh - chạy script đó sau mỗi lần sửa game. */
-const VERSION = 'v-4ae15d1e';
+const VERSION = 'v-ee14fc76';
 const CACHE = 'sky-nohope-' + VERSION;
 
 
@@ -58,7 +58,7 @@ const CORE = [
   './js/core/script-l3184.js?v=3372506f',
   './js/core/script-l3193.js?v=fb21c419',
   './js/core/script-l3213.js?v=d90218aa',
-  './js/core/script-l3218.js?v=b6f053bb',
+  './js/core/script-l3218.js?v=55edd9c3',
   './css/core/core-5.css?v=ee673172',
   './js/core/modauto.js?v=c0c874a4',
   './js/caro/caro.js?v=1517c042',
@@ -106,7 +106,7 @@ const CORE = [
   './css/background/gamebgcss.css?v=bef7c931',
   './css/theme/perfcss.css?v=a759768c',
   './css/menu/hubcss.css?v=aaa509fc',
-  './js/core/script-l9655.js?v=c2ae14c2',
+  './js/core/script-l9655.js?v=a5f87dde',
   './css/theme/themecss.css?v=1d258ec8',
   './js/core/menusk.js?v=b94abe5c',
   './css/menu/slidecss.css?v=1326473c',

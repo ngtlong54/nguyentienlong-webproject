@@ -21,7 +21,7 @@ var nameB,admB;
 function draw(){
  hub.textContent='';nameB=admB=null;
  var grid=el('div','hgrid'),bar=el('div','hbar');
- hub.append(el('h1','',view==='home'?'Sky NoHope':view==='skill'?'Game kĩ năng':'Game tư duy'),grid,bar);
+ hub.append(el('h1','',view==='home'?'Bimbimbambam':view==='skill'?'Game kĩ năng':'Game tư duy'),grid,bar);
  if(view==='home'){
   grid.append(tile('brain','Game tư duy',function(){go('think')}),tile('pad','Game kĩ năng',function(){go('skill')}));
   nameB=btn('user',playerName(),function(){press('#nameBtn')});

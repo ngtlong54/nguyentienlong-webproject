@@ -1,7 +1,7 @@
 {
-  "name": "Sky NoHope",
-  "short_name": "Sky NoHope",
-  "description": "Game khó như tên =))",
+  "name": "Bimbimbambam",
+  "short_name": "Bimbimbambam",
+  "description": "Game khó =))",
   "lang": "vi",
   "dir": "ltr",
   "id": "./",
@@ -51,7 +51,7 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "No Hope như tên."
+      "label": "Bimbimbambam."
     }
   ],
   "prefer_related_applications": false

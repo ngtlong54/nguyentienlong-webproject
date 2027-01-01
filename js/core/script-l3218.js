@@ -17,7 +17,7 @@ prompt(m,location.origin+location.pathname);
 }else if(ios){
 alert('Cài đặt trên iPhone/iPad:\n1. Mở trang này bằng Safari\n2. Bấm nút Chia sẻ\n3. Chọn "Thêm vào MH chính"');
 }else{
-alert('Mở menu ⋮ của trình duyệt rồi chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".\nNếu đã cài rồi, hãy tìm Sky NoHope trong danh sách ứng dụng.');
+alert('Mở menu ⋮ của trình duyệt rồi chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".\nNếu đã cài rồi, hãy tìm Bimbimbambam trong danh sách ứng dụng.');
 }
 }
 function ask(){
@@ -31,7 +31,7 @@ if(r&&r.outcome==='accepted'){label('Đang cài, chờ chút…');done=true}else
 }
 b.style.display='flex';
 addEventListener('dip-ready',function(){done=false;if(waiting){reset();label('Sẵn sàng: bấm để cài')}});
-addEventListener('appinstalled',function(){window.__dip=null;window.__installing=0;done=true;b.style.display='none';alert(/android/i.test(ua)?'Trình duyệt đã nhận lệnh cài Sky NoHope.\nIcon có thể mất vài phút mới xuất hiện. Nếu không thấy ở màn hình chính, hãy vuốt mở danh sách ứng dụng, tìm "Sky NoHope" rồi nhấn giữ và kéo ra màn hình.':'Đã cài Sky NoHope. Hãy tìm trong danh sách ứng dụng.')});
+addEventListener('appinstalled',function(){window.__dip=null;window.__installing=0;done=true;b.style.display='none';alert(/android/i.test(ua)?'Trình duyệt đã nhận lệnh cài Bimbimbambam.\nIcon có thể mất vài phút mới xuất hiện. Nếu không thấy ở màn hình chính, hãy vuốt mở danh sách ứng dụng, tìm "Bimbimbambam" rồi nhấn giữ và kéo ra màn hình.':'Đã cài Bimbimbambam. Hãy tìm trong danh sách ứng dụng.')});
 b.onclick=function(){
 if(window.__dip)return ask();
 if(ios||inApp||!('onbeforeinstallprompt' in window))return help();
